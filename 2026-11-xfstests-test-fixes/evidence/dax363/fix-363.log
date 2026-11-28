@@ -1,0 +1,122 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-p/vtmp --kernel /tmp/ext4-triage/dax363/build/arch/x86/boot/bzImage -c ext4/dax -C 5 generic/363"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/dax"
+FSTESTSET: "generic/363"
+FSTESTEXC: ""
+FSTESTOPT: "count 5 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "4"
+MEM: "12971.6"
+               total        used        free      shared  buff/cache   available
+Mem:           12971         564       12492           0         143       12406
+Swap:              0           0           0
+BEGIN TEST dax (1 test): Ext4 using DAX Sat Nov 28 11:18:12 UTC 2026
+DEVICE: /dev/pmem0
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,dax
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363         [11:18:14][    8.254659] run fstests generic/363 at 2026-11-28 11:18:14
+ [11:18:19] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:18:22][   16.091952] run fstests generic/363 at 2026-11-28 11:18:22
+ [11:18:27] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:18:29][   23.441136] run fstests generic/363 at 2026-11-28 11:18:29
+ [11:18:34] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:18:37][   31.075277] run fstests generic/363 at 2026-11-28 11:18:37
+ [11:18:42] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:18:44][   38.223639] run fstests generic/363 at 2026-11-28 11:18:44
+ [11:18:49] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:           12971         550       12562           0          29       12420
+Swap:              0           0           0
+END TEST: Ext4 using DAX Sat Nov 28 11:18:49 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-p/vtmp --kernel /tmp/ext4-triage/dax363/build/arch/x86/boot/bzImage -c ext4/dax -C 5 generic/363
+CPUS:      4
+MEM:       12971.6
+
+ext4/dax: 5 tests, 25 seconds
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+Totals: 5 tests, 0 skipped, 0 failures, 0 errors, 25s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/dax
+FSTESTSET: generic/363
+FSTESTOPT: count 5 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[   44.042366] reboot: Power down
+[   44.046234] I/O error, dev vda, sector 2899096 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+rm: cannot remove '/tmp/log.202611280618': No such file or directory
+[?7h

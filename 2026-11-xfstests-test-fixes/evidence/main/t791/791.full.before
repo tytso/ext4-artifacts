@@ -1,0 +1,57 @@
+device-mapper: remove ioctl on error-test.791  failed: No such device or address
+Command failed.
+wrote 262144/262144 bytes at offset 0
+256 KiB, 64 ops; 0.0001 sec (2.417 GiB/sec and 633663.3663 ops/sec)
+   0: [0..511]:        8257536..8258047   512   0x1
+file_blksz:65536:fs_blksz:65536
+8257536..8258047:512:65536:8257536
+victim file:
+0000000  58  58  58  58  58  58  58  58  58  58  58  58  58  58  58  58
+          X   X   X   X   X   X   X   X   X   X   X   X   X   X   X   X
+*
+0262144
+dmerror before:
+0 10485760 linear /dev/vdc 0
+
+<end table>
+dmerror after marking bad:
+0 8257793 linear /dev/vdc 0
+8257793 1 error /dev/vdc 8257793
+8257794 2227966 linear /dev/vdc 8257794
+
+<end table>
+dmerror after marking good:
+0 10485760 linear /dev/vdc 0
+
+<end table>
+fsnotify log
+fanotify active
+FAN_FS_ERROR (len=64)
+	fsid: af6acd37ca1e36f7
+	fh: d000d856c55e
+	decoded fh: inode=13 gen=1589991128
+	Generic Error Record: len=12
+	error: 5
+	error_count: 1
+---
+
+FAN_FS_ERROR (len=64)
+	fsid: af6acd37ca1e36f7
+	fh: d000d856c55e
+	decoded fh: inode=13 gen=1589991128
+	Generic Error Record: len=12
+	error: 5
+	error_count: 1
+---
+
+read 262144/262144 bytes at offset 0
+256 KiB, 64 ops; 0.0027 sec (90.711 MiB/sec and 23222.0610 ops/sec)
+read 262144/262144 bytes at offset 0
+256 KiB, 64 ops; 0.0496 sec (5.040 MiB/sec and 1290.1405 ops/sec)
+wrote 262144/262144 bytes at offset 0
+256 KiB, 64 ops; 0.0548 sec (4.561 MiB/sec and 1167.6062 ops/sec)
+wrote 262144/262144 bytes at offset 0
+256 KiB, 64 ops; 0.0034 sec (71.592 MiB/sec and 18327.6060 ops/sec)
+fanotify active
+umount: /vdc: not mounted.
+umount: /dev/vdc: not mounted.

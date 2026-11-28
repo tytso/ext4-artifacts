@@ -1,0 +1,71 @@
+mm/truncate: zero the exposed range of a clean folio in pagecache_isize_extended()
+
+pagecache_isize_extended() zeroes the part of the folio straddling the
+old i_size that a size extension exposes, but only if the folio is
+dirty.  Commit 52aecaee1c26 ("mm: zero range of eof folio exposed by
+inode size extension") reasoned that a clean folio "has either not been
+written or the post-eof portion was zeroed by writeback".
+
+Writeback only zeroes the part of the folio beyond the i_size it
+samples, and the callers increase i_size before they call
+pagecache_isize_extended().  Writeback of the folio that runs in
+between samples the new i_size, zeroes nothing, and still clears the
+dirty flag.  pagecache_isize_extended() then skips the zeroing, and
+data that was stored through a shared mapping beyond the old i_size is
+exposed as file data.  The window is wide for ext4 with delayed
+allocation, because the flusher locks the folio, allocates blocks, and
+samples i_size only when it submits the folio:
+
+  extending task                        flusher
+  --------------                        -------
+  ext4_truncate_up()
+    ext4_block_zero_eof()
+      zeroes up to the end of the
+      EOF block, unlocks the folio
+                                        mpage_prepare_extent_to_map()
+                                          folio_lock()
+                                        mpage_map_and_submit_extent()
+                                          allocates blocks
+    ext4_set_inode_size()
+    pagecache_isize_extended()
+      filemap_lock_folio() blocks
+                                        mpage_submit_folio()
+                                          folio_clear_dirty_for_io()
+                                          i_size_read()  /* new size */
+                                          no tail zeroing
+                                          folio_unlock()
+      folio is clean, nothing zeroed
+
+With the buffer_head based ext4 paths the stale bytes are only in the
+page cache, as the buffers behind them are not mapped.  They are read
+back until the folio is dropped, and a later write into one of those
+blocks writes them to disk.  With ext4's iomap buffered I/O path
+(buffered_iomap) blocks preallocated beyond the old i_size are written
+under the new i_size with the stale bytes in them.
+
+It takes no second thread to hit this: a write with RWF_DONTCACHE kicks
+the flusher since commit e1bf79628453 ("mm: kick writeback flusher for
+IOCB_DONTCACHE with targeted dirty tracking"), which then runs while
+the task goes on to extend the file.  On ext4 with a 1k block size:
+
+  pwritev2(fd, 8k ending at EOF, RWF_DONTCACHE)
+  mmap() the EOF page, fill [EOF, end of page) with 0x5a, munmap()
+  ftruncate(fd, EOF + 10k)
+  pread() of [EOF, end of page)
+
+returns 0x5a from the first block boundary after the old EOF to the end
+of the page, typically within a few thousand iterations of this loop,
+and also when the file is extended by a write, fallocate() or
+FALLOC_FL_ZERO_RANGE instead of ftruncate().  This is what makes fstests
+generic/363 (fsx -e 1) fail on ext4 with 1k blocks, with or without
+bigalloc.
+
+Zero the range whether or not the folio is dirty.  The range is beyond
+the old i_size, so it must read back as zeroes in any case, and the
+folio is locked and its mappings were write-protected just above.  If
+the folio was clean and the range was not zero, writeback has run under
+the new i_size and may have written part of the range, so mark the
+folio dirty to have the zeroes written as well.
+
+Fixes: 52aecaee1c26 ("mm: zero range of eof folio exposed by inode size extension")
+Cc: stable@vger.kernel.org

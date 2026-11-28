@@ -1,0 +1,30 @@
+== control: setquota for uid 23456 with nothing racing
+rc=0
+== forced race: setquota for uid 12345
+setquota is entering openat(/run/user/99999, 0x210000): removing the mount now
+mount removed while setquota was scanning: True
+setquota exit status: 0
+setquota stderr:
+setquota: Unable to get a filedescriptor from mountpoint: /run/credentials/telnet-getty@ttyS2.service: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+
+== repquota -unv /mnt/q
+*** Report for user quotas on device /dev/vdc
+Block grace time: 7days; Inode grace time: 7days
+                        Block limits                File limits
+User            used    soft    hard  grace    used  soft  hard  grace
+----------------------------------------------------------------------
+#0        --      20       0       0              2     0     0       
+#12345    --       0       1       1              0     1     1       
+#23456    --       0       7       7              0     7     7       
+
+
+== systemd units restarting in this VM (explains the extra credentials mount?)
+7
+Nov 28 11:14:53 kvm-xfstests systemd[1]: Started telnet-getty@ttyS3.service - Serial Getty on ttyS3.
+Nov 28 11:15:03 kvm-xfstests systemd[1]: telnet-getty@ttyS3.service: Deactivated successfully.
+Nov 28 11:15:03 kvm-xfstests systemd[1]: telnet-getty@ttyS3.service: Scheduled restart job, restart counter is at 2.
+Nov 28 11:15:03 kvm-xfstests systemd[1]: Started telnet-getty@ttyS3.service - Serial Getty on ttyS3.
+DONE

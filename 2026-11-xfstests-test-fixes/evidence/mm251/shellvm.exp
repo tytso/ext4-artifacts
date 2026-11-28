@@ -1,0 +1,20 @@
+#!/usr/bin/expect -f
+# usage: shellvm.exp <vm-name> <kernel> <timeout-sec> <guest command line> [extra kvm-xfstests args...]
+set name [lindex $argv 0]
+set kernel [lindex $argv 1]
+set timeout [lindex $argv 2]
+set cmd [lindex $argv 3]
+set extra [lrange $argv 4 end]
+set env(VMROOT) /tmp/ext4-triage/mm251
+spawn /tmp/ext4-triage/runvm.sh $name $kernel {*}$extra shell
+expect {
+  "\x1b\[6n"          { send "\x1b\[24;80R"; exp_continue }
+  "root@kvm-xfstests" { send "$cmd; poweroff -f\r" }
+  "Kernel panic"      { send "\x01x"; exit 2 }
+  timeout             { send "\x01x"; exit 3 }
+}
+expect {
+  eof                 { exit 0 }
+  "Kernel panic"      { send "\x01x"; exit 2 }
+  timeout             { send "\x01x"; exit 3 }
+}

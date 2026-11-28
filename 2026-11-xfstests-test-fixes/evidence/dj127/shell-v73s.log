@@ -1,0 +1,36 @@
+spawn /tmp/ext4-triage/runvm.sh v73s /tmp/ext4-triage/dj127/build-v73/arch/x86/boot/bzImage -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 00:00:00 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   15.200386] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   15.200389] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   15.434684] EXT4-fs (vdc): mounted filesystem fc881e36-8ae8-4aaf-abcb-c9542d18137d r/w with journalled data mode. Quota mode: none.
+[   15.563943] repro1.sh (404): drop_caches: 3
+[   15.648782] repro1.sh (404): drop_caches: 3
+[   15.750854] repro1.sh (404): drop_caches: 3
+[   16.439112] repro1.sh (404): drop_caches: 3
+[   16.482844] EXT4-fs (vdc): unmounting filesystem fc881e36-8ae8-4aaf-abcb-c9542d18137d.
+[   16.592049] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   16.830187] EXT4-fs (vdc): mounted filesystem 7c6769be-104f-4c12-b83a-eea72f901b22 r/w with journalled data mode. Quota mode: none.
+[   55.117581] EXT4-fs (vdc): unmounting filesystem 7c6769be-104f-4c12-b83a-eea72f901b22.
+Powering off.
+[   55.187607] ACPI: PM: Preparing to enter system sleep state S5
+[   55.194757] reboot: Power down
+[   55.202827] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[?7h

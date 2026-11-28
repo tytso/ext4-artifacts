@@ -1,0 +1,34 @@
+spawn /tmp/ext4-triage/runvm.sh g /tmp/ext4-triage/bzImage -r 6656 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/guest-trace2.sh 8 'echo 53000 > /proc/sys/vm/min_free__kbytes'; poweroff -f
+[?2004l[   15.690075] run fstests generic/251 at 2026-11-28 13:13:03
+[   63.295656] run fstests generic/251 at 2026-11-28 13:13:51
+[  111.072091] run fstests generic/251 at 2026-11-28 13:14:39
+[  160.119603] run fstests generic/251 at 2026-11-28 13:15:28
+[  208.178252] run fstests generic/251 at 2026-11-28 13:16:16
+[  259.024226] run fstests generic/251 at 2026-11-28 13:17:07
+[  309.004470] run fstests generic/251 at 2026-11-28 13:17:57
+[  354.787663] run fstests generic/251 at 2026-11-28 13:18:42
+Powering off.
+[  411.576131] reboot: Power down
+[  411.577800] I/O error, dev vda, sector 2899920 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+[  411.580895] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362490)
+rm: cannot remove '/tmp/log.202611280812': No such file or directory
+[?7h

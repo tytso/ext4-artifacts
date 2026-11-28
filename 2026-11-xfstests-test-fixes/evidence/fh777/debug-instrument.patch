@@ -1,0 +1,48 @@
+diff --git a/fs/exportfs/expfs.c b/fs/exportfs/expfs.c
+index b5768f94fbb5..ce142b0af834 100644
+--- a/fs/exportfs/expfs.c
++++ b/fs/exportfs/expfs.c
+@@ -131,12 +131,18 @@ static struct dentry *reconnect_one(struct vfsmount *mnt,
+ 	if (IS_ERR(parent)) {
+ 		dprintk("get_parent of %llu failed, err %ld\n",
+ 			dentry->d_inode->i_ino, PTR_ERR(parent));
++		trace_printk("FH777 reconnect_one: get_parent(ino %llu) failed, err %ld\n",
++			     (unsigned long long)dentry->d_inode->i_ino,
++			     PTR_ERR(parent));
+ 		return parent;
+ 	}
+ 
+ 	dprintk("%s: find name of %llu in %llu\n", __func__,
+ 		dentry->d_inode->i_ino, parent->d_inode->i_ino);
+ 	err = exportfs_get_name(mnt, parent, nbuf, dentry);
++	trace_printk("FH777 reconnect_one: get_name(ino %llu in parent %llu) = %d\n",
++		     (unsigned long long)dentry->d_inode->i_ino,
++		     (unsigned long long)parent->d_inode->i_ino, err);
+ 	if (err == -ENOENT)
+ 		goto out_reconnected;
+ 	if (err)
+@@ -587,6 +593,9 @@ exportfs_decode_fh_raw(struct vfsmount *mnt, struct fid *fid, int fh_len,
+ 	}
+ 
+  err_result:
++	trace_printk("FH777 exportfs_decode_fh_raw: ino %llu dir %d -> err %d\n",
++		     (unsigned long long)result->d_inode->i_ino,
++		     d_is_dir(result), err);
+ 	dput(result);
+ 	return ERR_PTR(err);
+ }
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad49f..2790656c9467 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -1670,6 +1670,10 @@ struct dentry *ext4_get_parent(struct dentry *child)
+ 	struct buffer_head *bh;
+ 
+ 	bh = ext4_find_entry(d_inode(child), &dotdot_name, &de, NULL);
++	trace_printk("FH777 ext4_get_parent: dir ino %llu inline_data %d: ext4_find_entry(\"..\") = %ld\n",
++		     (unsigned long long)d_inode(child)->i_ino,
++		     ext4_has_inline_data(d_inode(child)),
++		     IS_ERR(bh) ? PTR_ERR(bh) : (bh ? 1L : 0L));
+ 	if (IS_ERR(bh))
+ 		return ERR_CAST(bh);
+ 	if (!bh)

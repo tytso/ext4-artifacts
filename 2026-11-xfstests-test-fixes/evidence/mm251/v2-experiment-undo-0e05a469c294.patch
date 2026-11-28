@@ -1,0 +1,13 @@
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913..bdf3f7972fba 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -4815,7 +4815,7 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ 	 * Costly __GFP_NORETRY callers have a cheap fallback, so don't stall
+ 	 * them in reclaim or compaction. __GFP_THISNODE callers are exempt.
+ 	 */
+-	if (costly_order && (gfp_mask & __GFP_NORETRY) &&
++	if (0 && costly_order && (gfp_mask & __GFP_NORETRY) &&
+ 	    !(gfp_mask & __GFP_THISNODE))
+ 		gfp_mask &= ~__GFP_DIRECT_RECLAIM;
+ 

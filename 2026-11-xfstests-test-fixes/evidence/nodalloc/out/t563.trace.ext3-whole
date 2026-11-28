@@ -1,0 +1,59 @@
+          xfs_io-577     [000] .....    19.376192: block_bio_queue: 7,0 R 137944 + 8 [xfs_io]
+          xfs_io-577     [000] .....    19.377818: <stack trace>
+ => do_trace_event_raw_event_block_bio
+ => trace_event_raw_event_block_bio
+ => submit_bio_noacct_nocheck
+ => ext4_read_bh
+ => ext4_get_branch
+ => ext4_ind_map_blocks
+ => ext4_map_query_blocks
+ => ext4_map_blocks
+ => _ext4_get_block
+ => ext4_block_write_begin
+ => ext4_write_begin
+ => generic_perform_write
+ => ext4_buffered_write_iter
+ => vfs_write
+ => ksys_pwrite64
+ => do_syscall_64
+ => entry_SYSCALL_64_after_hwframe
+    kworker/u8:2-40      [000] .....    19.377877: block_bio_queue: 253,32 R 137944 + 8 [kworker/u8:2]
+    kworker/u8:2-40      [000] .....    19.377882: <stack trace>
+ => do_trace_event_raw_event_block_bio
+ => trace_event_raw_event_block_bio
+ => submit_bio_noacct_nocheck
+ => __blkdev_direct_IO_async
+ => blkdev_read_iter
+ => lo_rw_aio.isra.0
+ => loop_process_work
+ => process_one_work
+ => worker_thread
+ => kthread
+ => ret_from_fork
+ => ret_from_fork_asm
+          xfs_io-577     [000] .....    19.383833: block_bio_queue: 7,0 R 137952 + 8 [xfs_io]
+          xfs_io-577     [000] .....    19.383843: <stack trace>
+ => do_trace_event_raw_event_block_bio
+ => trace_event_raw_event_block_bio
+ => submit_bio_noacct_nocheck
+ => ext4_read_bh
+ => ext4_get_branch
+ => ext4_ind_map_blocks
+ => ext4_map_query_blocks
+ => ext4_map_blocks
+ => _ext4_get_block
+ => ext4_block_write_begin
+ => ext4_write_begin
+ => generic_perform_write
+ => ext4_buffered_write_iter
+ => vfs_write
+ => ksys_pwrite64
+ => do_syscall_64
+ => entry_SYSCALL_64_after_hwframe
+    kworker/u8:2-40      [000] .....    19.383872: block_bio_queue: 253,32 R 137952 + 8 [kworker/u8:2]
+          xfs_io-577     [000] .....    19.387111: block_bio_queue: 7,0 R 137960 + 8 [xfs_io]
+    kworker/u8:2-40      [000] .....    19.387138: block_bio_queue: 253,32 R 137960 + 8 [kworker/u8:2]
+          xfs_io-577     [000] .....    19.392689: block_bio_queue: 7,0 R 137968 + 8 [xfs_io]
+    kworker/u8:2-40      [000] .....    19.392719: block_bio_queue: 253,32 R 137968 + 8 [kworker/u8:2]
+          xfs_io-577     [000] .....    19.396056: block_bio_queue: 7,0 R 137976 + 8 [xfs_io]
+    kworker/u8:2-40      [000] .....    19.396082: block_bio_queue: 253,32 R 137976 + 8 [kworker/u8:2]

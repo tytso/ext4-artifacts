@@ -1,0 +1,115 @@
+          xfs_io-504     [000] .....    18.421408: block_bio_queue: 7,0 R 10822 + 2 [xfs_io]
+          xfs_io-504     [000] .....    18.421439: <stack trace>
+ => do_trace_event_raw_event_block_bio
+ => trace_event_raw_event_block_bio
+ => submit_bio_noacct_nocheck
+ => ext4_read_bh
+ => ext4_get_branch
+ => ext4_ind_map_blocks
+ => ext4_map_query_blocks
+ => ext4_map_blocks
+ => _ext4_get_block
+ => ext4_block_write_begin
+ => ext4_write_begin
+ => generic_perform_write
+ => ext4_buffered_write_iter
+ => vfs_write
+ => ksys_pwrite64
+ => do_syscall_64
+ => entry_SYSCALL_64_after_hwframe
+    kworker/u8:0-13      [000] .....    18.421472: block_bio_queue: 253,32 R 10822 + 2 [kworker/u8:0]
+    kworker/u8:0-13      [000] .....    18.421476: <stack trace>
+ => do_trace_event_raw_event_block_bio
+ => trace_event_raw_event_block_bio
+ => submit_bio_noacct_nocheck
+ => __blkdev_direct_IO_async
+ => blkdev_read_iter
+ => lo_rw_aio.isra.0
+ => loop_process_work
+ => process_one_work
+ => worker_thread
+ => kthread
+ => ret_from_fork
+ => ret_from_fork_asm
+          xfs_io-504     [000] .....    18.425965: block_bio_queue: 7,0 R 10824 + 2 [xfs_io]
+          xfs_io-504     [000] .....    18.425986: <stack trace>
+ => do_trace_event_raw_event_block_bio
+ => trace_event_raw_event_block_bio
+ => submit_bio_noacct_nocheck
+ => ext4_read_bh
+ => ext4_get_branch
+ => ext4_ind_map_blocks
+ => ext4_map_query_blocks
+ => ext4_map_blocks
+ => _ext4_get_block
+ => ext4_block_write_begin
+ => ext4_write_begin
+ => generic_perform_write
+ => ext4_buffered_write_iter
+ => vfs_write
+ => ksys_pwrite64
+ => do_syscall_64
+ => entry_SYSCALL_64_after_hwframe
+    kworker/u8:0-13      [000] .....    18.426032: block_bio_queue: 253,32 R 10824 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.426470: block_bio_queue: 7,0 R 10826 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.426482: block_bio_queue: 253,32 R 10826 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.427480: block_bio_queue: 7,0 R 10828 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.427494: block_bio_queue: 253,32 R 10828 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.428575: block_bio_queue: 7,0 R 10830 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.428607: block_bio_queue: 253,32 R 10830 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.430562: block_bio_queue: 7,0 R 10832 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.430611: block_bio_queue: 253,32 R 10832 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.431546: block_bio_queue: 7,0 R 10834 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.431575: block_bio_queue: 253,32 R 10834 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.432755: block_bio_queue: 7,0 R 10836 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.432790: block_bio_queue: 253,32 R 10836 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.436352: block_bio_queue: 7,0 R 10838 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.436390: block_bio_queue: 253,32 R 10838 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.437806: block_bio_queue: 7,0 R 10840 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.437847: block_bio_queue: 253,32 R 10840 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.438820: block_bio_queue: 7,0 R 10842 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.438849: block_bio_queue: 253,32 R 10842 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.439731: block_bio_queue: 7,0 R 10844 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.439742: block_bio_queue: 253,32 R 10844 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.440778: block_bio_queue: 7,0 R 10846 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.440790: block_bio_queue: 253,32 R 10846 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.441832: block_bio_queue: 7,0 R 10848 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.441860: block_bio_queue: 253,32 R 10848 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.442951: block_bio_queue: 7,0 R 10850 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.442977: block_bio_queue: 253,32 R 10850 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.444000: block_bio_queue: 7,0 R 10852 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.444014: block_bio_queue: 253,32 R 10852 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.444924: block_bio_queue: 7,0 R 10854 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.444955: block_bio_queue: 253,32 R 10854 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.445704: block_bio_queue: 7,0 R 10856 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.445717: block_bio_queue: 253,32 R 10856 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.446720: block_bio_queue: 7,0 R 10858 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.446734: block_bio_queue: 253,32 R 10858 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.447849: block_bio_queue: 7,0 R 10860 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.447875: block_bio_queue: 253,32 R 10860 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.448862: block_bio_queue: 7,0 R 10862 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.448889: block_bio_queue: 253,32 R 10862 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.452999: block_bio_queue: 7,0 R 10864 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.453038: block_bio_queue: 253,32 R 10864 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.454064: block_bio_queue: 7,0 R 10866 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.454080: block_bio_queue: 253,32 R 10866 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.455056: block_bio_queue: 7,0 R 10868 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.455093: block_bio_queue: 253,32 R 10868 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.455977: block_bio_queue: 7,0 R 10870 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.455989: block_bio_queue: 253,32 R 10870 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.457040: block_bio_queue: 7,0 R 10872 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.457056: block_bio_queue: 253,32 R 10872 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.458310: block_bio_queue: 7,0 R 10874 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.458346: block_bio_queue: 253,32 R 10874 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.459331: block_bio_queue: 7,0 R 10876 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.459357: block_bio_queue: 253,32 R 10876 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.461983: block_bio_queue: 7,0 R 10878 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.462023: block_bio_queue: 253,32 R 10878 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.462885: block_bio_queue: 7,0 R 10880 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.462899: block_bio_queue: 253,32 R 10880 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.463804: block_bio_queue: 7,0 R 11202 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.463818: block_bio_queue: 253,32 R 11202 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.464831: block_bio_queue: 7,0 R 11204 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.464856: block_bio_queue: 253,32 R 11204 + 2 [kworker/u8:0]
+          xfs_io-504     [000] .....    18.465885: block_bio_queue: 7,0 R 11206 + 2 [xfs_io]
+    kworker/u8:0-13      [000] .....    18.465909: block_bio_queue: 253,32 R 11206 + 2 [kworker/u8:0]

@@ -1,0 +1,81 @@
+Subject: [PATCH 3/3] e2fsck: don't fail journal recovery on a stale or incomplete fast commit
+
+The fast commit blocks are not erased when the transaction that they
+belong to is committed to the regular journal.  If the file system
+crashes before the next fast commit is written, the fast commit area
+starts with a head tag that has the tid of the previous transaction.
+The kernel has always ended the scan there (JBD2_FC_REPLAY_STOP), but
+e2fsck returns -EINVAL, and the journal recovery fails:
+
+  e2fsck: Invalid argument while recovering journal of /dev/vdc
+
+e2fsck then resets the journal, so the transactions which were
+committed to the regular journal are not replayed either.
+
+Similarly, if the system crashes while the first fast commit after a
+full commit is being written, the fast commit area can hold the head of
+that fast commit followed by blocks which still hold zeroes or a fast
+commit of an older transaction.  e2fsck treats the unknown tag or the
+tail that does not match as an error as long as it has not seen a valid
+tail.  The tail is written last and fsync() does not return before it
+is on disk, so such a fast commit was never reported as durable.  The
+kernel drops it since commit ff06f373c1d7 ("ext4: don't fail journal
+recovery on an incomplete fast commit"); do the same.
+
+Tags which fail validation before a valid tail has been seen are still
+reported as a corrupted journal.
+---
+diff --git a/e2fsck/journal.c b/e2fsck/journal.c
+index b906b201..87c35926 100644
+--- a/e2fsck/journal.c
++++ b/e2fsck/journal.c
+@@ -449,6 +449,20 @@ static void ext4_fc_replay_cleanup(e2fsck_t ctx)
+ 	memset(state, 0, sizeof(*state));
+ }
+ 
++/*
++ * Scan the fast commit area, like ext4_fc_replay_scan() in the kernel.
++ *
++ * A head tag with an unexpected tid, an unknown tag, or a tail that does not
++ * match ends the scan without an error.  The first is what the fast commit
++ * area looks like after the transaction which the fast commits belonged to
++ * has been committed to the regular journal: the fast commit blocks are not
++ * erased.  The others are what a fast commit that was only partially written
++ * before a crash looks like: its last blocks still hold zeroes, or a fast
++ * commit of an older transaction.  The tail is written last and fsync() does
++ * not return before the tail is on disk, so such a fast commit was never
++ * reported as durable and is simply dropped, like a transaction without a
++ * commit block.
++ */
+ static int ext4_fc_replay_scan(journal_t *j, struct buffer_head *bh,
+ 				int off, tid_t expected_tid)
+ {
+@@ -597,8 +611,7 @@ chksum_tag:
+ 			    le32_to_cpu(tail.fc_crc) == state->fc_crc) {
+ 				state->fc_replay_num_tags = state->fc_cur_tag;
+ 			} else {
+-				ret = state->fc_replay_num_tags ?
+-					JBD2_FC_REPLAY_STOP : -EFSBADCRC;
++				ret = JBD2_FC_REPLAY_STOP;
+ 			}
+ 			state->fc_crc = 0;
+ 			break;
+@@ -615,7 +628,7 @@ chksum_tag:
+ 				break;
+ 			}
+ 			if (le32_to_cpu(head.fc_tid) != expected_tid) {
+-				ret = -EINVAL;
++				ret = JBD2_FC_REPLAY_STOP;
+ 				break;
+ 			}
+ 			state->fc_cur_tag++;
+@@ -623,8 +636,7 @@ chksum_tag:
+ 					sizeof(tl) + tag_len);
+ 			break;
+ 		default:
+-			ret = state->fc_replay_num_tags ?
+-				JBD2_FC_REPLAY_STOP : -ECANCELED;
++			ret = JBD2_FC_REPLAY_STOP;
+ 		}
+ 		if (ret < 0 || ret == JBD2_FC_REPLAY_STOP)
+ 			break;

@@ -1,0 +1,317 @@
+CMDLINE: ""
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/ext3 ext4/ext3conv ext4/64k"
+FSTESTSET: "generic/791"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "1969.75"
+               total        used        free      shared  buff/cache   available
+Mem:            1969         231        1726           0         144        1738
+Swap:              0           0           0
+BEGIN TEST ext3 (1 test): Ext4 4k block emulating ext3 Sat Nov 28 11:46:19 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/791         [11:46:21][failed, exit status 1] [11:46:22]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:46:22.466413808 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:23][failed, exit status 1] [11:46:24]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:46:24.052052749 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:24][failed, exit status 1] [11:46:25]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:46:25.629414555 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:26][failed, exit status 1] [11:46:27]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:46:27.176947537 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:27][failed, exit status 1] [11:46:28]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:46:28.646709219 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/791
+Failures: generic/791
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         257        1771           0          29        1712
+Swap:              0           0           0
+END TEST: Ext4 4k block emulating ext3 Sat Nov 28 11:46:29 UTC 2026
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:46:32 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^flex_bg
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/791         [11:46:34][failed, exit status 1] [11:46:35]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/791.out.bad	2026-11-28 11:46:35.557761960 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3conv/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:36][failed, exit status 1] [11:46:37]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/791.out.bad	2026-11-28 11:46:37.769671118 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3conv/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:38][failed, exit status 1] [11:46:39]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/791.out.bad	2026-11-28 11:46:39.892852352 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3conv/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:40][failed, exit status 1] [11:46:41]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/791.out.bad	2026-11-28 11:46:41.898227488 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3conv/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:46:42][failed, exit status 1] [11:46:43]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/791.out.bad	2026-11-28 11:46:43.674201330 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3conv/generic/791.out.bad'  to see the entire diff)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/791
+Failures: generic/791
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         231        1797           0          29        1738
+Swap:              0           0           0
+END TEST: Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:46:44 UTC 2026
+Warning: blocksize 65536 not usable on most systems.
+Warning: 65536-byte blocks too big for system (max 4096), forced to continue
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:46:46 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 65536
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 65536 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791  6s ...  [11:46:49] [11:46:55]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:46:55.971408738 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791  6s ...  [11:46:56] [11:47:02]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:47:02.259183960 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791  6s ...  [11:47:02] [11:47:08]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:47:08.607140633 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791  6s ...  [11:47:09] [11:47:15]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:47:15.304590633 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791  6s ...  [11:47:15] [11:47:22]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:47:22.305014309 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/791
+Failures: generic/791
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-64k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         203        1824           0          30        1766
+Swap:              0           0           0
+END TEST: Ext4 64k block Sat Nov 28 11:47:24 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+CPUS:      2
+MEM:       1969.75
+
+ext4/ext3: 1 tests, 1 failures, 8 seconds
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+ext4/ext3conv: 1 tests, 1 failures, 10 seconds
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+ext4/64k: 1 tests, 1 failures, 34 seconds
+  generic/791  Failed   6s
+  generic/791  Failed   6s
+  generic/791  Failed   6s
+  generic/791  Failed   6s
+  generic/791  Failed   7s
+Totals: 15 tests, 0 skipped, 15 failures, 0 errors, 41s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/ext3 ext4/ext3conv ext4/64k
+FSTESTSET: generic/791
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k

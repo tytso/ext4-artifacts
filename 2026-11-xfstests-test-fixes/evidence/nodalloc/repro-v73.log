@@ -1,0 +1,284 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/nodalloc/vm-nodalloc-r/vtmp --kernel /tmp/ext4-triage/nodalloc/build73/arch/x86/boot/bzImage -r 7680 -c ext4/ext3,ext4/ext3conv generic/563 generic/791"
+KERNEL: kernel	7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/ext3 ext4/ext3conv"
+FSTESTSET: "generic/563 generic/791"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7440.36"
+               total        used        free      shared  buff/cache   available
+Mem:            7440         299        7204           0         143        7140
+Swap:              0           0           0
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:22:32 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:13 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/563         [11:22:34][   10.209451] run fstests generic/563 at 2026-11-28 11:22:34
+ [11:22:38]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+    --- tests/generic/563.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/563.out.bad	2026-11-28 11:22:38.381753623 +0000
+    @@ -3,7 +3,8 @@
+     read is in range
+     write is in range
+     write -> read/write
+    -read is in range
+    +read has value of 66560
+    +read is NOT in range -33792 .. 33792
+     write is in range
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/563.out /results/ext4/results-ext3/generic/563.out.bad'  to see the entire diff)
+generic/563         [11:22:39][   14.763615] run fstests generic/563 at 2026-11-28 11:22:39
+ [11:22:42]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+    --- tests/generic/563.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/563.out.bad	2026-11-28 11:22:42.667291005 +0000
+    @@ -3,7 +3,8 @@
+     read is in range
+     write is in range
+     write -> read/write
+    -read is in range
+    +read has value of 66560
+    +read is NOT in range -33792 .. 33792
+     write is in range
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/563.out /results/ext4/results-ext3/generic/563.out.bad'  to see the entire diff)
+generic/563         [11:22:43][   19.196275] run fstests generic/563 at 2026-11-28 11:22:43
+ [11:22:47]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+    --- tests/generic/563.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/563.out.bad	2026-11-28 11:22:47.512126611 +0000
+    @@ -3,7 +3,8 @@
+     read is in range
+     write is in range
+     write -> read/write
+    -read is in range
+    +read has value of 66560
+    +read is NOT in range -33792 .. 33792
+     write is in range
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/563.out /results/ext4/results-ext3/generic/563.out.bad'  to see the entire diff)
+generic/563         [11:22:48][   23.845071] run fstests generic/563 at 2026-11-28 11:22:48
+ [11:22:51]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+    --- tests/generic/563.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/563.out.bad	2026-11-28 11:22:51.995268988 +0000
+    @@ -3,7 +3,8 @@
+     read is in range
+     write is in range
+     write -> read/write
+    -read is in range
+    +read has value of 66560
+    +read is NOT in range -33792 .. 33792
+     write is in range
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/563.out /results/ext4/results-ext3/generic/563.out.bad'  to see the entire diff)
+generic/563         [11:22:52][   28.413809] run fstests generic/563 at 2026-11-28 11:22:52
+[   31.395851] EXT4-fs unmount: 2 callbacks suppressed
+ [11:22:55]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+    --- tests/generic/563.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/563.out.bad	2026-11-28 11:22:55.929903570 +0000
+    @@ -3,7 +3,8 @@
+     read is in range
+     write is in range
+     write -> read/write
+    -read is in range
+    +read has value of 66560
+    +read is NOT in range -33792 .. 33792
+     write is in range
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/563.out /results/ext4/results-ext3/generic/563.out.bad'  to see the entire diff)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791         [11:22:56][   32.274074] run fstests generic/791 at 2026-11-28 11:22:56
+[failed, exit status 1] [11:22:57]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:22:57.976208578 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:22:58][   34.530004] run fstests generic/791 at 2026-11-28 11:22:58
+[failed, exit status 1] [11:23:00]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:23:00.241637039 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:23:01][   36.705327] run fstests generic/791 at 2026-11-28 11:23:01
+[failed, exit status 1] [11:23:02]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:23:02.345486329 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:23:03][   38.804471] run fstests generic/791 at 2026-11-28 11:23:03
+[failed, exit status 1] [11:23:04]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:23:04.458218833 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:23:05][   40.947188] run fstests generic/791 at 2026-11-28 11:23:05
+[failed, exit status 1] [11:23:06]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3/generic/791.out.bad	2026-11-28 11:23:06.959868259 +0000
+    @@ -1,20 +1,3 @@
+     QA output created by 791
+    -Try buffered read
+    -pread: Input/output error
+    -Try directio read
+    -pread: Input/output error
+    -Try directio write
+    -pwrite: Input/output error
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-ext3/generic/791.out.bad'  to see the entire diff)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/563 generic/791
+Failures: generic/563 generic/791
+Failed 2 of 2 tests
+Xunit report: /results/ext4/results-ext3/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7440         299        7261           0          28        7140
+Swap:              0           0           0
+END TEST: Ext4 4k block emulating ext3 Sat Nov 28 11:23:08 UTC 2026
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:23:12 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^flex_bg
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:13 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/563  2s ...  [11:23:16][   51.727306] run fstests generic/563 at 2026-11-28 11:23:16
+ [11:23:19] 3s
+generic/791  6s ...  [11:23:20][   55.931776] run fstests generic/791 at 2026-11-28 11:23:20
+[   59.047424] EXT4-fs warning (device dm-0): ext4_end_bio:360: I/O error 10 writing to inode 13 starting block 66562)
+[   59.047433] Buffer I/O error on device dm-0, logical block 66560
+[   59.047443] Buffer I/O error on device dm-0, logical block 66561
+[   59.047444] Buffer I/O error on device dm-0, logical block 66562
+[   59.047445] Buffer I/O error on device dm-0, logical block 66563
+[   61.536953] EXT4-fs unmount: 2 callbacks suppressed
+ [11:23:27] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7440         281        7280           0          28        7159
+Swap:              0           0           0
+END TEST: Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:23:28 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:13 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/nodalloc/vm-nodalloc-r/vtmp --kernel /tmp/ext4-triage/nodalloc/build73/arch/x86/boot/bzImage -r 7680 -c ext4/ext3,ext4/ext3conv generic/563 generic/791
+CPUS:      2
+MEM:       7440.36
+
+ext4/ext3: 2 tests, 2 failures, 34 seconds
+  generic/563  Failed   4s
+  generic/563  Failed   3s
+  generic/563  Failed   4s
+  generic/563  Failed   3s
+  generic/563  Failed   3s
+  generic/791  Failed   1s
+  generic/791  Failed   2s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+  generic/791  Failed   1s
+ext4/ext3conv: 2 tests, 13 seconds
+  generic/563  Pass     3s
+  generic/791  Pass     7s
+Totals: 12 tests, 0 skipped, 10 failures, 0 errors, 33s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/ext3 ext4/ext3conv
+FSTESTSET: generic/563 generic/791
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k
+[   65.082092] reboot: Power down
+[   65.085334] I/O error, dev vda, sector 2899408 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.091572] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362426)
+[   65.096261] Buffer I/O error on device vda, logical block 362426
+[   65.099096] I/O error, dev vda, sector 2899312 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.103477] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362414)
+[   65.108432] Buffer I/O error on device vda, logical block 362414
+[   65.111560] I/O error, dev vda, sector 2899296 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.115554] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362412)
+[   65.120767] Buffer I/O error on device vda, logical block 362412
+[   65.124531] I/O error, dev vda, sector 2899280 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.128684] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362410)
+[   65.134033] Buffer I/O error on device vda, logical block 362410
+[   65.137061] I/O error, dev vda, sector 2899264 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.141197] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362408)
+[   65.146323] Buffer I/O error on device vda, logical block 362408
+[   65.148992] I/O error, dev vda, sector 2899248 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.153040] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362406)
+[   65.157698] Buffer I/O error on device vda, logical block 362406
+[   65.160590] I/O error, dev vda, sector 2898440 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.166351] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362305)
+[   65.172713] Buffer I/O error on device vda, logical block 362305
+[   65.175545] I/O error, dev vda, sector 2898376 op 0x1:(WRITE) flags 0x800 phys_seg 3 prio class 2
+[   65.179720] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362297)
+[   65.184597] Buffer I/O error on device vda, logical block 362297
+[   65.187503] Buffer I/O error on device vda, logical block 362298
+[   65.190601] Buffer I/O error on device vda, logical block 362299
+[   65.193821] I/O error, dev vda, sector 2898016 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.198047] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362252)
+[   65.202883] I/O error, dev vda, sector 2897976 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   65.206703] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362247)
+rm: cannot remove '/tmp/log.202611280622': No such file or directory
+[?7h

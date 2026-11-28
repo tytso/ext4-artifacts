@@ -1,0 +1,21 @@
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..f3ef10532ea9 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -6300,6 +6300,16 @@ void ext4_set_inode_mapping_order(struct inode *inode)
+ 		max_order = min_order;
+ 
+ 	mapping_set_folio_order_range(inode->i_mapping, min_order, max_order);
++
++	/*
++	 * There is no smaller folio to fall back to if a minimum order folio
++	 * cannot be allocated, and the page allocator does not retry orders
++	 * above PAGE_ALLOC_COSTLY_ORDER unless it is asked to.
++	 */
++	if (min_order > PAGE_ALLOC_COSTLY_ORDER)
++		mapping_set_gfp_mask(inode->i_mapping,
++				     mapping_gfp_mask(inode->i_mapping) |
++				     __GFP_RETRY_MAYFAIL);
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_set_inode_mapping_order);
+ 

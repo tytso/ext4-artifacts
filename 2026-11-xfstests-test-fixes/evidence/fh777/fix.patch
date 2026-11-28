@@ -1,0 +1,105 @@
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index dc2c181337a1..f91dd2079425 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -4091,6 +4091,8 @@ extern bool empty_inline_dir(struct inode *dir, int *has_inline_data);
+ extern struct buffer_head *ext4_get_first_inline_block(struct inode *inode,
+ 					struct ext4_dir_entry_2 **parent_de,
+ 					int *retval);
++extern int ext4_get_inline_dir_parent(struct inode *dir, __u32 *parent_ino,
++				      int *has_inline_data);
+ extern void *ext4_read_inline_link(struct inode *inode);
+ 
+ struct iomap;
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce4796..e7763dd86e83 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -1593,6 +1593,43 @@ struct buffer_head *ext4_get_first_inline_block(struct inode *inode,
+ 	return iloc.bh;
+ }
+ 
++/*
++ * Get the inode number of the parent of an inline directory.
++ *
++ * An inline directory has no "." and ".." entries.  The inode number of
++ * the parent is stored in the first EXT4_INLINE_DOTDOT_SIZE bytes of
++ * i_block, in front of the real entries, so ".." can not be found by
++ * ext4_find_inline_entry().
++ *
++ * Returns 0 and sets *parent_ino on success.  If the directory has been
++ * converted to a block based directory in the meantime, *has_inline_data
++ * is cleared and the caller must look up ".." in the first directory block.
++ */
++int ext4_get_inline_dir_parent(struct inode *dir, __u32 *parent_ino,
++			       int *has_inline_data)
++{
++	struct ext4_dir_entry_2 *de;
++	struct ext4_iloc iloc;
++	int ret;
++
++	ret = ext4_get_inode_loc(dir, &iloc);
++	if (ret)
++		return ret;
++
++	down_read(&EXT4_I(dir)->xattr_sem);
++	if (!ext4_has_inline_data(dir)) {
++		*has_inline_data = 0;
++		goto out;
++	}
++
++	de = (struct ext4_dir_entry_2 *)ext4_raw_inode(&iloc)->i_block;
++	*parent_ino = le32_to_cpu(de->inode);
++out:
++	up_read(&EXT4_I(dir)->xattr_sem);
++	brelse(iloc.bh);
++	return 0;
++}
++
+ /*
+  * Try to create the inline data for the new dir.
+  * If it succeeds, return 0, otherwise return the error.
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad49f..e51dd9a2f98f 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -1665,17 +1665,31 @@ static struct dentry *ext4_lookup(struct inode *dir, struct dentry *dentry, unsi
+ 
+ struct dentry *ext4_get_parent(struct dentry *child)
+ {
+-	__u32 ino;
++	struct inode *dir = d_inode(child);
++	__u32 ino = 0;
+ 	struct ext4_dir_entry_2 * de = NULL;
+ 	struct buffer_head *bh;
++	int has_inline_data = 0;
+ 
+-	bh = ext4_find_entry(d_inode(child), &dotdot_name, &de, NULL);
+-	if (IS_ERR(bh))
+-		return ERR_CAST(bh);
+-	if (!bh)
+-		return ERR_PTR(-ENOENT);
+-	ino = le32_to_cpu(de->inode);
+-	brelse(bh);
++	/* An inline directory has no ".." entry which could be looked up */
++	if (ext4_has_inline_data(dir)) {
++		int err;
++
++		has_inline_data = 1;
++		err = ext4_get_inline_dir_parent(dir, &ino, &has_inline_data);
++		if (err)
++			return ERR_PTR(err);
++	}
++
++	if (!has_inline_data) {
++		bh = ext4_find_entry(dir, &dotdot_name, &de, NULL);
++		if (IS_ERR(bh))
++			return ERR_CAST(bh);
++		if (!bh)
++			return ERR_PTR(-ENOENT);
++		ino = le32_to_cpu(de->inode);
++		brelse(bh);
++	}
+ 
+ 	if (!ext4_valid_inum(child->d_sb, ino)) {
+ 		EXT4_ERROR_INODE(d_inode(child),

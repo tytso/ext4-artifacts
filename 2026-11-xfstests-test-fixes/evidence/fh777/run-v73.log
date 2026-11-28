@@ -1,0 +1,421 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/fh777/vm-v73/vtmp --kernel /tmp/ext4-triage/fh777/bzImage-v73 -a -c ext4/adv,ext4/inline,ext4/4k generic/477 generic/777"
+KERNEL: kernel	7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:20:01 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/adv ext4/inline ext4/4k"
+FSTESTSET: "generic/477 generic/777"
+FSTESTEXC: ""
+FSTESTOPT: ""
+MNTOPTS: ""
+CPUS: "2"
+MEM: "1970.12"
+               total        used        free      shared  buff/cache   available
+Mem:            1970         209        1750           0         142        1760
+Swap:              0           0           0
+BEGIN TEST adv (2 tests): Ext4 advanced features (inline_data, fast_commit) Sat Nov 28 11:21:07 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O inline_data,fast_commit
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:20:01 EST 2026
+MKFS_OPTIONS  -- -F -q -O inline_data,fast_commit /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/477         [11:21:10][   10.120820] run fstests generic/477 at 2026-11-28 11:21:10
+ [11:21:13]- output mismatch (see /results/ext4/results-adv/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/477.out.bad	2026-11-28 11:21:13.371898423 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-adv/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:14][   13.551165] run fstests generic/477 at 2026-11-28 11:21:14
+ [11:21:16]- output mismatch (see /results/ext4/results-adv/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/477.out.bad	2026-11-28 11:21:16.165927099 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-adv/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:16][   16.395293] run fstests generic/477 at 2026-11-28 11:21:17
+ [11:21:19]- output mismatch (see /results/ext4/results-adv/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/477.out.bad	2026-11-28 11:21:19.366028855 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-adv/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:20][   19.466917] run fstests generic/477 at 2026-11-28 11:21:20
+ [11:21:22]- output mismatch (see /results/ext4/results-adv/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/477.out.bad	2026-11-28 11:21:22.385203987 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-adv/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:23][   22.473853] run fstests generic/477 at 2026-11-28 11:21:23
+ [11:21:25]- output mismatch (see /results/ext4/results-adv/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/477.out.bad	2026-11-28 11:21:25.217666694 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-adv/generic/477.out.bad'  to see the entire diff)
+generic/477 aggregate results across 5 runs: fail=5 (100.0%)
+generic/777         [11:21:25][   25.293813] run fstests generic/777 at 2026-11-28 11:21:25
+ [11:21:28]- output mismatch (see /results/ext4/results-adv/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/777.out.bad	2026-11-28 11:21:28.039649080 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-adv/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:21:28][   28.203978] run fstests generic/777 at 2026-11-28 11:21:28
+ [11:21:30]- output mismatch (see /results/ext4/results-adv/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/777.out.bad	2026-11-28 11:21:30.875394570 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-adv/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:21:31][   31.003584] run fstests generic/777 at 2026-11-28 11:21:31
+[   31.492292] EXT4-fs unmount: 15 callbacks suppressed
+ [11:21:34]- output mismatch (see /results/ext4/results-adv/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/777.out.bad	2026-11-28 11:21:34.131009336 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-adv/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:21:35][   34.475366] run fstests generic/777 at 2026-11-28 11:21:35
+ [11:21:37]- output mismatch (see /results/ext4/results-adv/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/777.out.bad	2026-11-28 11:21:37.223670507 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-adv/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:21:38][   37.408763] run fstests generic/777 at 2026-11-28 11:21:38
+ [11:21:40]- output mismatch (see /results/ext4/results-adv/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-adv/generic/777.out.bad	2026-11-28 11:21:40.139050501 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-adv/generic/777.out.bad'  to see the entire diff)
+generic/777 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/477 generic/777
+Failures: generic/477 generic/777
+Failed 2 of 2 tests
+Xunit report: /results/ext4/results-adv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1970         191        1838           0          28        1778
+Swap:              0           0           0
+END TEST: Ext4 advanced features (inline_data, fast_commit) Sat Nov 28 11:21:41 UTC 2026
+BEGIN TEST inline (2 tests): Ext4 4k block w/inline Sat Nov 28 11:21:43 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -I 256 -O inline_data,metadata_csum,64bit
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:20:01 EST 2026
+MKFS_OPTIONS  -- -F -q -I 256 -O inline_data,metadata_csum,64bit /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/477         [11:21:45][   45.347416] run fstests generic/477 at 2026-11-28 11:21:45
+ [11:21:48]- output mismatch (see /results/ext4/results-inline/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/477.out.bad	2026-11-28 11:21:48.440040202 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-inline/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:49][   48.786320] run fstests generic/477 at 2026-11-28 11:21:49
+ [11:21:51]- output mismatch (see /results/ext4/results-inline/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/477.out.bad	2026-11-28 11:21:51.807809870 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-inline/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:52][   52.091971] run fstests generic/477 at 2026-11-28 11:21:52
+ [11:21:55]- output mismatch (see /results/ext4/results-inline/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/477.out.bad	2026-11-28 11:21:55.020594336 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-inline/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:55][   55.172166] run fstests generic/477 at 2026-11-28 11:21:55
+ [11:21:58]- output mismatch (see /results/ext4/results-inline/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/477.out.bad	2026-11-28 11:21:58.187829284 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-inline/generic/477.out.bad'  to see the entire diff)
+generic/477         [11:21:58][   58.392555] run fstests generic/477 at 2026-11-28 11:21:59
+ [11:22:01]- output mismatch (see /results/ext4/results-inline/generic/477.out.bad)
+    --- tests/generic/477.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/477.out.bad	2026-11-28 11:22:01.490907073 +0000
+    @@ -1,5 +1,8 @@
+     QA output created by 477
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename parent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+     test_file_handles after rename grandparent
+    +open_by_handle(/vdd) returned 116 incorrectly on a linked dir!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/477.out /results/ext4/results-inline/generic/477.out.bad'  to see the entire diff)
+generic/477 aggregate results across 5 runs: fail=5 (100.0%)
+generic/777         [11:22:02][   61.816424] run fstests generic/777 at 2026-11-28 11:22:02
+[   62.303327] EXT4-fs unmount: 22 callbacks suppressed
+ [11:22:04]- output mismatch (see /results/ext4/results-inline/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/777.out.bad	2026-11-28 11:22:04.492777296 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-inline/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:22:05][   64.724166] run fstests generic/777 at 2026-11-28 11:22:05
+ [11:22:07]- output mismatch (see /results/ext4/results-inline/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/777.out.bad	2026-11-28 11:22:07.563675276 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-inline/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:22:08][   67.797798] run fstests generic/777 at 2026-11-28 11:22:08
+ [11:22:10]- output mismatch (see /results/ext4/results-inline/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/777.out.bad	2026-11-28 11:22:10.599239473 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-inline/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:22:11][   70.998268] run fstests generic/777 at 2026-11-28 11:22:11
+ [11:22:13]- output mismatch (see /results/ext4/results-inline/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/777.out.bad	2026-11-28 11:22:13.917371372 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-inline/generic/777.out.bad'  to see the entire diff)
+generic/777         [11:22:14][   74.051848] run fstests generic/777 at 2026-11-28 11:22:14
+ [11:22:16]- output mismatch (see /results/ext4/results-inline/generic/777.out.bad)
+    --- tests/generic/777.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-inline/generic/777.out.bad	2026-11-28 11:22:16.917520377 +0000
+    @@ -1,4 +1,37 @@
+     QA output created by 777
+     test_file_handles after cycle mount
+    +open_by_handle(/vdd/file000000) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000001) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000002) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000003) returned 116 incorrectly on a linked file!
+    +open_by_handle(/vdd/file000004) returned 116 incorrectly on a linked file!
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/777.out /results/ext4/results-inline/generic/777.out.bad'  to see the entire diff)
+generic/777 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/477 generic/777
+Failures: generic/477 generic/777
+Failed 2 of 2 tests
+Xunit report: /results/ext4/results-inline/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1970         193        1836           0          28        1776
+Swap:              0           0           0
+END TEST: Ext4 4k block w/inline Sat Nov 28 11:22:18 UTC 2026
+BEGIN TEST 4k (2 tests): Ext4 4k block Sat Nov 28 11:22:20 UTC 2026
+DEVICE: /dev/vdb
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:20:01 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/477         [11:22:22][   82.393145] run fstests generic/477 at 2026-11-28 11:22:23
+ [11:22:25] 3s
+generic/777         [11:22:26][   86.011861] run fstests generic/777 at 2026-11-28 11:22:26
+ [11:22:28] 2s
+Ran: generic/477 generic/777
+Passed all 2 tests
+Xunit report: /results/ext4/results-4k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1970         186        1842           0          30        1784
+Swap:              0           0           0
+END TEST: Ext4 4k block Sat Nov 28 11:22:30 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.3.0-xfstests #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:20:01 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/fh777/vm-v73/vtmp --kernel /tmp/ext4-triage/fh777/bzImage-v73 -a -c ext4/adv,ext4/inline,ext4/4k generic/477 generic/777
+CPUS:      2
+MEM:       1970.12
+
+ext4/adv: 2 tests, 2 failures, 32 seconds
+  generic/477  Failed   3s
+  generic/477  Failed   2s
+  generic/477  Failed   3s
+  generic/477  Failed   2s
+  generic/477  Failed   2s
+  generic/777  Failed   3s
+  generic/777  Failed   2s
+  generic/777  Failed   3s
+  generic/777  Failed   2s
+  generic/777  Failed   2s
+ext4/inline: 2 tests, 2 failures, 33 seconds
+  generic/477  Failed   3s
+  generic/477  Failed   2s
+  generic/477  Failed   3s
+  generic/477  Failed   3s
+  generic/477  Failed   3s
+  generic/777  Failed   2s
+  generic/777  Failed   2s
+  generic/777  Failed   2s
+  generic/777  Failed   2s
+  generic/777  Failed   2s
+ext4/4k: 2 tests, 7 seconds
+  generic/477  Pass     3s
+  generic/777  Pass     2s
+Totals: 22 tests, 0 skipped, 20 failures, 0 errors, 53s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/adv ext4/inline ext4/4k
+FSTESTSET: generic/477 generic/777
+Truncating test artifacts in /results to 31k
+[   90.327384] reboot: Power down
+[   90.329960] I/O error, dev vda, sector 2899592 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   90.334022] EXT4-fs warning (device vda): ext4_end_bio:360: I/O error 10 writing to inode 102 starting block 362449)
+rm: cannot remove '/tmp/log.202611280620': No such file or directory
+[?7h

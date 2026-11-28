@@ -1,0 +1,54 @@
+spawn /tmp/ext4-triage/runvm.sh g /tmp/ext4-triage/mm251/bzImage.v1b -r 7680 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #4 SMP PREEMPT_DYNAMIC Sat Nov 28 06:57:16 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/guest-trace2.sh 30 'echo 8192 > /proc/sys/vm/min_free__kbytes'; poweroff -f
+[?2004l[   17.153595] run fstests generic/251 at 2026-11-28 12:11:03
+[   64.559755] run fstests generic/251 at 2026-11-28 12:11:50
+[  112.561474] run fstests generic/251 at 2026-11-28 12:12:38
+[  159.823280] run fstests generic/251 at 2026-11-28 12:13:26
+[  209.955655] run fstests generic/251 at 2026-11-28 12:14:16
+[  257.050553] run fstests generic/251 at 2026-11-28 12:15:03
+[  307.237942] run fstests generic/251 at 2026-11-28 12:15:53
+[  359.294617] run fstests generic/251 at 2026-11-28 12:16:45
+[  409.347986] run fstests generic/251 at 2026-11-28 12:17:35
+[  463.376808] run fstests generic/251 at 2026-11-28 12:18:29
+[  542.086160] run fstests generic/251 at 2026-11-28 12:19:48
+[  619.386681] run fstests generic/251 at 2026-11-28 12:21:05
+[  681.216468] run fstests generic/251 at 2026-11-28 12:22:07
+[  732.532609] run fstests generic/251 at 2026-11-28 12:22:58
+[  786.323518] run fstests generic/251 at 2026-11-28 12:23:52
+[  837.955733] run fstests generic/251 at 2026-11-28 12:24:44
+[  888.959718] run fstests generic/251 at 2026-11-28 12:25:35
+[  939.521897] run fstests generic/251 at 2026-11-28 12:26:25
+[  990.799938] run fstests generic/251 at 2026-11-28 12:27:17
+[ 1039.037054] run fstests generic/251 at 2026-11-28 12:28:05
+[ 1087.240490] run fstests generic/251 at 2026-11-28 12:28:53
+[ 1134.857437] run fstests generic/251 at 2026-11-28 12:29:41
+[ 1184.170111] run fstests generic/251 at 2026-11-28 12:30:30
+[ 1231.033985] run fstests generic/251 at 2026-11-28 12:31:17
+[ 1278.071523] run fstests generic/251 at 2026-11-28 12:32:04
+[ 1329.776583] run fstests generic/251 at 2026-11-28 12:32:56
+[ 1375.694431] run fstests generic/251 at 2026-11-28 12:33:41
+[ 1427.765588] run fstests generic/251 at 2026-11-28 12:34:34
+[ 1485.300452] run fstests generic/251 at 2026-11-28 12:35:31
+[ 1535.391295] run fstests generic/251 at 2026-11-28 12:36:21
+Powering off.
+[ 1598.523249] reboot: Power down
+[ 1598.526572] I/O error, dev vda, sector 2902800 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[?7h

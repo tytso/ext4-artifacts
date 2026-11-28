@@ -1,0 +1,13 @@
+ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 0 goal 28672
+ext4_mballoc_alloc: inode 12 orig 0/28672/1@0 goal 0/28672/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 28672
+ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 1 goal 17242
+ext4_mb_new_group_pa: ino 12 pstart 17408 len 512 lstart 17408
+ext4_mballoc_alloc: inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242
+ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 2 goal 17408
+ext4_mballoc_prealloc: inode 12 orig 0/17408/1@2 result 0/17409/1@2
+ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408
+ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 3 goal 17409
+ext4_mballoc_prealloc: inode 12 orig 0/17409/1@3 result 0/17410/1@3
+ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409

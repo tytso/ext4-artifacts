@@ -1,0 +1,331 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-p/vtmp --kernel /tmp/ext4-triage/dax363/build/arch/x86/boot/bzImage -c ext4/dax -C 20 generic/363"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/dax"
+FSTESTSET: "generic/363"
+FSTESTEXC: ""
+FSTESTOPT: "count 20 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "4"
+MEM: "12971.6"
+               total        used        free      shared  buff/cache   available
+Mem:           12971         559       12497           0         144       12412
+Swap:              0           0           0
+BEGIN TEST dax (1 test): Ext4 using DAX Sat Nov 28 11:19:57 UTC 2026
+DEVICE: /dev/pmem0
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,dax
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:19:59][    7.335800] run fstests generic/363 at 2026-11-28 11:19:59
+ [11:20:04] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:20:07][   15.684810] run fstests generic/363 at 2026-11-28 11:20:07
+ [11:20:12] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:20:15][   23.522346] run fstests generic/363 at 2026-11-28 11:20:15
+ [11:20:20] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:20:23][   31.508892] run fstests generic/363 at 2026-11-28 11:20:23
+ [11:20:29] 6s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  6s ...  [11:20:32][   39.815306] run fstests generic/363 at 2026-11-28 11:20:32
+ [11:20:37] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:20:40][   48.429887] run fstests generic/363 at 2026-11-28 11:20:40
+ [11:20:46] 6s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  6s ...  [11:20:49][   57.023701] run fstests generic/363 at 2026-11-28 11:20:49
+ [11:20:54] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:20:57][   65.170254] run fstests generic/363 at 2026-11-28 11:20:57
+ [11:21:02] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:21:05][   73.638109] run fstests generic/363 at 2026-11-28 11:21:05
+ [11:21:11] 6s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  6s ...  [11:21:14][   82.241179] run fstests generic/363 at 2026-11-28 11:21:14
+ [11:21:19] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:21:22][   90.363536] run fstests generic/363 at 2026-11-28 11:21:22
+ [11:21:27] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:21:30][   98.431373] run fstests generic/363 at 2026-11-28 11:21:30
+ [11:21:35] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:21:38][  106.608178] run fstests generic/363 at 2026-11-28 11:21:38
+ [11:21:44] 6s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  6s ...  [11:21:47][  114.873964] run fstests generic/363 at 2026-11-28 11:21:47
+ [11:21:52] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:21:55][  122.942289] run fstests generic/363 at 2026-11-28 11:21:55
+ [11:22:00] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:22:03][  131.559104] run fstests generic/363 at 2026-11-28 11:22:03
+ [11:22:09] 6s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  6s ...  [11:22:12][  140.417434] run fstests generic/363 at 2026-11-28 11:22:12
+ [11:22:17] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:22:20][  148.542004] run fstests generic/363 at 2026-11-28 11:22:20
+ [11:22:26] 6s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  6s ...  [11:22:29][  157.197829] run fstests generic/363 at 2026-11-28 11:22:29
+ [11:22:34] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363  5s ...  [11:22:38][  166.149911] run fstests generic/363 at 2026-11-28 11:22:38
+ [11:22:43] 5s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:           12971         546       12566           0          32       12425
+Swap:              0           0           0
+END TEST: Ext4 using DAX Sat Nov 28 11:22:45 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-p/vtmp --kernel /tmp/ext4-triage/dax363/build/arch/x86/boot/bzImage -c ext4/dax -C 20 generic/363
+CPUS:      4
+MEM:       12971.6
+
+ext4/dax: 20 tests, 106 seconds
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     6s
+  generic/363  Pass     5s
+  generic/363  Pass     6s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     6s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     6s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+  generic/363  Pass     6s
+  generic/363  Pass     5s
+  generic/363  Pass     6s
+  generic/363  Pass     5s
+  generic/363  Pass     5s
+Totals: 20 tests, 0 skipped, 0 failures, 0 errors, 106s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/dax
+FSTESTSET: generic/363
+FSTESTOPT: count 20 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[  173.568115] reboot: Power down
+[  173.570904] I/O error, dev vda, sector 2899752 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.576782] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362469)
+[  173.583971] Buffer I/O error on device vda, logical block 362469
+[  173.591085] I/O error, dev vda, sector 2899656 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.595190] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362457)
+[  173.600559] Buffer I/O error on device vda, logical block 362457
+[  173.603259] I/O error, dev vda, sector 2899320 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.607583] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362415)
+[  173.614167] Buffer I/O error on device vda, logical block 362415
+[  173.618011] I/O error, dev vda, sector 2899304 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.622509] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362413)
+[  173.628500] Buffer I/O error on device vda, logical block 362413
+[  173.632644] I/O error, dev vda, sector 2899288 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.636556] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362411)
+[  173.641779] Buffer I/O error on device vda, logical block 362411
+[  173.644491] I/O error, dev vda, sector 2899272 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.649291] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362409)
+[  173.661605] Buffer I/O error on device vda, logical block 362409
+[  173.664767] I/O error, dev vda, sector 2899248 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.671022] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362406)
+[  173.677880] Buffer I/O error on device vda, logical block 362406
+[  173.680964] I/O error, dev vda, sector 2899112 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.685459] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362389)
+[  173.691356] Buffer I/O error on device vda, logical block 362389
+[  173.694724] I/O error, dev vda, sector 2898368 op 0x1:(WRITE) flags 0x800 phys_seg 3 prio class 2
+[  173.701740] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362296)
+[  173.709574] Buffer I/O error on device vda, logical block 362296
+[  173.713465] Buffer I/O error on device vda, logical block 362297
+[  173.717636] I/O error, dev vda, sector 2898016 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  173.722111] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362252)
+rm: cannot remove '/tmp/log.202611280619': No such file or directory
+[?7h

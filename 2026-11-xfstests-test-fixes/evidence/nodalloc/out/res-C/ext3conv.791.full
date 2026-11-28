@@ -1,0 +1,63 @@
+device-mapper: remove ioctl on error-test.791  failed: No such device or address
+Command failed.
+wrote 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0010 sec (14.616 MiB/sec and 3741.8148 ops/sec)
+file_blksz:4096:fs_blksz:4096
+/vdc/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          11848..11855         8   0x0
+   1: [8..31]:         12288..12311        24   0x1
+   0: [16..23]:        12296..12303         8   0x1
+12296..12303:8:4096:12296:12296
+victim file:
+0000000  58  58  58  58  58  58  58  58  58  58  58  58  58  58  58  58
+          X   X   X   X   X   X   X   X   X   X   X   X   X   X   X   X
+*
+0016384
+dmerror before:
+0 10485760 linear /dev/vdc 0
+
+<end table>
+dmerror after marking bad:
+0 12297 linear /dev/vdc 0
+12297 1 error /dev/vdc 12297
+12298 10473462 linear /dev/vdc 12298
+
+<end table>
+wrote 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0000 sec (400.641 MiB/sec and 102564.1026 ops/sec)
+dmerror after marking good:
+0 10485760 linear /dev/vdc 0
+
+<end table>
+fsnotify log
+fanotify active
+FAN_FS_ERROR (len=64)
+	fsid: 56377bb71eb3d5f9
+	fh: d00067e6f5ad
+	decoded fh: inode=13 gen=2918573671
+	Generic Error Record: len=12
+	error: 5
+	error_count: 1
+---
+
+FAN_FS_ERROR (len=64)
+	fsid: 56377bb71eb3d5f9
+	fh: d00067e6f5ad
+	decoded fh: inode=13 gen=2918573671
+	Generic Error Record: len=12
+	error: 5
+	error_count: 1
+---
+
+read 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0022 sec (6.969 MiB/sec and 1784.1213 ops/sec)
+read 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0028 sec (5.525 MiB/sec and 1414.4272 ops/sec)
+wrote 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0040 sec (3.874 MiB/sec and 991.8175 ops/sec)
+wrote 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0000 sec (300.481 MiB/sec and 76923.0769 ops/sec)
+fanotify active
+umount: /vdc: not mounted.
+umount: /dev/vdc: not mounted.

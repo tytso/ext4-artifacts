@@ -1,0 +1,20 @@
+== tmpfs mounts and what setquota does with them
+10
+openat(AT_FDCWD, "/dev/shm", O_RDONLY|O_PATH|O_DIRECTORY) = 4
+quotactl_fd(4, QCMD(Q_GETINFO, USRQUOTA), 0x7ffceff46d50) = -1 ENOSYS (Function not implemented)
+openat(AT_FDCWD, "/dev/shm", O_RDONLY|O_PATH|O_DIRECTORY) = 4
+quotactl_fd(4, QCMD(Q_GETINFO, GRPQUOTA), 0x7ffceff46d50) = -1 ENOSYS (Function not implemented)
+openat(AT_FDCWD, "/dev/shm", O_RDONLY|O_PATH|O_DIRECTORY) = 4
+quotactl_fd(4, QCMD(Q_GETINFO, PRJQUOTA), 0x7ffceff46d50) = -1 ENOSYS (Function not implemented)
+openat(AT_FDCWD, "/run", O_RDONLY|O_PATH|O_DIRECTORY) = 4
+quotactl_fd(4, QCMD(Q_GETINFO, USRQUOTA), 0x7ffceff46d50) = -1 ENOSYS (Function not implemented)
+openat(AT_FDCWD, "/run", O_RDONLY|O_PATH|O_DIRECTORY) = 4
+quotactl_fd(4, QCMD(Q_GETINFO, GRPQUOTA), 0x7ffceff46d50) = -1 ENOSYS (Function not implemented)
+openat(AT_FDCWD, "/run", O_RDONLY|O_PATH|O_DIRECTORY) = 4
+quotactl_fd(4, QCMD(Q_GETINFO, PRJQUOTA), 0x7ffceff46d50) = -1 ENOSYS (Function not implemented)
+== race: 5 parallel setquota loops while a tmpfs mount is created and removed
+mount/umount cycles: 11252
+setquota invocations: 10000
+== control: same loops, nothing racing
+setquota invocations: 10000, stderr lines: 0
+DONE

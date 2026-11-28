@@ -1,0 +1,52 @@
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..3ef3b2aed440 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -5269,6 +5269,11 @@ int ext4_convert_unwritten_extents(handle_t *handle, struct inode *inode,
+ 				      EXT4_GET_BLOCKS_IO_CONVERT_EXT |
+ 				      EXT4_EX_NOCACHE);
+ 		if (ret <= 0) {
++			trace_printk("CONVERT-FAIL ino %llu lblk %u len %u ret %d isize %lld disksize %lld\n",
++				     (unsigned long long)inode->i_ino, map.m_lblk,
++				     map.m_len, ret, i_size_read(inode),
++				     EXT4_I(inode)->i_disksize);
++			tracing_off();
+ 			ext4_warning(inode->i_sb,
+ 				     "inode #%llu: block %u: len %u: ext4_map_blocks returned %d",
+ 				     inode->i_ino, map.m_lblk, map.m_len, ret);
+@@ -5319,6 +5324,10 @@ int ext4_convert_unwritten_io_end_vec(handle_t *handle, ext4_io_end_t *io_end)
+ 	}
+ 
+ 	list_for_each_entry(io_end_vec, &io_end->list_vec, list) {
++		trace_printk("convert_vec ino %llu io_end %p offset %lld size %zd isize %lld\n",
++			     (unsigned long long)io_end->inode->i_ino, io_end,
++			     io_end_vec->offset, io_end_vec->size,
++			     i_size_read(io_end->inode));
+ 		ret = ext4_convert_unwritten_extents(handle, io_end->inode,
+ 						     io_end_vec->offset,
+ 						     io_end_vec->size, NULL);
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..f7c5b8826048 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -2280,6 +2280,10 @@ static void mpage_submit_folio(struct mpage_da_data *mpd, struct folio *folio)
+ 	if (folio_pos(folio) + len > size &&
+ 	    !ext4_verity_in_progress(mpd->inode))
+ 		len = size & (len - 1);
++	trace_printk("wb_submit ino %llu folio %lu isize %lld len %zu can_map %d sync %d io_end %p\n",
++		     (unsigned long long)mpd->inode->i_ino, folio->index, size,
++		     len, mpd->can_map, mpd->wbc->sync_mode,
++		     mpd->io_submit.io_end);
+ 	ext4_bio_write_folio(&mpd->io_submit, folio, len);
+ }
+ 
+@@ -2574,6 +2578,9 @@ static int mpage_map_one_extent(handle_t *handle, struct mpage_da_data *mpd)
+ 	 */
+ 	if (WARN_ON_ONCE(!err))
+ 		return -EINVAL;
++	trace_printk("wb_map ino %llu lblk %u len %u flags 0x%x isize %lld io_end %p\n",
++		     (unsigned long long)inode->i_ino, map->m_lblk, map->m_len,
++		     map->m_flags, i_size_read(inode), mpd->io_submit.io_end);
+ 	if (dioread_nolock && (map->m_flags & EXT4_MAP_UNWRITTEN)) {
+ 		if (!mpd->io_submit.io_end->handle &&
+ 		    ext4_handle_valid(handle)) {

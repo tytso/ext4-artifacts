@@ -1,0 +1,114 @@
+rotational: 0 0 0 0 
+===== control: unmodified generic/791
+BEGIN TEST ext3 (1 test): Ext4 4k block emulating ext3 Sat Nov 28 11:46:19 UTC 2026
+generic/791         [11:46:21][failed, exit status 1] [11:46:22]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+generic/791         [11:46:23][failed, exit status 1] [11:46:24]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+generic/791         [11:46:24][failed, exit status 1] [11:46:25]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+generic/791         [11:46:26][failed, exit status 1] [11:46:27]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+generic/791         [11:46:27][failed, exit status 1] [11:46:28]- output mismatch (see /results/ext4/results-ext3/generic/791.out.bad)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Failures: generic/791
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:46:32 UTC 2026
+generic/791         [11:46:34][failed, exit status 1] [11:46:35]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:46:36][failed, exit status 1] [11:46:37]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:46:38][failed, exit status 1] [11:46:39]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:46:40][failed, exit status 1] [11:46:41]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:46:42][failed, exit status 1] [11:46:43]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Failures: generic/791
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:46:46 UTC 2026
+generic/791  6s ...  [11:46:49] [11:46:55]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+generic/791  6s ...  [11:46:56] [11:47:02]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+generic/791  6s ...  [11:47:02] [11:47:08]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+generic/791  6s ...  [11:47:09] [11:47:15]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+generic/791  6s ...  [11:47:15] [11:47:22]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Failures: generic/791
+===== combined patch, run 1
+BEGIN TEST 4k (1 test): Ext4 4k block Sat Nov 28 11:47:29 UTC 2026
+generic/791  7s ...  [11:47:32] [11:47:39] 7s
+Passed all 1 tests
+BEGIN TEST 1k (1 test): Ext4 1k block Sat Nov 28 11:47:49 UTC 2026
+generic/791  8s ...  [11:47:54] [11:48:02] 8s
+Passed all 1 tests
+BEGIN TEST ext3 (1 test): Ext4 4k block emulating ext3 Sat Nov 28 11:48:08 UTC 2026
+generic/791         [11:48:11] [11:48:19] 8s
+Passed all 1 tests
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:48:26 UTC 2026
+generic/791         [11:48:31] [11:48:40] 9s
+Passed all 1 tests
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:48:46 UTC 2026
+generic/791  6s ...  [11:48:48] [11:48:55] 7s
+Passed all 1 tests
+BEGIN TEST bigalloc_4k (1 test): Ext4 4k block w/bigalloc Sat Nov 28 11:49:04 UTC 2026
+generic/791         [11:49:09] [11:49:20] 11s
+Passed all 1 tests
+BEGIN TEST bigalloc_1k (1 test): Ext4 1k block w/bigalloc Sat Nov 28 11:49:30 UTC 2026
+generic/791         [11:49:35] [11:49:48] 13s
+Passed all 1 tests
+BEGIN TEST nojournal (1 test): Ext4 4k block w/ no journal Sat Nov 28 11:49:53 UTC 2026
+generic/791         [11:49:59] [11:50:06] 7s
+Passed all 1 tests
+BEGIN TEST data_journal (1 test): Ext4 4k block w/data=journal Sat Nov 28 11:50:14 UTC 2026
+generic/791         [11:50:18] [11:50:19] [not run]
+Not run: generic/791
+Passed all 1 tests
+===== combined patch, run 2
+BEGIN TEST 4k (1 test): Ext4 4k block Sat Nov 28 11:50:24 UTC 2026
+generic/791  7s ...  [11:50:28] [11:50:35] 7s
+Passed all 1 tests
+BEGIN TEST 1k (1 test): Ext4 1k block Sat Nov 28 11:50:45 UTC 2026
+generic/791  8s ...  [11:50:51] [11:51:01] 10s
+Passed all 1 tests
+BEGIN TEST ext3 (1 test): Ext4 4k block emulating ext3 Sat Nov 28 11:51:07 UTC 2026
+generic/791  8s ...  [11:51:10] [11:51:17] 7s
+Passed all 1 tests
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:51:22 UTC 2026
+generic/791  9s ...  [11:51:25] [11:51:33] 8s
+Passed all 1 tests
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:51:36 UTC 2026
+generic/791  7s ...  [11:51:38] [11:51:44] 6s
+Passed all 1 tests
+BEGIN TEST bigalloc_4k (1 test): Ext4 4k block w/bigalloc Sat Nov 28 11:51:50 UTC 2026
+generic/791  11s ...  [11:51:53] [11:52:00] 7s
+Passed all 1 tests
+BEGIN TEST bigalloc_1k (1 test): Ext4 1k block w/bigalloc Sat Nov 28 11:52:05 UTC 2026
+generic/791  13s ...  [11:52:08] [11:52:15] 7s
+Passed all 1 tests
+BEGIN TEST nojournal (1 test): Ext4 4k block w/ no journal Sat Nov 28 11:52:18 UTC 2026
+generic/791  7s ...  [11:52:21] [11:52:27] 6s
+Passed all 1 tests
+BEGIN TEST data_journal (1 test): Ext4 4k block w/data=journal Sat Nov 28 11:52:33 UTC 2026
+generic/791         [11:52:36] [11:52:38] [not run]
+Not run: generic/791
+Passed all 1 tests
+===== combined patch, run 3
+BEGIN TEST 4k (1 test): Ext4 4k block Sat Nov 28 11:52:44 UTC 2026
+generic/791  7s ...  [11:52:48] [11:52:55] 7s
+Passed all 1 tests
+BEGIN TEST 1k (1 test): Ext4 1k block Sat Nov 28 11:53:05 UTC 2026
+generic/791  10s ...  [11:53:08] [11:53:17] 9s
+Passed all 1 tests
+BEGIN TEST ext3 (1 test): Ext4 4k block emulating ext3 Sat Nov 28 11:53:24 UTC 2026
+generic/791  7s ...  [11:53:27] [11:53:34] 7s
+Passed all 1 tests
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:53:40 UTC 2026
+generic/791  8s ...  [11:53:43] [11:53:52] 9s
+Passed all 1 tests
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:53:58 UTC 2026
+generic/791  6s ...  [11:54:01] [11:54:12] 11s
+Passed all 1 tests
+BEGIN TEST bigalloc_4k (1 test): Ext4 4k block w/bigalloc Sat Nov 28 11:54:19 UTC 2026
+generic/791  7s ...  [11:54:22] [11:54:32] 10s
+Passed all 1 tests
+BEGIN TEST bigalloc_1k (1 test): Ext4 1k block w/bigalloc Sat Nov 28 11:54:41 UTC 2026
+generic/791  7s ...  [11:54:45] [11:54:56] 11s
+Passed all 1 tests
+BEGIN TEST nojournal (1 test): Ext4 4k block w/ no journal Sat Nov 28 11:54:59 UTC 2026
+generic/791  6s ...  [11:55:03] [11:55:09] 6s
+Passed all 1 tests
+BEGIN TEST data_journal (1 test): Ext4 4k block w/data=journal Sat Nov 28 11:55:13 UTC 2026
+generic/791         [11:55:15] [11:55:15] [not run]
+Not run: generic/791
+Passed all 1 tests
+DONE

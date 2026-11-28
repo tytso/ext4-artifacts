@@ -1,0 +1,20 @@
+--- a/test-appliance/files/root/fs/ext4/cfg/adv.exclude	2026-11-28 06:22:47.153899880 -0500
++++ b/test-appliance/files/root/fs/ext4/cfg/adv.exclude	2026-11-28 06:22:47.181695300 -0500
+@@ -14,10 +14,14 @@
+ // power failure.  This needs to be investigated.
+ generic/455	// EXPFAIL
+ 
+-// This test simulates open by file handle; the problem is that file handles
+-// for inline directories doesn't work.  This is definitely an ext4 bug with
+-// the inline_data feature.  We need to fix this...
++// These tests decode file handles after a mount cycle, which requires
++// reconnecting the dentry to the root of the file system.  This fails with
++// ESTALE if one of the ancestor directories has inline data, because
++// ext4_get_parent() looks up ".." and an inline directory has no ".."
++// entry.  This is an ext4 bug with the inline_data feature; drop these
++// entries once ext4_get_parent() handles inline directories.
+ generic/477	// EXPFAIL
++generic/777	// EXPFAIL
+ 
+ // This test is confirming whether the project id change works after a
+ // power failure.  Apparently there is a quota inconsistency in this case,

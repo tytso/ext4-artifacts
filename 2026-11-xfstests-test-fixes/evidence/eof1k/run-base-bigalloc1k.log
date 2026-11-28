@@ -1,0 +1,186 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/eof1k/vm-b/vtmp --kernel /tmp/ext4-triage/bzImage -r 7680 -c ext4/bigalloc_1k -C 10 generic/363"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/bigalloc_1k"
+FSTESTSET: "generic/363"
+FSTESTEXC: ""
+FSTESTOPT: "count 10 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7439.99"
+               total        used        free      shared  buff/cache   available
+Mem:            7439         306        7197           0         143        7133
+Swap:              0           0           0
+FSX_AVOID: -C -I
+FSSTRESS_AVOID: -f collapse=0 -f insert=0
+XFS_IO_AVOID: fcollapse finsert
+TEST_SET_EXCLUDE: -x collapse,insert
+BEGIN TEST bigalloc_1k (1 test): Ext4 1k block w/bigalloc Sat Nov 28 11:07:56 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 1024 -O bigalloc
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363         [11:08:00][   14.193944] run fstests generic/363 at 2026-11-28 11:08:00
+ [11:09:03] 63s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  63s ...  [11:09:08][   82.215569] run fstests generic/363 at 2026-11-28 11:09:08
+ [11:10:03] 55s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  55s ...  [11:10:08][  142.574735] run fstests generic/363 at 2026-11-28 11:10:08
+ [11:11:03] 55s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  55s ...  [11:11:08][  202.155567] run fstests generic/363 at 2026-11-28 11:11:08
+ [11:11:58] 50s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  50s ...  [11:12:03][  257.159561] run fstests generic/363 at 2026-11-28 11:12:03
+ [11:12:48] 45s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  45s ...  [11:12:52][  306.820601] run fstests generic/363 at 2026-11-28 11:12:52
+ [11:13:39] 47s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  47s ...  [11:13:44][  358.504870] run fstests generic/363 at 2026-11-28 11:13:44
+ [11:14:31] 47s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  47s ...  [11:14:36][  410.718551] run fstests generic/363 at 2026-11-28 11:14:36
+ [11:15:21] 45s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  45s ...  [11:15:26][  460.499613] run fstests generic/363 at 2026-11-28 11:15:26
+ [11:16:12] 46s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  46s ...  [11:16:17][  511.413880] run fstests generic/363 at 2026-11-28 11:16:17
+ [11:17:02] 45s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7439         285        7274           0          31        7154
+Swap:              0           0           0
+END TEST: Ext4 1k block w/bigalloc Sat Nov 28 11:17:03 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/eof1k/vm-b/vtmp --kernel /tmp/ext4-triage/bzImage -r 7680 -c ext4/bigalloc_1k -C 10 generic/363
+CPUS:      2
+MEM:       7439.99
+
+ext4/bigalloc_1k: 10 tests, 498 seconds
+  generic/363  Pass     63s
+  generic/363  Pass     55s
+  generic/363  Pass     55s
+  generic/363  Pass     50s
+  generic/363  Pass     45s
+  generic/363  Pass     47s
+  generic/363  Pass     47s
+  generic/363  Pass     45s
+  generic/363  Pass     46s
+  generic/363  Pass     45s
+Totals: 10 tests, 0 skipped, 0 failures, 0 errors, 498s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/bigalloc_1k
+FSTESTSET: generic/363
+FSTESTOPT: count 10 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[  557.766917] reboot: Power down
+[  557.772936] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+rm: cannot remove '/tmp/log.202611280607': No such file or directory
+[?7h

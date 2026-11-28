@@ -1,0 +1,197 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/fh777/vm-fix/vtmp --kernel /tmp/ext4-triage/fh777/bzImage-fix -a -c ext4/adv,ext4/inline,ext4/fast_commit,ext4/4k -g exportfs"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:26 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/adv ext4/inline ext4/fast_commit ext4/4k"
+FSTESTSET: "-g exportfs"
+FSTESTEXC: ""
+FSTESTOPT: ""
+MNTOPTS: ""
+CPUS: "2"
+MEM: "1969.75"
+               total        used        free      shared  buff/cache   available
+Mem:            1969         208        1750           0         142        1760
+Swap:              0           0           0
+BEGIN TEST adv (5 tests): Ext4 advanced features (inline_data, fast_commit) Sat Nov 28 11:20:03 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O inline_data,fast_commit
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:26 EST 2026
+MKFS_OPTIONS  -- -F -q -O inline_data,fast_commit /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/426         [11:20:05][    7.858457] run fstests generic/426 at 2026-11-28 11:20:05
+ [11:20:06] 1s
+generic/467         [11:20:07][    9.828284] run fstests generic/467 at 2026-11-28 11:20:07
+ [11:20:09] 2s
+generic/477         [11:20:10][   12.673896] run fstests generic/477 at 2026-11-28 11:20:10
+ [11:20:12] 2s
+generic/756         [11:20:12][   15.017276] run fstests generic/756 at 2026-11-28 11:20:12
+ [11:20:13] 1s
+generic/777         [11:20:14][   16.761502] run fstests generic/777 at 2026-11-28 11:20:14
+ [11:20:16] 2s
+Ran: generic/426 generic/467 generic/477 generic/756 generic/777
+Passed all 5 tests
+Xunit report: /results/ext4/results-adv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         202        1825           0          32        1767
+Swap:              0           0           0
+END TEST: Ext4 advanced features (inline_data, fast_commit) Sat Nov 28 11:20:17 UTC 2026
+BEGIN TEST inline (5 tests): Ext4 4k block w/inline Sat Nov 28 11:20:18 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -I 256 -O inline_data,metadata_csum,64bit
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:26 EST 2026
+MKFS_OPTIONS  -- -F -q -I 256 -O inline_data,metadata_csum,64bit /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/426         [11:20:21][   23.747955] run fstests generic/426 at 2026-11-28 11:20:21
+ [11:20:22] 1s
+generic/467         [11:20:23][   25.655157] run fstests generic/467 at 2026-11-28 11:20:23
+ [11:20:24] 1s
+generic/477         [11:20:25][   27.517391] run fstests generic/477 at 2026-11-28 11:20:25
+ [11:20:27] 2s
+generic/756         [11:20:28][   30.686671] run fstests generic/756 at 2026-11-28 11:20:28
+ [11:20:29] 1s
+generic/777         [11:20:30][   32.657898] run fstests generic/777 at 2026-11-28 11:20:30
+ [11:20:32] 2s
+Ran: generic/426 generic/467 generic/477 generic/756 generic/777
+Passed all 5 tests
+Xunit report: /results/ext4/results-inline/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         208        1820           0          29        1761
+Swap:              0           0           0
+END TEST: Ext4 4k block w/inline Sat Nov 28 11:20:33 UTC 2026
+BEGIN TEST fast_commit (5 tests): Ext4 4k block w/fast_commit Sat Nov 28 11:20:34 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 4096 -I 256 -O fast_commit,64bit
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:26 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 -I 256 -O fast_commit,64bit /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/426         [11:20:37][   39.824790] run fstests generic/426 at 2026-11-28 11:20:37
+ [11:20:38] 1s
+generic/467         [11:20:39][   41.692870] run fstests generic/467 at 2026-11-28 11:20:39
+ [11:20:41] 2s
+generic/477         [11:20:42][   44.452579] run fstests generic/477 at 2026-11-28 11:20:42
+ [11:20:44] 2s
+generic/756         [11:20:45][   47.676850] run fstests generic/756 at 2026-11-28 11:20:45
+ [11:20:47] 2s
+generic/777         [11:20:47][   50.245347] run fstests generic/777 at 2026-11-28 11:20:47
+ [11:20:49] 2s
+Ran: generic/426 generic/467 generic/477 generic/756 generic/777
+Passed all 5 tests
+Xunit report: /results/ext4/results-fast_commit/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         199        1828           0          30        1770
+Swap:              0           0           0
+END TEST: Ext4 4k block w/fast_commit Sat Nov 28 11:20:51 UTC 2026
+BEGIN TEST 4k (5 tests): Ext4 4k block Sat Nov 28 11:20:52 UTC 2026
+DEVICE: /dev/vdb
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:26 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/426         [11:20:55][   57.994347] run fstests generic/426 at 2026-11-28 11:20:55
+ [11:20:56] 1s
+generic/467         [11:20:57][   60.090354] run fstests generic/467 at 2026-11-28 11:20:57
+ [11:20:59] 2s
+generic/477         [11:21:00][   62.944800] run fstests generic/477 at 2026-11-28 11:21:00
+ [11:21:02] 2s
+generic/756         [11:21:03][   66.201942] run fstests generic/756 at 2026-11-28 11:21:03
+ [11:21:05] 2s
+generic/777         [11:21:06][   69.179743] run fstests generic/777 at 2026-11-28 11:21:06
+ [11:21:08] 2s
+Ran: generic/426 generic/467 generic/477 generic/756 generic/777
+Passed all 5 tests
+Xunit report: /results/ext4/results-4k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         188        1839           0          30        1781
+Swap:              0           0           0
+END TEST: Ext4 4k block Sat Nov 28 11:21:10 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:26 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/fh777/vm-fix/vtmp --kernel /tmp/ext4-triage/fh777/bzImage-fix -a -c ext4/adv,ext4/inline,ext4/fast_commit,ext4/4k -g exportfs
+CPUS:      2
+MEM:       1969.75
+
+ext4/adv: 5 tests, 12 seconds
+  generic/426  Pass     1s
+  generic/467  Pass     2s
+  generic/477  Pass     2s
+  generic/756  Pass     1s
+  generic/777  Pass     2s
+ext4/inline: 5 tests, 13 seconds
+  generic/426  Pass     1s
+  generic/467  Pass     1s
+  generic/477  Pass     2s
+  generic/756  Pass     1s
+  generic/777  Pass     2s
+ext4/fast_commit: 5 tests, 15 seconds
+  generic/426  Pass     1s
+  generic/467  Pass     2s
+  generic/477  Pass     2s
+  generic/756  Pass     2s
+  generic/777  Pass     2s
+ext4/4k: 5 tests, 14 seconds
+  generic/426  Pass     1s
+  generic/467  Pass     2s
+  generic/477  Pass     2s
+  generic/756  Pass     2s
+  generic/777  Pass     2s
+Totals: 20 tests, 0 skipped, 0 failures, 0 errors, 33s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/adv ext4/inline ext4/fast_commit ext4/4k
+FSTESTSET: -g exportfs
+Truncating test artifacts in /results to 31k
+[   73.254091] reboot: Power down
+[   73.257416] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   73.261664] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[   73.269522] Buffer I/O error on device vda, logical block 362073
+[   73.273083] Buffer I/O error on device vda, logical block 362074
+[   73.276573] Buffer I/O error on device vda, logical block 362075
+[   73.280226] Buffer I/O error on device vda, logical block 362076
+[   73.283025] Buffer I/O error on device vda, logical block 362077
+[   73.285425] Buffer I/O error on device vda, logical block 362078
+[   73.287780] Buffer I/O error on device vda, logical block 362079
+[   73.292224] Buffer I/O error on device vda, logical block 362080
+[   73.295309] Buffer I/O error on device vda, logical block 362081
+[   73.297867] Buffer I/O error on device vda, logical block 362082
+[   73.300529] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   73.304566] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+rm: cannot remove '/tmp/log.202611280619': No such file or directory
+[?7h

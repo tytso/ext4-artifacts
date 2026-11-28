@@ -1,0 +1,120 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a
+brw-rw---- 1 root disk 259, 0 Nov 28 11:19 /dev/pmem0
+brw-rw---- 1 root disk 259, 1 Nov 28 11:19 /dev/pmem1
+=== ext4 dax: mkfs.ext4 -q -F -b 4096 /dev/pmem0; mount -o block_validity,dax
+/dev/pmem0 /mnt/t ext4 rw,relatime,dax=always 0 0
+truncate down, same block        size 0x08080: ok   tail past EOF is zero
+truncate down, other block       size 0x03200: ok   tail past EOF is zero
+truncate up, same block          size 0x08300: ok   tail past EOF is zero
+truncate up, 5 blocks            size 0x0d100: ok   tail past EOF is zero
+pwrite past EOF, same block      size 0x08401: ok   tail past EOF is zero
+pwrite past EOF, 5 blocks        size 0x0d101: ok   tail past EOF is zero
+fallocate past EOF (extend)      size 0x0b400: ok   tail past EOF is zero
+zero range past EOF (extend)     size 0x0b400: ok   tail past EOF is zero
+copy_file_range past EOF         size 0x08600: ok   tail past EOF is zero
+collapse range                   size 0x05100: FAIL 3840 non-zero bytes past EOF (first at 0x5100)
+insert range                     size 0x0b100: FAIL 3840 non-zero bytes past EOF (first at 0xb100)
+eofz exit status 1
+--- strict (-s): pollute to end of page even when extending
+pwrite past EOF, same block      size 0x08401: FAIL 3071 non-zero bytes past EOF (first at 0x8401)
+copy_file_range past EOF         size 0x08600: FAIL 2560 non-zero bytes past EOF (first at 0x8600)
+collapse range                   size 0x05100: FAIL 3840 non-zero bytes past EOF (first at 0x5100)
+insert range                     size 0x0b100: FAIL 3840 non-zero bytes past EOF (first at 0xb100)
+=== ext4 pmem nodax: mkfs.ext4 -q -F -b 4096 /dev/pmem0; mount -o block_validity
+/dev/pmem0 /mnt/t ext4 rw,relatime 0 0
+truncate down, same block        size 0x08080: ok   tail past EOF is zero
+truncate down, other block       size 0x03200: ok   tail past EOF is zero
+truncate up, same block          size 0x08300: ok   tail past EOF is zero
+truncate up, 5 blocks            size 0x0d100: ok   tail past EOF is zero
+pwrite past EOF, same block      size 0x08401: ok   tail past EOF is zero
+pwrite past EOF, 5 blocks        size 0x0d101: ok   tail past EOF is zero
+fallocate past EOF (extend)      size 0x0b400: ok   tail past EOF is zero
+zero range past EOF (extend)     size 0x0b400: ok   tail past EOF is zero
+copy_file_range past EOF         size 0x08600: ok   tail past EOF is zero
+collapse range                   size 0x05100: ok   tail past EOF is zero
+insert range                     size 0x0b100: ok   tail past EOF is zero
+eofz exit status 0
+--- strict (-s): pollute to end of page even when extending
+pwrite past EOF, same block      size 0x08401: FAIL 3071 non-zero bytes past EOF (first at 0x8401)
+copy_file_range past EOF         size 0x08600: FAIL 2560 non-zero bytes past EOF (first at 0x8600)
+=== ext4 virtio 4k: mkfs.ext4 -q -F -b 4096 /dev/vdc; mount -o block_validity
+/dev/vdc /mnt/t ext4 rw,relatime 0 0
+truncate down, same block        size 0x08080: ok   tail past EOF is zero
+truncate down, other block       size 0x03200: ok   tail past EOF is zero
+truncate up, same block          size 0x08300: ok   tail past EOF is zero
+truncate up, 5 blocks            size 0x0d100: ok   tail past EOF is zero
+pwrite past EOF, same block      size 0x08401: ok   tail past EOF is zero
+pwrite past EOF, 5 blocks        size 0x0d101: ok   tail past EOF is zero
+fallocate past EOF (extend)      size 0x0b400: ok   tail past EOF is zero
+zero range past EOF (extend)     size 0x0b400: ok   tail past EOF is zero
+copy_file_range past EOF         size 0x08600: ok   tail past EOF is zero
+collapse range                   size 0x05100: ok   tail past EOF is zero
+insert range                     size 0x0b100: ok   tail past EOF is zero
+eofz exit status 0
+--- strict (-s): pollute to end of page even when extending
+pwrite past EOF, same block      size 0x08401: FAIL 3071 non-zero bytes past EOF (first at 0x8401)
+copy_file_range past EOF         size 0x08600: FAIL 2560 non-zero bytes past EOF (first at 0x8600)
+=== xfs dax: mkfs.xfs -q -f /dev/pmem1; mount -o dax
+/dev/pmem1 /mnt/t xfs rw,relatime,dax=always,inode64,logbufs=8,logbsize=32k,noquota 0 0
+truncate down, same block        size 0x08080: ok   tail past EOF is zero
+truncate down, other block       size 0x03200: ok   tail past EOF is zero
+truncate up, same block          size 0x08300: ok   tail past EOF is zero
+truncate up, 5 blocks            size 0x0d100: ok   tail past EOF is zero
+pwrite past EOF, same block      size 0x08401: ok   tail past EOF is zero
+pwrite past EOF, 5 blocks        size 0x0d101: ok   tail past EOF is zero
+fallocate past EOF (extend)      size 0x0b400: ok   tail past EOF is zero
+zero range past EOF (extend)     size 0x0b400: ok   tail past EOF is zero
+copy_file_range past EOF         size 0x08600: ok   tail past EOF is zero
+collapse range                   size 0x05100: ok   tail past EOF is zero
+insert range                     size 0x0b100: ok   tail past EOF is zero
+eofz exit status 0
+--- strict (-s): pollute to end of page even when extending
+truncate up, same block          size 0x08300: FAIL 3328 non-zero bytes past EOF (first at 0x8300)
+pwrite past EOF, same block      size 0x08401: FAIL 3071 non-zero bytes past EOF (first at 0x8401)
+copy_file_range past EOF         size 0x08600: FAIL 2560 non-zero bytes past EOF (first at 0x8600)
+=== xfs nodax: mkfs.xfs -q -f /dev/vdc; mount 
+/dev/vdc /mnt/t xfs rw,relatime,inode64,logbufs=8,logbsize=32k,noquota 0 0
+truncate down, same block        size 0x08080: ok   tail past EOF is zero
+truncate down, other block       size 0x03200: ok   tail past EOF is zero
+truncate up, same block          size 0x08300: ok   tail past EOF is zero
+truncate up, 5 blocks            size 0x0d100: ok   tail past EOF is zero
+pwrite past EOF, same block      size 0x08401: ok   tail past EOF is zero
+pwrite past EOF, 5 blocks        size 0x0d101: ok   tail past EOF is zero
+fallocate past EOF (extend)      size 0x0b400: ok   tail past EOF is zero
+zero range past EOF (extend)     size 0x0b400: ok   tail past EOF is zero
+copy_file_range past EOF         size 0x08600: ok   tail past EOF is zero
+collapse range                   size 0x05100: ok   tail past EOF is zero
+insert range                     size 0x0b100: ok   tail past EOF is zero
+eofz exit status 0
+--- strict (-s): pollute to end of page even when extending
+pwrite past EOF, same block      size 0x08401: FAIL 3071 non-zero bytes past EOF (first at 0x8401)
+copy_file_range past EOF         size 0x08600: FAIL 2560 non-zero bytes past EOF (first at 0x8600)
+=== xfs_io one-liners on ext4 dax
+--- collapse: expect zeroes from 0x7100 to 0x7fff
+000000f0:  41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA
+00000100:  58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58  XXXXXXXXXXXXXXXX
+00000110:  58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58  XXXXXXXXXXXXXXXX
+--- insert: expect zeroes from 0x9100 to 0x9fff
+000000f0:  41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA
+00000100:  58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58  XXXXXXXXXXXXXXXX
+00000110:  58 58 58 58 58 58 58 58 58 58 58 58 58 58 58 58  XXXXXXXXXXXXXXXX
+--- truncate up after pollution (control): expect zeroes from 0x8100
+000000f0:  41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA
+00000100:  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000110:  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+=== dmesg tail
+[    2.531245] EXT4-fs (vdg): mounted filesystem 2b506fd8-673f-4bcd-ac95-29b8e367ef10 r/w with ordered data mode. Quota mode: none.
+[   14.355392] EXT4-fs (pmem0): mounted filesystem 580dcfba-154c-4028-866e-978d7cc8a271 r/w with ordered data mode. Quota mode: none.
+[   14.428589] EXT4-fs (pmem0): unmounting filesystem 580dcfba-154c-4028-866e-978d7cc8a271.
+[   14.473981] EXT4-fs (pmem0): mounted filesystem af0d59f2-d96c-43db-a778-f46b4d28b3ab r/w with ordered data mode. Quota mode: none.
+[   14.540444] EXT4-fs (pmem0): unmounting filesystem af0d59f2-d96c-43db-a778-f46b4d28b3ab.
+[   14.766076] EXT4-fs (vdc): mounted filesystem 1e8bcd64-83bb-48f0-ace7-333db347c87b r/w with ordered data mode. Quota mode: none.
+[   15.001411] EXT4-fs (vdc): unmounting filesystem 1e8bcd64-83bb-48f0-ace7-333db347c87b.
+[   15.051927] XFS (pmem1): Mounting V5 Filesystem cee27fa4-38bc-4423-9c62-1cf535df0957
+[   15.053689] XFS (pmem1): Ending clean mount
+[   15.120360] XFS (pmem1): Unmounting Filesystem cee27fa4-38bc-4423-9c62-1cf535df0957
+[   15.262337] XFS (vdc): Mounting V5 Filesystem eb3b618d-0f50-4511-bf27-4e0f71322dfa
+[   15.299529] XFS (vdc): Ending clean mount
+[   15.880932] XFS (vdc): Unmounting Filesystem eb3b618d-0f50-4511-bf27-4e0f71322dfa
+[   15.908048] EXT4-fs (pmem0): mounted filesystem cc4db73c-6256-4b4f-971f-0b413b8acfd7 r/w with ordered data mode. Quota mode: none.
+[   15.935583] EXT4-fs (pmem0): unmounting filesystem cc4db73c-6256-4b4f-971f-0b413b8acfd7.

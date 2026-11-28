@@ -1,0 +1,52 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty
+=== plain: mke2fs -O ^inline_data,^fast_commit
+     2 /mnt/t
+131073 /mnt/t/A
+131074 /mnt/t/A/testdir
+    13 /mnt/t/B
+    14 /mnt/t/B/testdir
+--------------e------- /mnt/t
+--------------e------- /mnt/t/A
+--------------e------- /mnt/t/A/testdir
+--------------e------- /mnt/t/B
+--------------e------- /mnt/t/B/testdir
+--- decode A, connectable (grandparent A is small)
+exit=0
+--- decode B, connectable (grandparent B padded to 21 entries)
+exit=0
+--- decode A, non-connectable handles (generic/477 style)
+exit=0
+=== fast_commit: mke2fs -O ^inline_data,fast_commit
+     2 /mnt/t
+131073 /mnt/t/A
+131074 /mnt/t/A/testdir
+    13 /mnt/t/B
+    14 /mnt/t/B/testdir
+--------------e------- /mnt/t
+--------------e------- /mnt/t/A
+--------------e------- /mnt/t/A/testdir
+--------------e------- /mnt/t/B
+--------------e------- /mnt/t/B/testdir
+--- decode A, connectable (grandparent A is small)
+exit=0
+--- decode B, connectable (grandparent B padded to 21 entries)
+exit=0
+--- decode A, non-connectable handles (generic/477 style)
+exit=0
+=== inline_data: mke2fs -O inline_data,^fast_commit
+     2 /mnt/t
+131073 /mnt/t/A
+131074 /mnt/t/A/testdir
+    13 /mnt/t/B
+    14 /mnt/t/B/testdir
+--------------e------- /mnt/t
+------------------N--- /mnt/t/A
+--------------e------- /mnt/t/A/testdir
+--------------e------- /mnt/t/B
+--------------e------- /mnt/t/B/testdir
+--- decode A, connectable (grandparent A is small)
+exit=0
+--- decode B, connectable (grandparent B padded to 21 entries)
+exit=0
+--- decode A, non-connectable handles (generic/477 style)
+exit=0

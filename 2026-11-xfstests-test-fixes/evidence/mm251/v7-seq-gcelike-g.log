@@ -1,0 +1,714 @@
+spawn /tmp/ext4-triage/runvm.sh g /tmp/ext4-triage/mm251/bzImage.v7 -r 6656 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #8 SMP PREEMPT_DYNAMIC Sat Nov 28 08:20:06 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/guest-seq3.sh 10 'echo 53000 > /proc/sys/vm/min_free_kkbytes'; poweroff -f
+[?2004l[   21.620379] run fstests ext4/001 at 2026-11-28 13:20:50
+[   31.092594] run fstests ext4/003 at 2026-11-28 13:20:59
+[   32.791771] run fstests ext4/004 at 2026-11-28 13:21:01
+[   34.965363] run fstests ext4/005 at 2026-11-28 13:21:03
+[   35.788368] run fstests ext4/020 at 2026-11-28 13:21:04
+[   36.764360] run fstests ext4/021 at 2026-11-28 13:21:05
+[   47.677766] run fstests ext4/022 at 2026-11-28 13:21:16
+[   49.473394] EXT4-fs warning (device vdc): ext4_expand_extra_isize_ea:2922: Unable to expand inode 16393. Delete some EAs or run e2fsck.
+[   50.065584] run fstests ext4/023 at 2026-11-28 13:21:18
+[   56.866635] run fstests ext4/024 at 2026-11-28 13:21:25
+[   57.165838] EXT4-fs (vdc): bs(65536) > ps(4096) unsupported for encrypt
+[   57.539384] run fstests ext4/025 at 2026-11-28 13:21:26
+[   57.863613] EXT4-fs (vdc): first meta block group too large: 842150400 (group descriptor block count 1)
+[   58.310162] run fstests ext4/026 at 2026-11-28 13:21:26
+[   59.486782] run fstests ext4/027 at 2026-11-28 13:21:28
+[   61.427467] run fstests ext4/028 at 2026-11-28 13:21:29
+[   61.611841] EXT4-fs mount: 3 callbacks suppressed
+[   65.793427] run fstests ext4/029 at 2026-11-28 13:21:34
+[   66.393357] run fstests ext4/032 at 2026-11-28 13:21:34
+[   71.828636] set_capacity_and_notify: 11 callbacks suppressed
+[   75.035837] run fstests ext4/034 at 2026-11-28 13:21:43
+[   75.965884] run fstests ext4/035 at 2026-11-28 13:21:44
+[   76.775919] run fstests ext4/036 at 2026-11-28 13:21:45
+[   77.487589] run fstests ext4/037 at 2026-11-28 13:21:46
+[   77.762979] EXT4-fs (vdc): required journal recovery suppressed and not mounted read-only
+[   78.146664] run fstests ext4/038 at 2026-11-28 13:21:46
+[   78.478166] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 1
+[   78.478170] vdc: lost filesystem error report for type 5 error -117
+[   78.532963] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 2
+[   78.532968] vdc: lost filesystem error report for type 5 error -117
+[   78.688466] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 3
+[   78.688471] vdc: lost filesystem error report for type 5 error -117
+[   78.741976] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 4
+[   78.741980] vdc: lost filesystem error report for type 5 error -117
+[   78.791346] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 5
+[   78.791350] vdc: lost filesystem error report for type 5 error -117
+[   78.842825] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 6
+[   78.842830] vdc: lost filesystem error report for type 5 error -117
+[   78.909748] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 7
+[   78.909754] vdc: lost filesystem error report for type 5 error -117
+[   79.040275] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 8
+[   79.040279] vdc: lost filesystem error report for type 5 error -117
+[   79.090378] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 9
+[   79.090383] vdc: lost filesystem error report for type 5 error -117
+[   79.139757] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 10
+[   79.139761] vdc: lost filesystem error report for type 5 error -117
+[   79.578926] run fstests ext4/039 at 2026-11-28 13:21:48
+[   81.840310] run fstests ext4/042 at 2026-11-28 13:21:50
+[   82.642408] run fstests ext4/043 at 2026-11-28 13:21:51
+[   83.372589] run fstests ext4/044 at 2026-11-28 13:21:51
+[   84.853097] ext3: block size(65536) > page size(4096) not supported by filesystem
+[   84.853100] EXT4-fs (vdc): bad block size 65536
+[   85.650903] run fstests ext4/045 at 2026-11-28 13:21:54
+[  116.954243] EXT4-fs unmount: 90 callbacks suppressed
+[  142.741449] run fstests ext4/046 at 2026-11-28 13:22:51
+[  143.410158] run fstests ext4/048 at 2026-11-28 13:22:51
+[  178.542823] run fstests ext4/049 at 2026-11-28 13:23:27
+[  184.574954] run fstests ext4/050 at 2026-11-28 13:23:33
+[  185.183928] run fstests ext4/051 at 2026-11-28 13:23:33
+[  185.448959] EXT4-fs (vdc): shut down requested (1)
+[  185.448964] Aborting journal on device vdc-8.
+[  185.550368] EXT4-fs (vdc): shut down requested (2)
+[  185.550373] Aborting journal on device vdc-8.
+[  186.101047] run fstests ext4/052 at 2026-11-28 13:23:34
+[  193.424679] run fstests ext4/053 at 2026-11-28 13:23:41
+[  194.790145] EXT4-fs (vdc): warning: mounting unchecked fs, running e2fsck is recommended
+[  194.816927] EXT4-fs: Ignoring sb option on remount
+[  194.859124] EXT4-fs: Ignoring sb option on remount
+[  195.443827] EXT4-fs: Ignoring removed oldalloc option
+[  195.465065] EXT4-fs: Ignoring removed oldalloc option
+[  195.539499] EXT4-fs: Ignoring removed orlov option
+[  195.560573] EXT4-fs: Ignoring removed orlov option
+[  196.029696] EXT4-fs: Ignoring removed bh option
+[  196.046989] EXT4-fs: Ignoring removed bh option
+[  196.119872] EXT4-fs: Ignoring removed nobh option
+[  196.141060] EXT4-fs: Ignoring removed nobh option
+[  196.482335] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.514960] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.527079] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.554284] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.587835] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.599589] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.628123] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.661871] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.673522] EXT4-fs: Mount option(s) incompatible with ext3
+[  196.744573] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  196.744607] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  196.804885] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  197.479051] EXT4-fs: journaled quota format not specified
+[  197.511878] EXT4-fs: journaled quota format not specified
+[  197.524063] EXT4-fs: journaled quota format not specified
+[  197.639745] EXT4-fs: journaled quota format not specified
+[  197.672740] EXT4-fs: journaled quota format not specified
+[  197.684738] EXT4-fs: journaled quota format not specified
+[  199.012485] EXT4-fs: Mount option(s) incompatible with ext3
+[  199.053455] EXT4-fs: Mount option(s) incompatible with ext3
+[  199.065465] EXT4-fs: Mount option(s) incompatible with ext3
+[  199.092881] EXT4-fs: Mount option(s) incompatible with ext3
+[  199.124389] EXT4-fs: Mount option(s) incompatible with ext3
+[  199.137478] EXT4-fs: Mount option(s) incompatible with ext3
+[  199.358824] EXT4-fs: Invalid want_extra_isize 512
+[  199.391642] EXT4-fs: Invalid want_extra_isize 512
+[  199.403720] EXT4-fs: Invalid want_extra_isize 512
+[  199.516427] EXT4-fs: Ignoring removed mblk_io_submit option
+[  199.535894] EXT4-fs: Ignoring removed mblk_io_submit option
+[  199.587346] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  199.605969] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  200.616542] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.649009] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.660091] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.689539] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.722740] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.736096] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.766572] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.804412] EXT4-fs: Mount option(s) incompatible with ext3
+[  200.816956] EXT4-fs: Mount option(s) incompatible with ext3
+[  201.674292] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  201.700359] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  202.028393] EXT4-fs: Ignoring removed check option
+[  202.047390] EXT4-fs: Ignoring removed check option
+[  202.110088] EXT4-fs: Ignoring removed nocheck option
+[  202.127725] EXT4-fs: Ignoring removed nocheck option
+[  202.212232] EXT4-fs: Ignoring removed reservation option
+[  202.231403] EXT4-fs: Ignoring removed reservation option
+[  202.277021] EXT4-fs: Ignoring removed noreservation option
+[  202.295459] EXT4-fs: Ignoring removed noreservation option
+[  202.344061] EXT4-fs: Ignoring removed journal option
+[  202.363316] EXT4-fs: Ignoring removed journal option
+[  204.225958] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.388202] EXT4-fs: old and new quota format mixing
+[  205.401099] EXT4-fs: old and new quota format mixing
+[  205.518371] EXT4-fs: old and new quota format mixing
+[  205.531325] EXT4-fs: old and new quota format mixing
+[  205.876338] EXT4-fs: old and new quota format mixing
+[  205.888407] EXT4-fs: old and new quota format mixing
+[  206.145882] EXT4-fs: user quota file already specified
+[  206.159028] EXT4-fs: user quota file already specified
+[  206.229201] EXT4-fs: group quota file already specified
+[  206.242023] EXT4-fs: group quota file already specified
+[  206.747132] EXT4-fs: old and new quota format mixing
+[  206.760793] EXT4-fs: old and new quota format mixing
+[  206.835181] EXT4-fs: old and new quota format mixing
+[  206.848421] EXT4-fs: old and new quota format mixing
+[  207.862000] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  207.992561] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  208.042337] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  208.067262] EXT4-fs: Cannot change data mode on remount
+[  208.079397] EXT4-fs: Mount option(s) incompatible with ext3
+[  208.105293] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  208.131576] EXT4-fs: Cannot change data mode on remount
+[  208.146723] EXT4-fs: Mount option(s) incompatible with ext3
+[  208.272980] EXT4-fs: Cannot change data mode on remount
+[  208.285841] EXT4-fs: Cannot change data mode on remount
+[  208.392739] EXT4-fs: Cannot change data mode on remount
+[  208.405600] EXT4-fs: Cannot change data mode on remount
+[  208.526908] EXT4-fs: Cannot change data mode on remount
+[  208.539630] EXT4-fs: Cannot change data mode on remount
+[  208.658139] EXT4-fs: Cannot change data mode on remount
+[  208.671591] EXT4-fs: Cannot change data mode on remount
+[  208.687842] operation not supported error, dev loop0, sector 0 op 0x9:(WRITE_ZEROES) flags 0x20800800 phys_seg 0 prio class 2
+[  208.816855] EXT4-fs: error: could not find journal device path
+[  208.845784] EXT4-fs: Cannot specify journal on remount
+[  208.856816] EXT4-fs: Cannot specify journal on remount
+[  208.887573] EXT4-fs (vdc): failed to open journal device unknown-block(482,64) -ENXIO
+[  208.922514] EXT4-fs: Cannot specify journal on remount
+[  208.936880] EXT4-fs: Cannot specify journal on remount
+[  209.252383] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.265899] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.277539] EXT4-fs: user quota file already specified
+[  209.290287] EXT4-fs: user quota file already specified
+[  209.302912] EXT4-fs: group quota file already specified
+[  209.313836] EXT4-fs: group quota file already specified
+[  209.325043] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.337857] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.350938] EXT4-fs: Cannot change quota options when quota turned on
+[  209.363931] EXT4-fs: Cannot change quota options when quota turned on
+[  209.508247] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  209.550555] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  209.563983] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  209.725210] EXT4-fs: Cannot change quota options when quota turned on
+[  209.737999] EXT4-fs: Cannot change quota options when quota turned on
+[  209.750974] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.765172] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.779299] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.793012] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.806569] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  209.820397] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.578486] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.592378] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.648314] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.663750] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.713927] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.728938] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  210.899039] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  210.934518] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  210.948093] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  210.979701] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  211.018756] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  211.032838] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  211.062578] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  211.095588] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  211.109450] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  211.139404] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  211.175585] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  211.187649] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  212.514737] EXT4-fs (vdc): warning: mounting unchecked fs, running e2fsck is recommended
+[  212.557761] EXT4-fs: Ignoring sb option on remount
+[  212.578314] EXT4-fs: Ignoring sb option on remount
+[  213.259643] EXT4-fs: Ignoring removed oldalloc option
+[  213.297724] EXT4-fs: Ignoring removed oldalloc option
+[  213.377222] EXT4-fs: Ignoring removed orlov option
+[  213.415587] EXT4-fs: Ignoring removed orlov option
+[  214.011940] EXT4-fs: Ignoring removed bh option
+[  214.051377] EXT4-fs: Ignoring removed bh option
+[  214.101244] EXT4-fs: Ignoring removed nobh option
+[  214.140062] EXT4-fs: Ignoring removed nobh option
+[  215.034431] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  215.165267] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  215.945024] EXT4-fs: journaled quota format not specified
+[  215.998804] EXT4-fs: journaled quota format not specified
+[  216.012258] EXT4-fs: journaled quota format not specified
+[  216.169076] EXT4-fs: journaled quota format not specified
+[  216.223455] EXT4-fs: journaled quota format not specified
+[  216.237049] EXT4-fs: journaled quota format not specified
+[  218.577155] EXT4-fs: Invalid want_extra_isize 512
+[  218.635724] EXT4-fs: Invalid want_extra_isize 512
+[  218.651839] EXT4-fs: Invalid want_extra_isize 512
+[  218.793442] EXT4-fs: Ignoring removed mblk_io_submit option
+[  218.834093] EXT4-fs: Ignoring removed mblk_io_submit option
+[  218.889401] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  218.933287] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  221.127544] EXT4-fs unmount: 492 callbacks suppressed
+[  221.489539] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  221.528562] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  221.943801] EXT4-fs: Ignoring removed check option
+[  221.982331] EXT4-fs: Ignoring removed check option
+[  222.034771] EXT4-fs: Ignoring removed nocheck option
+[  222.072219] EXT4-fs: Ignoring removed nocheck option
+[  222.132509] EXT4-fs: Ignoring removed reservation option
+[  222.172519] EXT4-fs: Ignoring removed reservation option
+[  222.228768] EXT4-fs: Ignoring removed noreservation option
+[  222.267139] EXT4-fs: Ignoring removed noreservation option
+[  222.318685] EXT4-fs: Ignoring removed journal option
+[  222.357158] EXT4-fs: Ignoring removed journal option
+[  224.635160] EXT4-fs (vdc): DAX unsupported by block device.
+[  226.044272] EXT4-fs: old and new quota format mixing
+[  226.057318] EXT4-fs: old and new quota format mixing
+[  226.183950] EXT4-fs: old and new quota format mixing
+[  226.197362] EXT4-fs: old and new quota format mixing
+[  226.687870] EXT4-fs: old and new quota format mixing
+[  226.701563] EXT4-fs: old and new quota format mixing
+[  226.976082] EXT4-fs: user quota file already specified
+[  226.989739] EXT4-fs: user quota file already specified
+[  227.075611] EXT4-fs: group quota file already specified
+[  227.087842] EXT4-fs: group quota file already specified
+[  227.608848] EXT4-fs: old and new quota format mixing
+[  227.622476] EXT4-fs: old and new quota format mixing
+[  227.710278] EXT4-fs: old and new quota format mixing
+[  227.728852] EXT4-fs: old and new quota format mixing
+[  229.059488] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  229.291320] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  229.340678] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  229.431940] EXT4-fs: Cannot change data mode on remount
+[  229.444064] EXT4-fs: Cannot change data mode on remount
+[  229.480863] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  229.588180] EXT4-fs: Cannot change data mode on remount
+[  229.602120] EXT4-fs: Cannot change data mode on remount
+[  229.739967] EXT4-fs: Cannot change data mode on remount
+[  229.756238] EXT4-fs: Cannot change data mode on remount
+[  229.883286] EXT4-fs: Cannot change data mode on remount
+[  229.896236] EXT4-fs: Cannot change data mode on remount
+[  230.025612] EXT4-fs: Cannot change data mode on remount
+[  230.040250] EXT4-fs: Cannot change data mode on remount
+[  230.160865] EXT4-fs: Cannot change data mode on remount
+[  230.178127] EXT4-fs: Cannot change data mode on remount
+[  230.423463] EXT4-fs: error: could not find journal device path
+[  230.484524] EXT4-fs: Cannot specify journal on remount
+[  230.498928] EXT4-fs: Cannot specify journal on remount
+[  230.542089] EXT4-fs (vdc): failed to open journal device unknown-block(482,64) -ENXIO
+[  230.596783] EXT4-fs: Cannot specify journal on remount
+[  230.610094] EXT4-fs: Cannot specify journal on remount
+[  230.983510] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  230.997614] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.011566] EXT4-fs: user quota file already specified
+[  231.025624] EXT4-fs: user quota file already specified
+[  231.037917] EXT4-fs: group quota file already specified
+[  231.054116] EXT4-fs: group quota file already specified
+[  231.068864] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.083467] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.097793] EXT4-fs: Cannot change quota options when quota turned on
+[  231.111269] EXT4-fs: Cannot change quota options when quota turned on
+[  231.246805] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  231.303704] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  231.318674] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  231.540747] EXT4-fs: Cannot change quota options when quota turned on
+[  231.557681] EXT4-fs: Cannot change quota options when quota turned on
+[  231.575772] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.592292] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.604560] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.618298] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.633297] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  231.646714] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  232.716221] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  232.728678] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  232.821024] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  232.834894] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  232.921608] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  232.935511] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  233.264830] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  233.389656] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  233.550312] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  233.688690] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  233.751022] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  233.765341] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  233.961630] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  233.975596] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  234.016687] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  234.123270] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  234.137931] EXT4-fs: Conflicting test_dummy_encryption options
+[  234.235096] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.304657] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.321118] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.364114] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.423224] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.442871] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.481727] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.547034] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.560771] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  234.595835] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  234.667678] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  234.681640] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  235.310046] run fstests ext4/054 at 2026-11-28 13:24:23
+[  238.314733] EXT4-fs error (device vdc): ext4_ext_search_right:1637: inode #1025: comm xfs_io: pblk 8491 bad header/extent: invalid extent entries - magic f30a, entries 15, max 84(84), depth 0(0)
+[  238.845495] run fstests ext4/055 at 2026-11-28 13:24:27
+[  239.584264] Quota error (device vdc): do_check_range: Getting block 6 out of range 1-5
+[  239.584269] Quota error (device vdc): qtree_read_dquot: Can't read quota structure for id 0
+[  239.584271] EXT4-fs error (device vdc): ext4_acquire_dquot:7178: comm chown: Failed to acquire dquot type 0
+[  239.589942] Quota error (device vdc): do_check_range: Getting block 6 out of range 1-5
+[  239.589946] Quota error (device vdc): qtree_read_dquot: Can't read quota structure for id 0
+[  239.589947] EXT4-fs error (device vdc): ext4_acquire_dquot:7178: comm touch: Failed to acquire dquot type 0
+[  239.597672] Quota error (device vdc): do_check_range: Getting block 6 out of range 1-5
+[  239.597676] Quota error (device vdc): qtree_read_dquot: Can't read quota structure for id 0
+[  239.597677] EXT4-fs error (device vdc): ext4_acquire_dquot:7178: comm chown: Failed to acquire dquot type 0
+[  240.075156] run fstests ext4/056 at 2026-11-28 13:24:28
+[  240.385519] EXT4-fs (vdc): Online resizing not supported with sparse_super2
+[  240.982930] run fstests ext4/057 at 2026-11-28 13:24:29
+[  242.258312] run fstests ext4/058 at 2026-11-28 13:24:30
+[  244.190843] run fstests ext4/059 at 2026-11-28 13:24:32
+[  244.597617] EXT4-fs error (device vdc): ext4_resize_begin:71: comm resize2fs: resize_inode disabled but reserved GDT blocks non-zero
+[  245.033182] run fstests ext4/060 at 2026-11-28 13:24:33
+[  245.737142] run fstests ext4/061 at 2026-11-28 13:24:34
+[  246.368604] run fstests ext4/062 at 2026-11-28 13:24:34
+[  247.093353] run fstests ext4/063 at 2026-11-28 13:24:35
+[  247.859659] run fstests ext4/271 at 2026-11-28 13:24:36
+[  249.044048] run fstests ext4/301 at 2026-11-28 13:24:37
+[  280.015831] EXT4-fs unmount: 186 callbacks suppressed
+[  280.532956] run fstests ext4/302 at 2026-11-28 13:25:09
+[  312.607111] run fstests ext4/303 at 2026-11-28 13:25:41
+[  344.907758] run fstests ext4/304 at 2026-11-28 13:26:13
+[  376.710133] run fstests ext4/305 at 2026-11-28 13:26:45
+[  378.489598] run fstests ext4/306 at 2026-11-28 13:26:47
+[  380.361659] run fstests ext4/307 at 2026-11-28 13:26:48
+[  389.228582] run fstests ext4/308 at 2026-11-28 13:26:57
+[  392.995019] run fstests generic/001 at 2026-11-28 13:27:01
+[  396.936996] run fstests generic/002 at 2026-11-28 13:27:05
+[  397.901976] run fstests generic/003 at 2026-11-28 13:27:06
+[  407.524007] EXT4-fs unmount: 30 callbacks suppressed
+[  408.046679] run fstests generic/004 at 2026-11-28 13:27:16
+[  408.816808] run fstests generic/005 at 2026-11-28 13:27:17
+[  409.601038] run fstests generic/006 at 2026-11-28 13:27:18
+[  411.220838] run fstests generic/007 at 2026-11-28 13:27:19
+[  412.262604] run fstests generic/008 at 2026-11-28 13:27:20
+[  413.313797] run fstests generic/009 at 2026-11-28 13:27:21
+[  415.053286] run fstests generic/010 at 2026-11-28 13:27:23
+[  415.655550] run fstests generic/011 at 2026-11-28 13:27:24
+[  416.818309] run fstests generic/012 at 2026-11-28 13:27:25
+[  417.867580] run fstests generic/013 at 2026-11-28 13:27:26
+[  424.356376] run fstests generic/014 at 2026-11-28 13:27:32
+[  425.423464] run fstests generic/015 at 2026-11-28 13:27:33
+[  426.407252] run fstests generic/016 at 2026-11-28 13:27:34
+[  427.424531] run fstests generic/017 at 2026-11-28 13:27:35
+[  449.469241] run fstests generic/018 at 2026-11-28 13:27:58
+[  451.105575] run fstests generic/020 at 2026-11-28 13:27:59
+[  456.928976] run fstests generic/021 at 2026-11-28 13:28:05
+[  457.980388] run fstests generic/022 at 2026-11-28 13:28:06
+[  459.069674] run fstests generic/023 at 2026-11-28 13:28:07
+[  460.251103] run fstests generic/024 at 2026-11-28 13:28:08
+[  461.422274] run fstests generic/025 at 2026-11-28 13:28:09
+[  462.653736] run fstests generic/026 at 2026-11-28 13:28:11
+[  463.249743] run fstests generic/027 at 2026-11-28 13:28:11
+[  470.088504] run fstests generic/028 at 2026-11-28 13:28:18
+[  475.850328] run fstests generic/029 at 2026-11-28 13:28:24
+[  476.786756] run fstests generic/030 at 2026-11-28 13:28:25
+[  477.836005] run fstests generic/031 at 2026-11-28 13:28:26
+[  478.602660] run fstests generic/032 at 2026-11-28 13:28:27
+[  485.020286] EXT4-fs unmount: 8 callbacks suppressed
+[  485.594013] run fstests generic/033 at 2026-11-28 13:28:34
+[  486.460052] run fstests generic/034 at 2026-11-28 13:28:34
+[  487.495178] run fstests generic/035 at 2026-11-28 13:28:36
+[  488.239221] run fstests generic/036 at 2026-11-28 13:28:36
+[  499.116977] run fstests generic/037 at 2026-11-28 13:28:47
+[  506.421367] run fstests generic/038 at 2026-11-28 13:28:54
+[  507.201606] run fstests generic/039 at 2026-11-28 13:28:55
+[  508.490014] run fstests generic/040 at 2026-11-28 13:28:57
+[  516.053862] run fstests generic/041 at 2026-11-28 13:29:04
+[  525.075396] run fstests generic/043 at 2026-11-28 13:29:13
+[  525.411328] EXT4-fs (vdc): shut down requested (1)
+[  525.411332] Aborting journal on device vdc-8.
+[  537.768058] EXT4-fs (vdc): shut down requested (2)
+[  537.768063] Aborting journal on device vdc-8.
+[  540.091265] run fstests generic/047 at 2026-11-28 13:29:28
+[  540.442478] EXT4-fs (vdc): shut down requested (1)
+[  540.442482] Aborting journal on device vdc-8.
+[  558.993850] EXT4-fs (vdc): shut down requested (2)
+[  558.993855] Aborting journal on device vdc-8.
+[  570.095299] run fstests generic/048 at 2026-11-28 13:29:58
+[  570.411680] EXT4-fs (vdc): shut down requested (1)
+[  570.411691] Aborting journal on device vdc-8.
+[  570.907748] run fstests generic/049 at 2026-11-28 13:29:59
+[  571.177070] EXT4-fs (vdc): shut down requested (1)
+[  571.177073] Aborting journal on device vdc-8.
+[  573.580081] EXT4-fs (vdc): shut down requested (2)
+[  573.580085] Aborting journal on device vdc-8.
+[  584.023997] run fstests generic/050 at 2026-11-28 13:30:12
+[  584.330751] EXT4-fs (vdc): shut down requested (1)
+[  584.330755] Aborting journal on device vdc-8.
+[  584.509265] EXT4-fs (vdc): shut down requested (1)
+[  584.518544] Aborting journal on device vdc-8.
+[  584.547295] EXT4-fs (vdc): write access unavailable, cannot proceed (try mounting with noload)
+[  585.085833] run fstests generic/051 at 2026-11-28 13:30:13
+[  585.359221] EXT4-fs (vdc): shut down requested (1)
+[  585.359225] Aborting journal on device vdc-8.
+[  651.128084] EXT4-fs (vdc): shut down requested (2)
+[  651.128088] Aborting journal on device vdc-8.
+[  665.233698] run fstests generic/052 at 2026-11-28 13:31:33
+[  665.534959] EXT4-fs (vdc): shut down requested (1)
+[  665.534962] Aborting journal on device vdc-8.
+[  665.618734] EXT4-fs (vdc): shut down requested (1)
+[  665.626911] Aborting journal on device vdc-8.
+[  666.130384] run fstests generic/053 at 2026-11-28 13:31:34
+[  667.707095] run fstests generic/054 at 2026-11-28 13:31:36
+[  668.044604] EXT4-fs (vdc): shut down requested (1)
+[  668.044607] Aborting journal on device vdc-8.
+[  669.130585] EXT4-fs (vdc): shut down requested (1)
+[  669.135164] Aborting journal on device vdc-8.
+[  670.358744] EXT4-fs (vdc): shut down requested (1)
+[  670.363757] Aborting journal on device vdc-8.
+[  670.885115] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  670.885118] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  673.234097] EXT4-fs (vdc): shut down requested (1)
+[  673.239292] Aborting journal on device vdc-8.
+[  673.277760] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  690.816903] EXT4-fs (vdc): shut down requested (1)
+[  690.821587] Aborting journal on device vdc-8.
+[  692.127509] EXT4-fs (vdc): shut down requested (1)
+[  692.131471] Aborting journal on device vdc-8.
+[  693.485950] EXT4-fs (vdc): shut down requested (1)
+[  693.492354] Aborting journal on device vdc-8.
+[  693.848801] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  694.947985] EXT4-fs (vdc): shut down requested (1)
+[  694.953471] Aborting journal on device vdc-8.
+[  694.992650] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  696.314128] EXT4-fs (vdc): shut down requested (1)
+[  696.319309] Aborting journal on device vdc-8.
+[  697.611242] EXT4-fs (vdc): shut down requested (1)
+[  697.617067] Aborting journal on device vdc-8.
+[  698.924095] EXT4-fs (vdc): shut down requested (1)
+[  698.929467] Aborting journal on device vdc-8.
+[  701.962084] EXT4-fs (vdc): shut down requested (1)
+[  701.967835] Aborting journal on device vdc-8.
+[  703.555951] EXT4-fs (vdc): shut down requested (1)
+[  705.124609] Aborting journal on device vdc-8.
+[  707.178142] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  707.869749] EXT4-fs (vdc): shut down requested (1)
+[  709.094710] Aborting journal on device vdc-8.
+[  709.141821] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  710.471079] EXT4-fs (vdc): shut down requested (1)
+[  710.476503] Aborting journal on device vdc-8.
+[  711.169067] EXT4-fs (vdc): shut down requested (1)
+[  712.478203] Aborting journal on device vdc-8.
+[  714.421875] EXT4-fs (vdc): shut down requested (1)
+[  716.176633] Aborting journal on device vdc-8.
+[  717.872714] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  718.036926] EXT4-fs (vdc): shut down requested (1)
+[  718.391863] Aborting journal on device vdc-8.
+[  718.642263] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  719.431710] EXT4-fs (vdc): shut down requested (1)
+[  719.442431] Aborting journal on device vdc-8.
+[  719.866545] EXT4-fs (vdc): shut down requested (1)
+[  719.871538] Aborting journal on device vdc-8.
+[  720.265619] EXT4-fs (vdc): shut down requested (1)
+[  720.270784] Aborting journal on device vdc-8.
+[  720.979663] run fstests generic/055 at 2026-11-28 13:32:29
+[  721.169132] EXT4-fs mount: 4 callbacks suppressed
+[  721.278857] EXT4-fs (vdc): shut down requested (1)
+[  721.278861] Aborting journal on device vdc-8.
+[  721.778728] EXT4-fs (vdc): shut down requested (1)
+[  721.790286] Aborting journal on device vdc-8.
+[  722.615398] EXT4-fs (vdc): shut down requested (1)
+[  722.630326] Aborting journal on device vdc-8.
+[  723.051996] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  723.051998] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  723.446460] EXT4-fs (vdc): shut down requested (1)
+[  723.462726] Aborting journal on device vdc-8.
+[  723.518612] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  724.242018] EXT4-fs (vdc): shut down requested (1)
+[  724.256640] Aborting journal on device vdc-8.
+[  725.036454] EXT4-fs (vdc): shut down requested (1)
+[  725.047966] Aborting journal on device vdc-8.
+[  727.331425] EXT4-fs (vdc): shut down requested (1)
+[  727.345218] Aborting journal on device vdc-8.
+[  727.789936] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  729.506669] EXT4-fs (vdc): shut down requested (1)
+[  729.518865] Aborting journal on device vdc-8.
+[  729.574402] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  730.312762] EXT4-fs (vdc): shut down requested (1)
+[  730.329217] Aborting journal on device vdc-8.
+[  731.179993] EXT4-fs (vdc): shut down requested (1)
+[  731.194289] Aborting journal on device vdc-8.
+[  732.000897] EXT4-fs (vdc): shut down requested (1)
+[  732.015320] Aborting journal on device vdc-8.
+[  732.914453] run fstests generic/056 at 2026-11-28 13:32:41
+[  733.990626] run fstests generic/057 at 2026-11-28 13:32:42
+[  735.095441] run fstests generic/058 at 2026-11-28 13:32:43
+[  736.114492] run fstests generic/059 at 2026-11-28 13:32:44
+[  738.172420] run fstests generic/060 at 2026-11-28 13:32:46
+[  739.150583] run fstests generic/061 at 2026-11-28 13:32:47
+[  740.180625] run fstests generic/062 at 2026-11-28 13:32:48
+[  741.922720] run fstests generic/063 at 2026-11-28 13:32:50
+[  742.982980] run fstests generic/064 at 2026-11-28 13:32:51
+[  744.749463] run fstests generic/065 at 2026-11-28 13:32:53
+[  745.875937] run fstests generic/066 at 2026-11-28 13:32:54
+[  747.120127] run fstests generic/067 at 2026-11-28 13:32:55
+[  747.466705] EXT4-fs (loop0): unable to read superblock
+[  747.491830] XFS (vdc): Invalid superblock magic number
+[  748.185297] run fstests generic/068 at 2026-11-28 13:32:56
+[  791.745441] EXT4-fs unmount: 50 callbacks suppressed
+[  792.312337] run fstests generic/069 at 2026-11-28 13:33:40
+[  794.977556] run fstests generic/070 at 2026-11-28 13:33:43
+[  797.179476] run fstests generic/071 at 2026-11-28 13:33:45
+[  798.051582] run fstests generic/072 at 2026-11-28 13:33:46
+[  802.788637] run fstests generic/073 at 2026-11-28 13:33:51
+[  804.390374] run fstests generic/074 at 2026-11-28 13:33:52
+[  829.716990] run fstests generic/075 at 2026-11-28 13:34:18
+[  837.335785] run fstests generic/076 at 2026-11-28 13:34:25
+[  841.760690] run fstests generic/077 at 2026-11-28 13:34:30
+[  846.055135] run fstests generic/078 at 2026-11-28 13:34:34
+[  847.273801] run fstests generic/079 at 2026-11-28 13:34:35
+[  848.098389] run fstests generic/080 at 2026-11-28 13:34:36
+[  850.833140] run fstests generic/081 at 2026-11-28 13:34:39
+[  851.544279] device-mapper: snapshots: Invalidating snapshot: Unable to allocate exception.
+[  851.545940] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1159)
+[  851.545946] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  851.545948] Buffer I/O error on device dm-3, logical block 1144
+[  851.545951] Buffer I/O error on device dm-3, logical block 1145
+[  851.545953] Buffer I/O error on device dm-3, logical block 1146
+[  851.545954] Buffer I/O error on device dm-3, logical block 1147
+[  851.545956] Buffer I/O error on device dm-3, logical block 1148
+[  851.545957] Buffer I/O error on device dm-3, logical block 1149
+[  851.545958] Buffer I/O error on device dm-3, logical block 1150
+[  851.545960] Buffer I/O error on device dm-3, logical block 1151
+[  851.545961] Buffer I/O error on device dm-3, logical block 1152
+[  851.545962] Buffer I/O error on device dm-3, logical block 1153
+[  851.568966] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1143)
+[  851.568979] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  851.571006] Buffer I/O error on dev dm-3, logical block 6, lost sync page write
+[  851.571009] JBD2: I/O error when updating journal superblock for dm-3-8.
+[  851.571010] Aborting journal on device dm-3-8.
+[  851.571015] Buffer I/O error on dev dm-3, logical block 6, lost sync page write
+[  851.571016] JBD2: I/O error when updating journal superblock for dm-3-8.
+[  851.573589] Buffer I/O error on dev dm-3, logical block 0, lost sync page write
+[  851.573591] EXT4-fs (dm-3): I/O error while writing superblock
+[  852.550797] run fstests generic/082 at 2026-11-28 13:34:41
+[  853.527084] run fstests generic/083 at 2026-11-28 13:34:42
+[  858.304116] run fstests generic/084 at 2026-11-28 13:34:46
+[  865.081187] run fstests generic/086 at 2026-11-28 13:34:53
+[  868.624341] run fstests generic/087 at 2026-11-28 13:34:57
+[  870.404686] run fstests generic/088 at 2026-11-28 13:34:58
+[  871.807232] run fstests generic/089 at 2026-11-28 13:35:00
+[  905.550552] run fstests generic/090 at 2026-11-28 13:35:34
+[  906.638178] run fstests generic/091 at 2026-11-28 13:35:35
+[  931.688566] run fstests generic/092 at 2026-11-28 13:36:00
+[  932.481175] run fstests generic/093 at 2026-11-28 13:36:01
+[  933.277639] run fstests generic/094 at 2026-11-28 13:36:01
+[  935.758543] run fstests generic/095 at 2026-11-28 13:36:04
+[  936.408760] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.408763] File: /vdc/file1 PID: 88089 Comm: kworker/0:6
+[  936.415513] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.415515] File: /vdc/file1 PID: 288008 Comm: fio
+[  936.415523] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.415523] File: /vdc/file1 PID: 288018 Comm: fio
+[  936.415548] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.415574] File: /vdc/file1 PID: 88948 Comm: kworker/1:18
+[  936.416917] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.416919] File: /vdc/file2 PID: 288017 Comm: fio
+[  936.417931] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.417932] File: /vdc/file1 PID: 288018 Comm: fio
+[  936.458449] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.458453] File: /vdc/file1 PID: 288008 Comm: fio
+[  936.458457] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.458459] File: /vdc/file1 PID: 288012 Comm: fio
+[  936.473213] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.473215] File: /vdc/file1 PID: 288008 Comm: fio
+[  936.473251] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  936.473252] File: /vdc/file1 PID: 88961 Comm: kworker/1:31
+[  938.512250] run fstests generic/096 at 2026-11-28 13:36:07
+[  939.311725] run fstests generic/097 at 2026-11-28 13:36:07
+[  940.151728] run fstests generic/098 at 2026-11-28 13:36:08
+[  941.039732] run fstests generic/099 at 2026-11-28 13:36:09
+[  942.118339] run fstests generic/100 at 2026-11-28 13:36:10
+[  956.721803] run fstests generic/101 at 2026-11-28 13:36:25
+[  957.706920] run fstests generic/102 at 2026-11-28 13:36:26
+[  971.138764] run fstests generic/103 at 2026-11-28 13:36:39
+[  972.280759] run fstests generic/104 at 2026-11-28 13:36:40
+[  973.274580] run fstests generic/105 at 2026-11-28 13:36:41
+[  974.073458] run fstests generic/106 at 2026-11-28 13:36:42
+[  975.090225] run fstests generic/107 at 2026-11-28 13:36:43
+[  976.112719] run fstests generic/108 at 2026-11-28 13:36:44
+[  976.866177] run fstests generic/109 at 2026-11-28 13:36:45
+[  978.446586] run fstests generic/112 at 2026-11-28 13:36:46
+[  985.211160] run fstests generic/113 at 2026-11-28 13:36:53
+[  993.190113] run fstests generic/114 at 2026-11-28 13:37:01
+[ 1010.675747] EXT4-fs unmount: 3 callbacks suppressed
+[ 1011.208734] run fstests generic/117 at 2026-11-28 13:37:19
+[ 1014.719302] run fstests generic/120 at 2026-11-28 13:37:23
+[ 1030.551497] run fstests generic/123 at 2026-11-28 13:37:39
+[ 1031.434203] run fstests generic/124 at 2026-11-28 13:37:39
+[ 1033.594707] run fstests generic/125 at 2026-11-28 13:37:42
+[ 1095.462227] run fstests generic/126 at 2026-11-28 13:38:43
+[ 1096.328574] run fstests generic/127 at 2026-11-28 13:38:44
+[ 1135.383559] run fstests generic/128 at 2026-11-28 13:39:23
+[ 1136.218514] run fstests generic/129 at 2026-11-28 13:39:24
+[ 1138.060272] run fstests generic/130 at 2026-11-28 13:39:26
+[ 1144.757681] run fstests generic/131 at 2026-11-28 13:39:33
+[ 1146.522504] run fstests generic/132 at 2026-11-28 13:39:35
+[ 1158.592458] run fstests generic/133 at 2026-11-28 13:39:47
+[ 1200.028009] run fstests generic/135 at 2026-11-28 13:40:28
+[ 1200.953419] run fstests generic/141 at 2026-11-28 13:40:29
+[ 1201.718882] run fstests generic/169 at 2026-11-28 13:40:30
+[ 1202.616537] run fstests generic/177 at 2026-11-28 13:40:31
+[ 1203.704279] run fstests generic/184 at 2026-11-28 13:40:32
+[ 1204.462047] run fstests generic/192 at 2026-11-28 13:40:32
+[ 1211.844153] run fstests generic/193 at 2026-11-28 13:40:40
+[ 1214.192445] run fstests generic/198 at 2026-11-28 13:40:42
+[ 1217.311046] run fstests generic/204 at 2026-11-28 13:40:45
+[ 1290.250578] run fstests generic/207 at 2026-11-28 13:41:58
+[ 1409.000511] run fstests generic/208 at 2026-11-28 13:43:57
+[ 1610.083132] run fstests generic/209 at 2026-11-28 13:47:18
+[ 1642.052467] run fstests generic/210 at 2026-11-28 13:47:50
+[ 1643.560926] run fstests generic/211 at 2026-11-28 13:47:52
+[ 1645.018500] run fstests generic/212 at 2026-11-28 13:47:53
+[ 1646.086075] run fstests generic/213 at 2026-11-28 13:47:54
+[ 1646.931252] run fstests generic/214 at 2026-11-28 13:47:55
+[ 1647.836633] run fstests generic/215 at 2026-11-28 13:47:56
+[ 1650.655949] run fstests generic/219 at 2026-11-28 13:47:59
+[ 1651.985564] run fstests generic/221 at 2026-11-28 13:48:00
+[ 1653.815556] run fstests generic/224 at 2026-11-28 13:48:02
+[ 1666.720794] run fstests generic/225 at 2026-11-28 13:48:15
+[ 1672.489312] run fstests generic/226 at 2026-11-28 13:48:21
+[ 1678.835742] run fstests generic/228 at 2026-11-28 13:48:27
+[ 1679.627384] run fstests generic/230 at 2026-11-28 13:48:28
+[ 1693.085332] run fstests generic/231 at 2026-11-28 13:48:41
+[ 1728.162429] run fstests generic/232 at 2026-11-28 13:49:16
+[ 1733.238503] run fstests generic/233 at 2026-11-28 13:49:21
+[ 1737.758393] run fstests generic/234 at 2026-11-28 13:49:26
+[ 1747.083896] run fstests generic/235 at 2026-11-28 13:49:35
+[ 1748.087780] run fstests generic/236 at 2026-11-28 13:49:36
+[ 1749.894102] run fstests generic/237 at 2026-11-28 13:49:38
+[ 1750.719217] run fstests generic/239 at 2026-11-28 13:49:39
+[ 1773.185738] run fstests generic/240 at 2026-11-28 13:50:01
+[ 1774.074510] run fstests generic/241 at 2026-11-28 13:50:02
+[ 1847.029921] run fstests generic/244 at 2026-11-28 13:51:15
+[ 1851.158928] run fstests generic/245 at 2026-11-28 13:51:19
+[ 1851.978756] run fstests generic/246 at 2026-11-28 13:51:20
+[ 1852.986404] run fstests generic/247 at 2026-11-28 13:51:21
+[ 1857.607114] run fstests generic/248 at 2026-11-28 13:51:26
+[ 1858.443557] run fstests generic/249 at 2026-11-28 13:51:26
+[ 1859.355448] run fstests generic/250 at 2026-11-28 13:51:27
+[ 1860.604550] Buffer I/O error on dev dm-0, logical block 81919, async page read
+[ 1861.437105] run fstests generic/251 at 2026-11-28 13:51:29
+[ 1919.875070] run fstests generic/251 at 2026-11-28 13:52:28
+[ 1967.481599] run fstests generic/251 at 2026-11-28 13:53:16
+[ 2012.759939] run fstests generic/251 at 2026-11-28 13:54:01
+[ 2057.492147] run fstests generic/251 at 2026-11-28 13:54:46
+[ 2102.302704] run fstests generic/251 at 2026-11-28 13:55:30
+[ 2146.948146] run fstests generic/251 at 2026-11-28 13:56:15
+[ 2193.619487] run fstests generic/251 at 2026-11-28 13:57:02
+[ 2239.175932] run fstests generic/251 at 2026-11-28 13:57:47
+[ 2282.870409] run fstests generic/251 at 2026-11-28 13:58:31
+[ 2329.942671] run fstests generic/251 at 2026-11-28 13:59:18
+Powering off.
+[ 2378.126846] reboot: Power down
+[ 2378.130220] I/O error, dev vda, sector 2904776 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+[?7h

@@ -1,0 +1,114 @@
+spawn /tmp/ext4-triage/runvm.sh sf1 /tmp/ext4-triage/eof1k/bzImage.fix2-dmdelay -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   14.166672] EXT4-fs (vdc): mounted filesystem cee7adbc-16f6-441c-a5d7-b78248eb7958 r/w with ordered data mode. Quota mode: none.
+[   20.777596] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #1025: block 1064: len 9: ext4_map_blocks returned 0
+[   20.777609] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 1025, error -22)
+[   24.535392] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   25.503456] clocksource: Watchdog remote CPU 1 read timed out
+[   29.558234] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   34.557833] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   39.557826] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   44.557795] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   49.800707] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   54.800226] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   60.064947] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   65.242340] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   70.425822] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   75.773505] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   80.781175] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   85.930882] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   91.147331] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   96.319355] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  101.506425] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  106.504122] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  111.507292] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  116.716531] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  121.739342] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  126.818022] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  131.835772] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  136.844820] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  142.238377] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  147.055458] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  152.205895] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  157.283722] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  162.400808] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  167.545686] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  172.816845] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  177.819899] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  182.953681] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  188.003805] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  193.040555] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  198.041290] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  203.076985] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  208.077468] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  209.441428] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #1025: block 1016: len 9: ext4_map_blocks returned 0
+[  209.441435] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 1025, error -22)
+[  213.077366] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  218.077859] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  222.437910] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #1025: block 1088: len 9: ext4_map_blocks returned 0
+[  222.437918] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 1025, error -22)
+[  223.077212] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  228.077911] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  233.077446] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  238.077804] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  243.077395] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  248.077303] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  253.077910] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  258.077233] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  260.843328] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #1025: block 1088: len 9: ext4_map_blocks returned 0
+[  260.843334] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 1025, error -22)
+[  263.077656] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  268.077863] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  273.078322] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  278.077829] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  283.077856] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  288.077283] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  293.078168] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  298.077232] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  303.079302] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  308.079567] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  310.755574] EXT4-fs (vdc): unmounting filesystem cee7adbc-16f6-441c-a5d7-b78248eb7958.
+Powering off.
+[  310.827282] ACPI: PM: Preparing to enter system sleep state S5
+[  310.829546] reboot: Power down
+[  310.830315] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  310.830320] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  310.830324] Buffer I/O error on device vda, logical block 362073
+[  310.830326] Buffer I/O error on device vda, logical block 362074
+[  310.830327] Buffer I/O error on device vda, logical block 362075
+[  310.830328] Buffer I/O error on device vda, logical block 362076
+[  310.830329] Buffer I/O error on device vda, logical block 362077
+[  310.830330] Buffer I/O error on device vda, logical block 362078
+[  310.830331] Buffer I/O error on device vda, logical block 362079
+[  310.830332] Buffer I/O error on device vda, logical block 362080
+[  310.830332] Buffer I/O error on device vda, logical block 362081
+[  310.830333] Buffer I/O error on device vda, logical block 362082
+[  310.830364] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  310.830366] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+[  310.830490] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  310.830492] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  310.830512] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  310.830513] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+[  310.833511] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  310.833516] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  310.833545] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  310.833547] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+[?7h

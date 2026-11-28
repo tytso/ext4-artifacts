@@ -1,0 +1,20 @@
+--- a/tests/generic/563	2026-11-28 06:21:11.379285838 -0500
++++ b/tests/generic/563	2026-11-28 06:21:32.877888218 -0500
+@@ -136,9 +136,14 @@
+ $XFS_IO_PROG -c fsync $SCRATCH_MNT/file
+ # Use a fixed value tolerance for the expected value of zero here
+ # because filesystems might perform a small number of metadata reads to
+-# complete the write. On ext2/3 with 1k block size, the read bytes is
+-# as large as 33792.
+-check_cg $cgdir/$seq-cg 0 $iosize 33792 5%
++# complete the write.  The worst case is a file that is mapped with ext2/3
++# style indirect blocks: overwriting it reads every indirect block of the
++# file, i.e. one block for every (blksize / 4) data blocks plus the single
++# and double indirect blocks.  With a 1k block size that is 33 blocks (33792
++# bytes) for an 8MiB file and 65 blocks (66560 bytes) for a 16MiB file.
++meta_read_tol=$(( (iosize / blksize / (blksize / 4) + 2) * blksize ))
++(( meta_read_tol < 33792 )) && meta_read_tol=33792
++check_cg $cgdir/$seq-cg 0 $iosize $meta_read_tol 5%
+ check_cg $cgdir/$seq-cg-2 0 0 0 0
+ 
+ # Read from one cgroup, read & write from a second. Both reads and writes are

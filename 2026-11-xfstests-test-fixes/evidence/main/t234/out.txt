@@ -1,0 +1,35 @@
+== quota tools / pam / logind config
+Quota utilities version 4.11.
+Compiled with:
+/etc/pam.d/runuser-l:4:-session	optional	pam_systemd.so
+36:session       required   pam_env.so readenv=1
+39:session       required   pam_env.so readenv=1 envfile=/etc/default/locale
+48:session    optional   pam_mail.so nopen
+52:session    required   pam_limits.so
+57:@include common-auth
+58:@include common-account
+59:@include common-session
+#KillUserProcesses=no
+== 1. lifecycle of /run/user/31415
+0
+after su:
+t+2s: 0
+t+4s: 0
+t+6s: 0
+t+8s: 0
+t+10s: 0
+t+12s: 0
+t+14s: 0
+== 2. race: setquota on an ext4 fs while a tmpfs mount comes and goes
+setquota invocations: 3000, stderr lines: 0
+== 3. same loop with nothing racing
+setquota invocations: 3000, stderr lines: 0
+== 4. mitigation: linger
+enable-linger rc=0
+fsgqa
+after enable-linger: 1
+t+4s: 1
+t+8s: 1
+t+12s: 1
+t+16s: 1
+DONE

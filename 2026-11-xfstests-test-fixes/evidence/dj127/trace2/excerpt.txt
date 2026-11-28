@@ -1,0 +1,51 @@
+fsx-434 32.084535: sys_ftruncate(fd: 3, length: 0x7c9f)
+fsx-434 32.084537: jbd2_handle_start: dev 253,32 tid 8211 type 1 line_no 7075 requested_blocks 4
+fsx-434 32.084542: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084543: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084548: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084549: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084550: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084553: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084555: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084556: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084557: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084558: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084559: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084560: __dispose_buffer <-journal_unmap_buffer
+jbd2/vdc-8-414 32.084560: jbd2_end_commit: dev 253,32 transaction 8210 sync 0 head 8030
+fsx-434 32.084561: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084562: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084562: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084563: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084564: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084565: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084565: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084567: __dispose_buffer <-journal_unmap_buffer
+jbd2/vdc-8-414 32.084568: jbd2_start_commit: dev 253,32 transaction 8211 sync 0
+jbd2/vdc-8-414 32.084568: jbd2_commit_locking: dev 253,32 transaction 8211 sync 0
+fsx-434 32.084569: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084570: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.084584: ext4_truncate_enter: dev 253,32 ino 16397 blocks 328
+fsx-434 32.084586: jbd2_handle_start: dev 253,32 tid 8212 type 0 line_no 4849 requested_blocks 2
+fsx-434 32.084587: ext4_block_zero_eof: dev 253:32 ino 16397 zero EOF from 31903 length 865 i_size 31903 i_disksize 31903 did_zero 1 zero_written 0
+fsx-434 32.084588: jbd2_handle_start: dev 253,32 tid 8212 type 5 line_no 5577 requested_blocks 32
+fsx-434 32.084849: ext4_truncate_exit: dev 253,32 ino 16397 blocks 48
+fsx-434 32.084849: jbd2_handle_start: dev 253,32 tid 8212 type 1 line_no 7803 requested_blocks 3
+fsx-434 32.084851: sys_ftruncate -> 0x0
+fsx-434 32.084975: jbd2_handle_start: dev 253,32 tid 8212 type 1 line_no 7803 requested_blocks 3
+fsx-434 32.084979: sys_fallocate(fd: 3, mode: 8, offset: 0x3000, len: 0x4000)
+fsx-434 32.084981: jbd2_handle_start: dev 253,32 tid 8212 type 1 line_no 7803 requested_blocks 3
+fsx-434 32.084982: ext4_collapse_range: dev 253,32 ino 16397 offset 12288 len 16384
+fsx-434 32.084982: ext4_writepages: dev 253,32 ino 16397 nr_to_write 9223372036854775807 pages_skipped 0 range_start 12288 range_end 12288 sync_mode 1 for_kupdate 0 range_cyclic 0 writeback_index 33
+fsx-434 32.084983: jbd2_complete_transaction <-ext4_do_writepages
+fsx-434 32.084983: jbd2_log_wait_commit <-ext4_do_writepages
+jbd2/vdc-8-414 32.085338: jbd2_end_commit: dev 253,32 transaction 8211 sync 0 head 8030
+jbd2/vdc-8-414 32.085371: jbd2_start_commit: dev 253,32 transaction 8212 sync 0
+jbd2/vdc-8-414 32.085371: jbd2_commit_locking: dev 253,32 transaction 8212 sync 0
+fsx-434 32.085517: jbd2_handle_start: dev 253,32 tid 8213 type 2 line_no 2834 requested_blocks 2
+fsx-434 32.085518: ext4_writepages: dev 253,32 ino 16397 nr_to_write 9223372036854775807 pages_skipped 0 range_start 28672 range_end 9223372036854775807 sync_mode 1 for_kupdate 0 range_cyclic 0 writeback_index 33
+fsx-434 32.085519: jbd2_complete_transaction <-ext4_do_writepages
+fsx-434 32.085519: jbd2_handle_start: dev 253,32 tid 8213 type 2 line_no 2834 requested_blocks 2
+fsx-434 32.085524: __dispose_buffer <-journal_unmap_buffer
+fsx-434 32.085528: jbd2_handle_start: dev 253,32 tid 8213 type 5 line_no 5795 requested_blocks 31
+fsx-434 32.085697: sys_fallocate -> 0x0

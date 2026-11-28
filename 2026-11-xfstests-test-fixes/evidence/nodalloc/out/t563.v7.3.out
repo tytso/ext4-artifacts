@@ -1,0 +1,72 @@
+7.3.0-xfstests
+
+===== ext3-64M: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] loopsize 64M iosize 16777216
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery sparse_super large_file
+Block count:              65536
+Block size:               1024
+blksize=1024 loop=/dev/loop0 devno=7,0
+cgroup A io.stat: 7:0 rbytes=66560 wbytes=0 rios=65 wios=0 dbytes=0 dios=0
+read bios on 7,0: 0, sectors: 0, bytes: 0
+by comm/rwbs/size(sectors):
+indirect blocks of /file per debugfs: 65 (= 66560 bytes)
+blocks read that are indirect blocks of /file: 0
+blocks read that are NOT indirect blocks of /file: 
+indirect blocks of /file NOT read: 5411 5412 5413 5414 5415 5416 5417 5418 5419 5420 5421 5422 5423 5424 5425 5426 5427 5428 5429 5430 5431 5432 5433 5434 5435 5436 5437 5438 5439 5440 5601 5602 5603 5604 5605 5606 5607 5608 5609 5610 5611 5612 5613 5614 5615 5616 5617 5618 5619 5620 5621 5622 5623 5624 5625 5626 5627 5628 5629 5630 5631 5632 6657 6658 6659 
+first read events + stack traces:
+
+===== ext3-64M-8Mio: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] loopsize 64M iosize 8388608
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery sparse_super large_file
+Block count:              65536
+Block size:               1024
+blksize=1024 loop=/dev/loop0 devno=7,0
+cgroup A io.stat: 7:0 rbytes=33792 wbytes=0 rios=33 wios=0 dbytes=0 dios=0
+read bios on 7,0: 0, sectors: 0, bytes: 0
+by comm/rwbs/size(sectors):
+indirect blocks of /file per debugfs: 33 (= 33792 bytes)
+blocks read that are indirect blocks of /file: 0
+blocks read that are NOT indirect blocks of /file: 
+indirect blocks of /file NOT read: 5411 5412 5413 5414 5415 5416 5417 5418 5419 5420 5421 5422 5423 5424 5425 5426 5427 5428 5429 5430 5431 5432 5433 5434 5435 5436 5437 5438 5439 5440 5601 5602 5603 
+first read events + stack traces:
+
+===== ext3-whole: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] loopsize 0M iosize 16777216
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery sparse_super large_file
+Block count:              1310720
+Block size:               4096
+blksize=4096 loop=/dev/loop0 devno=7,0
+cgroup A io.stat: 7:0 rbytes=20480 wbytes=0 rios=5 wios=0 dbytes=0 dios=0
+read bios on 7,0: 0, sectors: 0, bytes: 0
+by comm/rwbs/size(sectors):
+indirect blocks of /file per debugfs: 5 (= 20480 bytes)
+blocks read that are indirect blocks of /file: 0
+blocks read that are NOT indirect blocks of /file: 
+indirect blocks of /file NOT read: 17243 17244 17245 17246 17247 
+first read events + stack traces:
+
+===== ext3-64M-4k: mkfs [-b 4096 -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] loopsize 64M iosize 16777216
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery sparse_super large_file
+Block count:              16384
+Block size:               4096
+blksize=4096 loop=/dev/loop0 devno=7,0
+cgroup A io.stat: 7:0 rbytes=20480 wbytes=0 rios=5 wios=0 dbytes=0 dios=0
+read bios on 7,0: 0, sectors: 0, bytes: 0
+by comm/rwbs/size(sectors):
+indirect blocks of /file per debugfs: 5 (= 20480 bytes)
+blocks read that are indirect blocks of /file: 0
+blocks read that are NOT indirect blocks of /file: 
+indirect blocks of /file NOT read: 2574 2575 2576 2577 2578 
+first read events + stack traces:
+
+===== ext3conv-64M: mkfs [-O ^flex_bg] loopsize 64M iosize 16777216
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype needs_recovery extent 64bit metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum orphan_present
+Block count:              65536
+Block size:               1024
+blksize=1024 loop=/dev/loop0 devno=7,0
+cgroup A io.stat: 7:0 rbytes=1024 wbytes=0 rios=1 wios=0 dbytes=0 dios=0
+read bios on 7,0: 0, sectors: 0, bytes: 0
+by comm/rwbs/size(sectors):
+indirect blocks of /file per debugfs: 0 (= 0 bytes)
+blocks read that are indirect blocks of /file: 0
+blocks read that are NOT indirect blocks of /file: 
+indirect blocks of /file NOT read: 
+first read events + stack traces:
+DONE

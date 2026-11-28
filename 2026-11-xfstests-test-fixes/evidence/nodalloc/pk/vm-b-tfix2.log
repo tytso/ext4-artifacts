@@ -1,0 +1,207 @@
+spawn /tmp/ext4-triage/runvm.sh nodalloc-b /tmp/ext4-triage/nodalloc/build/arch/x86/boot/bzImage -n 2 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/tfix2.sh unpatched; poweroff -f
+[?2004l[   21.870444] run fstests generic/563 at 2026-11-28 11:37:03
+[   25.035032] run fstests generic/791 at 2026-11-28 11:37:06
+[   27.911506] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 16385 starting block 33411)
+[   27.911516] Buffer I/O error on device dm-0, logical block 33409
+[   27.911529] Buffer I/O error on device dm-0, logical block 33410
+[   27.911530] Buffer I/O error on device dm-0, logical block 33411
+[   27.911531] Buffer I/O error on device dm-0, logical block 33412
+[   42.140646] run fstests generic/563 at 2026-11-28 11:37:23
+[   45.603194] run fstests generic/791 at 2026-11-28 11:37:27
+[   50.171217] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 1025 starting block 8493)
+[   50.171224] Buffer I/O error on device dm-0, logical block 8490
+[   50.171226] Buffer I/O error on device dm-0, logical block 8491
+[   50.171226] Buffer I/O error on device dm-0, logical block 8492
+[   50.171227] Buffer I/O error on device dm-0, logical block 8493
+[   61.332596] run fstests generic/563 at 2026-11-28 11:37:42
+[   65.515843] run fstests generic/563 at 2026-11-28 11:37:47
+[   70.752831] run fstests generic/563 at 2026-11-28 11:37:52
+[   76.282646] run fstests generic/563 at 2026-11-28 11:37:57
+[   82.193016] run fstests generic/563 at 2026-11-28 11:38:03
+[   87.097644] run fstests generic/791 at 2026-11-28 11:38:08
+[   89.679198] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 12 starting block 17244)
+[   89.679209] Buffer I/O error on device dm-0, logical block 17242
+[   89.679219] Buffer I/O error on device dm-0, logical block 17243
+[   89.679221] Buffer I/O error on device dm-0, logical block 17244
+[   89.679222] Buffer I/O error on device dm-0, logical block 17245
+[   96.596808] EXT4-fs (vdd): Test dummy encryption mode enabled
+[   97.584414] EXT4-fs (vdc): Test dummy encryption mode enabled
+[   98.545774] EXT4-fs (vdd): Test dummy encryption mode enabled
+[   99.032930] EXT4-fs (vdd): Test dummy encryption mode enabled
+[   99.738181] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  100.095313] EXT4-fs (vdd): Test dummy encryption mode enabled
+[  101.324464] EXT4-fs (vdd): Test dummy encryption mode enabled
+[  102.658979] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  103.089894] EXT4-fs (vdd): Test dummy encryption mode enabled
+[  104.072736] run fstests generic/563 at 2026-11-28 11:38:25
+[  108.172275] run fstests generic/791 at 2026-11-28 11:38:29
+[  108.527493] EXT4-fs (vdd): Test dummy encryption mode enabled
+[  115.959129] run fstests generic/563 at 2026-11-28 11:38:37
+[  118.607060] run fstests generic/791 at 2026-11-28 11:38:40
+[  120.748805] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 16385 starting block 33411)
+[  120.748813] Buffer I/O error on device dm-0, logical block 33409
+[  120.748827] Buffer I/O error on device dm-0, logical block 33410
+[  120.748828] Buffer I/O error on device dm-0, logical block 33411
+[  120.748830] Buffer I/O error on device dm-0, logical block 33412
+[  131.567005] run fstests generic/563 at 2026-11-28 11:38:53
+[  134.817801] run fstests generic/791 at 2026-11-28 11:38:56
+[  137.785591] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1483)
+[  137.785601] Buffer I/O error on device dm-0, logical block 1481
+[  137.785615] Buffer I/O error on device dm-0, logical block 1482
+[  137.785617] Buffer I/O error on device dm-0, logical block 1483
+[  137.785618] Buffer I/O error on device dm-0, logical block 1484
+[  149.180250] run fstests generic/563 at 2026-11-28 11:39:10
+[  152.637619] run fstests generic/791 at 2026-11-28 11:39:14
+[  154.159394] EXT4-fs mount: 2 callbacks suppressed
+[  155.729046] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 16385 starting block 33411)
+[  155.729055] Buffer I/O error on device dm-0, logical block 33409
+[  155.729063] Buffer I/O error on device dm-0, logical block 33410
+[  155.729065] Buffer I/O error on device dm-0, logical block 33411
+[  155.729066] Buffer I/O error on device dm-0, logical block 33412
+[  166.780530] run fstests generic/563 at 2026-11-28 11:39:28
+[  170.099698] run fstests generic/791 at 2026-11-28 11:39:31
+[  173.489268] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 16385 starting block 33411)
+[  173.489278] Buffer I/O error on device dm-0, logical block 33409
+[  173.489288] Buffer I/O error on device dm-0, logical block 33410
+[  173.489290] Buffer I/O error on device dm-0, logical block 33411
+[  173.489291] Buffer I/O error on device dm-0, logical block 33412
+[  179.342321] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  179.342324] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  180.066059] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  180.619539] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  181.088414] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  181.832583] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  182.250457] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  182.705416] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  183.705027] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  183.958898] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  184.732617] run fstests generic/563 at 2026-11-28 11:39:46
+[  188.336662] run fstests generic/791 at 2026-11-28 11:39:49
+[  188.598993] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  188.598996] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  199.581932] run fstests generic/563 at 2026-11-28 11:40:01
+[  204.399077] run fstests generic/791 at 2026-11-28 11:40:06
+[  208.911058] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 65537 starting block 3145730)
+[  208.911069] Buffer I/O error on device dm-0, logical block 3145728
+[  208.911083] Buffer I/O error on device dm-0, logical block 3145729
+[  208.911084] Buffer I/O error on device dm-0, logical block 3145730
+[  208.911085] Buffer I/O error on device dm-0, logical block 3145731
+[  221.992975] run fstests generic/563 at 2026-11-28 11:40:23
+[  225.244177] run fstests generic/791 at 2026-11-28 11:40:26
+[  228.885110] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 16385 starting block 131347)
+[  228.885120] Buffer I/O error on device dm-0, logical block 131344
+[  228.885121] Buffer I/O error on device dm-0, logical block 131345
+[  228.885122] Buffer I/O error on device dm-0, logical block 131346
+[  228.885123] Buffer I/O error on device dm-0, logical block 131347
+[  247.355916] run fstests generic/563 at 2026-11-28 11:40:48
+[  251.542087] run fstests generic/563 at 2026-11-28 11:40:53
+[  255.903928] run fstests generic/563 at 2026-11-28 11:40:57
+[  259.698194] run fstests generic/563 at 2026-11-28 11:41:01
+[  264.567328] run fstests generic/563 at 2026-11-28 11:41:06
+[  269.829302] run fstests generic/791 at 2026-11-28 11:41:11
+[  272.606549] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 12 starting block 17244)
+[  272.606559] Buffer I/O error on device dm-0, logical block 17242
+[  272.606573] Buffer I/O error on device dm-0, logical block 17243
+[  272.606574] Buffer I/O error on device dm-0, logical block 17244
+[  272.606576] Buffer I/O error on device dm-0, logical block 17245
+[  285.386052] run fstests generic/563 at 2026-11-28 11:41:26
+[  290.767918] run fstests generic/791 at 2026-11-28 11:41:32
+[  294.823234] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1483)
+[  294.823244] Buffer I/O error on device dm-0, logical block 1481
+[  294.823258] Buffer I/O error on device dm-0, logical block 1482
+[  294.823259] Buffer I/O error on device dm-0, logical block 1483
+[  294.823261] Buffer I/O error on device dm-0, logical block 1484
+[  305.607128] run fstests generic/563 at 2026-11-28 11:41:47
+[  309.588123] run fstests generic/563 at 2026-11-28 11:41:51
+[  313.017894] run fstests generic/563 at 2026-11-28 11:41:54
+[  317.056960] run fstests generic/563 at 2026-11-28 11:41:58
+[  320.542804] run fstests generic/563 at 2026-11-28 11:42:02
+[  324.253990] run fstests generic/791 at 2026-11-28 11:42:05
+[  326.551175] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 12 starting block 17244)
+[  326.551213] Buffer I/O error on device dm-0, logical block 17242
+[  326.551239] Buffer I/O error on device dm-0, logical block 17243
+[  326.551240] Buffer I/O error on device dm-0, logical block 17244
+[  326.551242] Buffer I/O error on device dm-0, logical block 17245
+[  337.084463] run fstests generic/563 at 2026-11-28 11:42:18
+[  340.198970] run fstests generic/791 at 2026-11-28 11:42:21
+[  340.750951] EXT4-fs mount: 12 callbacks suppressed
+[  342.833479] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1483)
+[  342.833488] Buffer I/O error on device dm-0, logical block 1481
+[  342.833496] Buffer I/O error on device dm-0, logical block 1482
+[  342.833497] Buffer I/O error on device dm-0, logical block 1483
+[  342.833499] Buffer I/O error on device dm-0, logical block 1484
+[  353.180029] run fstests generic/563 at 2026-11-28 11:42:34
+[  356.371083] run fstests generic/563 at 2026-11-28 11:42:37
+[  359.773918] run fstests generic/563 at 2026-11-28 11:42:41
+[  363.092610] run fstests generic/563 at 2026-11-28 11:42:44
+[  366.483757] run fstests generic/563 at 2026-11-28 11:42:48
+[  369.865334] run fstests generic/791 at 2026-11-28 11:42:51
+[  370.770839] EXT4-fs mount: 17 callbacks suppressed
+[  371.908548] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 12 starting block 17244)
+[  371.908565] Buffer I/O error on device dm-0, logical block 17242
+[  371.908590] Buffer I/O error on device dm-0, logical block 17243
+[  371.908596] Buffer I/O error on device dm-0, logical block 17244
+[  371.908597] Buffer I/O error on device dm-0, logical block 17245
+[  382.476249] run fstests generic/563 at 2026-11-28 11:43:04
+[  385.775332] run fstests generic/791 at 2026-11-28 11:43:07
+[  388.505795] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1483)
+[  388.505805] Buffer I/O error on device dm-0, logical block 1481
+[  388.505814] Buffer I/O error on device dm-0, logical block 1482
+[  388.505816] Buffer I/O error on device dm-0, logical block 1483
+[  388.505817] Buffer I/O error on device dm-0, logical block 1484
+[  399.259186] run fstests generic/563 at 2026-11-28 11:43:20
+[  402.649097] run fstests generic/563 at 2026-11-28 11:43:24
+[  405.928546] run fstests generic/563 at 2026-11-28 11:43:27
+[  409.119645] run fstests generic/563 at 2026-11-28 11:43:30
+[  412.395652] run fstests generic/563 at 2026-11-28 11:43:33
+[  415.901591] run fstests generic/791 at 2026-11-28 11:43:37
+[  418.028822] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 12 starting block 17244)
+[  418.028833] Buffer I/O error on device dm-0, logical block 17242
+[  418.028844] Buffer I/O error on device dm-0, logical block 17243
+[  418.028846] Buffer I/O error on device dm-0, logical block 17244
+[  418.028847] Buffer I/O error on device dm-0, logical block 17245
+[  429.287080] run fstests generic/563 at 2026-11-28 11:43:50
+[  431.485326] EXT4-fs unmount: 14 callbacks suppressed
+[  433.615405] run fstests generic/791 at 2026-11-28 11:43:55
+[  441.088545] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1483)
+[  441.088573] Buffer I/O error on device dm-0, logical block 1481
+[  441.088607] Buffer I/O error on device dm-0, logical block 1482
+[  441.088609] Buffer I/O error on device dm-0, logical block 1483
+[  441.088610] Buffer I/O error on device dm-0, logical block 1484
+Powering off.
+[  446.757328] reboot: Power down
+[  446.765285] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+[  446.775548] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  446.783261] Buffer I/O error on device vda, logical block 362073
+[  446.785875] Buffer I/O error on device vda, logical block 362074
+[  446.788672] Buffer I/O error on device vda, logical block 362075
+[  446.791322] Buffer I/O error on device vda, logical block 362076
+[  446.793804] Buffer I/O error on device vda, logical block 362077
+[  446.796093] Buffer I/O error on device vda, logical block 362078
+[  446.798527] Buffer I/O error on device vda, logical block 362079
+[  446.801092] Buffer I/O error on device vda, logical block 362080
+[  446.803820] Buffer I/O error on device vda, logical block 362081
+[  446.806200] Buffer I/O error on device vda, logical block 362082
+[  446.811312] I/O error, dev vda, sector 389120 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  446.821154] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 48640)
+rm: cannot remove '/tmp/log.202611280636': No such file or directory
+[?7h

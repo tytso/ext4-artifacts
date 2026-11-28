@@ -1,0 +1,50 @@
+spawn /tmp/ext4-triage/runvm.sh fixs /tmp/ext4-triage/dj127/bzImage-fix -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #1 SMP PREEMPT_DYNAMIC Sat Nov 28 00:00:00 UTC 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   15.796044] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   15.796051] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   16.015317] EXT4-fs (vdc): mounted filesystem b6cbf942-35d3-4a7c-b927-3aa7602db8cf r/w with journalled data mode. Quota mode: none.
+[   16.280482] repro1.sh (402): drop_caches: 3
+[   16.426825] repro1.sh (402): drop_caches: 3
+[   16.528009] repro1.sh (402): drop_caches: 3
+[   16.657362] repro1.sh (402): drop_caches: 3
+[   16.693980] EXT4-fs (vdc): unmounting filesystem b6cbf942-35d3-4a7c-b927-3aa7602db8cf.
+[   16.765399] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   16.963943] EXT4-fs (vdc): mounted filesystem 87bd5ba7-b93e-4b4a-9d0c-4be2f920acca r/w with journalled data mode. Quota mode: none.
+[   43.634830] EXT4-fs (vdc): unmounting filesystem 87bd5ba7-b93e-4b4a-9d0c-4be2f920acca.
+Powering off.
+[   43.688940] ACPI: PM: Preparing to enter system sleep state S5
+[   43.704444] reboot: Power down
+[   43.708192] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   43.712601] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[   43.717673] Buffer I/O error on device vda, logical block 362073
+[   43.720781] Buffer I/O error on device vda, logical block 362074
+[   43.723891] Buffer I/O error on device vda, logical block 362075
+[   43.726620] Buffer I/O error on device vda, logical block 362076
+[   43.729568] Buffer I/O error on device vda, logical block 362077
+[   43.732533] Buffer I/O error on device vda, logical block 362078
+[   43.735702] Buffer I/O error on device vda, logical block 362079
+[   43.739605] Buffer I/O error on device vda, logical block 362080
+[   43.742838] Buffer I/O error on device vda, logical block 362081
+[   43.745539] Buffer I/O error on device vda, logical block 362082
+[   43.749452] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   43.756349] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+rm: cannot remove '/tmp/log.202611280641': No such file or directory
+[?7h

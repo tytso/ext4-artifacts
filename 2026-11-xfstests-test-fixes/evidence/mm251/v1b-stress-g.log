@@ -1,0 +1,154 @@
+spawn /tmp/ext4-triage/runvm.sh g /tmp/ext4-triage/mm251/bzImage.v1b -r 7680 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #4 SMP PREEMPT_DYNAMIC Sat Nov 28 06:57:16 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/guest-stress.sh 120 true default; /vtmp/guest-stress.ssh 120 'echo 8192 > /proc/sys/vm/min_free_kbytes' mf8m; poweroff -f
+[?2004l[   13.962281] EXT4-fs (vdc): mounted filesystem 7e23712b-8da0-42a7-9bd9-55dc8aaf903a r/w with ordered data mode. Quota mode: none.
+[   14.316739] clocksource: Watchdog remote CPU 1 read timed out
+[  136.607781] EXT4-fs (vdc): unmounting filesystem 7e23712b-8da0-42a7-9bd9-55dc8aaf903a.
+[  136.972454] EXT4-fs (vdc): mounted filesystem 935d1634-db8d-4f4f-85e1-be4fd2abf9b4 r/w with ordered data mode. Quota mode: none.
+[  226.618601] dd: page allocation failure: order:4, mode:0x145cca(GFP_HIGHUSER_MOVABLE|__GFP_WRITE|__GFP_RETRY_MAYFAIL|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[  226.618612] CPU: 1 UID: 0 PID: 3109 Comm: dd Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #4 PREEMPT(lazy) 
+[  226.618614] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[  226.618616] Call Trace:
+[  226.618631]  <TASK>
+[  226.618633]  dump_stack_lvl+0x4d/0x70
+[  226.618640]  warn_alloc.cold+0x4a/0x5e
+[  226.618643]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[  226.618650]  __alloc_frozen_pages_noprof+0x38c/0x410
+[  226.618652]  alloc_pages_mpol+0xbc/0x180
+[  226.618654]  folio_alloc_noprof+0x45/0xb0
+[  226.618657]  __filemap_get_folio_mpol+0x220/0x670
+[  226.618659]  ? _raw_spin_unlock_irqrestore+0xe/0x30
+[  226.618661]  ? __wake_up+0x44/0x60
+[  226.618665]  ? kmem_cache_free+0x1b7/0x3e0
+[  226.618667]  ? jbd2_journal_stop+0x1b4/0x380
+[  226.618671]  ? stop_this_handle+0x131/0x160
+[  226.618673]  ext4_da_write_begin+0x142/0x310
+[  226.618677]  generic_perform_write+0xa5/0x2b0
+[  226.618680]  ext4_buffered_write_iter+0x6a/0x170
+[  226.618682]  vfs_write+0x250/0x470
+[  226.618686]  ksys_write+0x73/0xf0
+[  226.618689]  do_syscall_64+0x73/0x390
+[  226.618692]  ? clear_bhb_loop+0x40/0x90
+[  226.618694]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[  226.618696] RIP: 0033:0x7fbc861f33a7
+[  226.618697] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[  226.618698] RSP: 002b:00007ffe710c1940 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  226.618700] RAX: ffffffffffffffda RBX: 00007fbc86161780 RCX: 00007fbc861f33a7
+[  226.618701] RDX: 0000000000010000 RSI: 0000559c690c0000 RDI: 0000000000000001
+[  226.618702] RBP: 0000000000010000 R08: 0000000000000000 R09: 0000000000000000
+[  226.618703] R10: 0000000000000000 R11: 0000000000000202 R12: 0000559c690c0000
+[  226.618704] R13: 0000000000000000 R14: 0000000000010000 R15: 0000000000000000
+[  226.618705]  </TASK>
+[  226.618706] Mem-Info:
+[  226.618706] active_anon:67 inactive_anon:4279 isolated_anon:0
+[  226.618706]  active_file:40122 inactive_file:1813432 isolated_file:38
+[  226.618706]  unevictable:0 dirty:113105 writeback:96256
+[  226.618706]  slab_reclaimable:15184 slab_unreclaimable:5641
+[  226.618706]  mapped:5090 shmem:132 pagetables:493
+[  226.618706]  sec_pagetables:0 bounce:0
+[  226.618706]  kernel_misc_reclaimable:0
+[  226.618706]  free:16637 free_pcp:0 free_cma:0
+[  226.623364] Node 0 active_anon:268kB inactive_anon:17116kB active_file:160604kB inactive_file:7257012kB unevictable:0kB isolated(anon):0kB isolated(file):80kB mapped:20360kB dirty:459504kB writeback:385024kB shmem:528kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB kernel_stack:1776kB pagetables:1972kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[  226.623369] Node 0 DMA free:15360kB boost:0kB min:16kB low:28kB high:40kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  226.623374] lowmem_reserve[]: 0 1926 7424 7424 7424
+[  226.623378] Node 0 DMA32 free:29396kB boost:0kB min:2120kB low:4092kB high:6064kB reserved_highatomic:0kB free_highatomic:0kB active_anon:12kB inactive_anon:420kB active_file:1636kB inactive_file:1925040kB unevictable:0kB writepending:257036kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  226.623383] lowmem_reserve[]: 0 0 5498 5498 5498
+[  226.623385] Node 0 Normal free:15888kB boost:0kB min:6052kB low:11680kB high:17308kB reserved_highatomic:0kB free_highatomic:0kB active_anon:256kB inactive_anon:16696kB active_file:158968kB inactive_file:5331972kB unevictable:0kB writepending:587448kB zspages:0kB present:5767168kB managed:5630708kB mlocked:0kB bounce:0kB free_pcp:2840kB local_pcp:2340kB free_cma:0kB
+[  226.623390] lowmem_reserve[]: 0 0 0 0 0
+[  226.623393] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[  226.623403] Node 0 DMA32: 59*4kB (ME) 51*8kB (ME) 67*16kB (ME) 63*32kB (ME) 5*64kB (E) 198*128kB (M) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 29396kB
+[  226.623414] Node 0 Normal: 166*4kB (UM) 10*8kB (UM) 240*16kB (UM) 350*32kB (UM) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 15784kB
+[  226.623424] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[  226.623426] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[  226.623427] 1854562 total pagecache pages
+[  226.623428] 0 pages in swap cache
+[  226.623428] Free swap  = 0kB
+[  226.623429] Total swap = 0kB
+[  226.623430] 1965919 pages RAM
+[  226.623431] 0 pages HighMem/MovableOnly
+[  226.623431] 61282 pages reserved
+[  226.623432] Memory cgroup min protection 0kB -- low protection 0kB
+[  255.679946] warn_alloc: 1 callbacks suppressed
+[  255.679951] dd: page allocation failure: order:4, mode:0x145cca(GFP_HIGHUSER_MOVABLE|__GFP_WRITE|__GFP_RETRY_MAYFAIL|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[  255.679960] CPU: 1 UID: 0 PID: 3459 Comm: dd Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #4 PREEMPT(lazy) 
+[  255.679962] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[  255.679963] Call Trace:
+[  255.679975]  <TASK>
+[  255.679976]  dump_stack_lvl+0x4d/0x70
+[  255.679986]  warn_alloc.cold+0x4a/0x5e
+[  255.679989]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[  255.679996]  __alloc_frozen_pages_noprof+0x38c/0x410
+[  255.679998]  alloc_pages_mpol+0xbc/0x180
+[  255.680001]  folio_alloc_noprof+0x45/0xb0
+[  255.680003]  __filemap_get_folio_mpol+0x220/0x670
+[  255.680005]  ? __folio_mark_dirty+0x51/0x80
+[  255.680008]  ? block_commit_write+0x65/0xd0
+[  255.680013]  ext4_da_write_begin+0x142/0x310
+[  255.680017]  generic_perform_write+0xa5/0x2b0
+[  255.680021]  ext4_buffered_write_iter+0x6a/0x170
+[  255.680023]  vfs_write+0x250/0x470
+[  255.680028]  ksys_write+0x73/0xf0
+[  255.680030]  do_syscall_64+0x73/0x390
+[  255.680034]  ? clear_bhb_loop+0x40/0x90
+[  255.680035]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[  255.680037] RIP: 0033:0x7f3c31c463a7
+[  255.680038] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[  255.680040] RSP: 002b:00007fffa5240fe0 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[  255.680042] RAX: ffffffffffffffda RBX: 00007f3c31bb4780 RCX: 00007f3c31c463a7
+[  255.680043] RDX: 0000000000010000 RSI: 000055cdc1aa2000 RDI: 0000000000000001
+[  255.680043] RBP: 0000000000010000 R08: 0000000000000000 R09: 0000000000000000
+[  255.680044] R10: 0000000000000000 R11: 0000000000000202 R12: 000055cdc1aa2000
+[  255.680045] R13: 0000000000000000 R14: 0000000000010000 R15: 0000000000000000
+[  255.680046]  </TASK>
+[  255.680046] Mem-Info:
+[  255.680047] active_anon:67 inactive_anon:4135 isolated_anon:0
+[  255.680047]  active_file:83811 inactive_file:1769931 isolated_file:0
+[  255.680047]  unevictable:0 dirty:107506 writeback:96256
+[  255.680047]  slab_reclaimable:15305 slab_unreclaimable:5669
+[  255.680047]  mapped:5034 shmem:132 pagetables:494
+[  255.680047]  sec_pagetables:0 bounce:0
+[  255.680047]  kernel_misc_reclaimable:0
+[  255.680047]  free:16490 free_pcp:0 free_cma:0
+[  255.680050] Node 0 active_anon:268kB inactive_anon:16540kB active_file:335244kB inactive_file:7079724kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:20136kB dirty:430024kB writeback:385024kB shmem:528kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB kernel_stack:1776kB pagetables:1976kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[  255.680054] Node 0 DMA free:15360kB boost:0kB min:16kB low:28kB high:40kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  255.680057] lowmem_reserve[]: 0 1926 7424 7424 7424
+[  255.680059] Node 0 DMA32 free:31024kB boost:9096kB min:11216kB low:13188kB high:15160kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:148kB active_file:3444kB inactive_file:1921580kB unevictable:0kB writepending:271808kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  255.680062] lowmem_reserve[]: 0 0 5498 5498 5498
+[  255.680063] Node 0 Normal free:19576kB boost:0kB min:6052kB low:11680kB high:17308kB reserved_highatomic:0kB free_highatomic:0kB active_anon:268kB inactive_anon:16392kB active_file:331800kB inactive_file:5158040kB unevictable:0kB writepending:543240kB zspages:0kB present:5767168kB managed:5630708kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  255.680066] lowmem_reserve[]: 0 0 0 0 0
+[  255.680068] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[  255.680073] Node 0 DMA32: 126*4kB (ME) 163*8kB (ME) 135*16kB (ME) 112*32kB (ME) 7*64kB (ME) 180*128kB (ME) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 31040kB
+[  255.680079] Node 0 Normal: 187*4kB (UM) 168*8kB (UM) 418*16kB (UM) 338*32kB (UM) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 19596kB
+[  255.680085] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[  255.680086] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[  255.680087] 1853889 total pagecache pages
+[  255.680087] 0 pages in swap cache
+[  255.680088] Free swap  = 0kB
+[  255.680088] Total swap = 0kB
+[  255.680089] 1965919 pages RAM
+[  255.680089] 0 pages HighMem/MovableOnly
+[  255.680089] 61282 pages reserved
+[  255.680090] Memory cgroup min protection 0kB -- low protection 0kB
+[  259.183319] EXT4-fs (vdc): unmounting filesystem 935d1634-db8d-4f4f-85e1-be4fd2abf9b4.
+Powering off.
+[  259.384729] ACPI: PM: Preparing to enter system sleep state S5
+[  259.387971] reboot: Power down
+[  259.393647] I/O error, dev vda, sector 2899512 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[?7h

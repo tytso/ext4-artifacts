@@ -1,0 +1,41 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a
+/sys/block/vdc rotational before: 1
+/sys/block/vdc rotational after: 0
+/sys/block/vdd rotational before: 1
+/sys/block/vdd rotational after: 0
+/sys/block/vde rotational before: 1
+/sys/block/vde rotational after: 0
+/sys/block/vdf rotational before: 1
+/sys/block/vdf rotational after: 0
+===== phase B: unpatched generic/791, ext3conv, non-rotational
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:22:43 UTC 2026
+generic/791         [11:22:46][failed, exit status 1] [11:22:47]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:22:48][failed, exit status 1] [11:22:50]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:22:50][failed, exit status 1] [11:22:52]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:22:53][failed, exit status 1] [11:22:54]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791         [11:22:55][failed, exit status 1] [11:22:57]- output mismatch (see /results/ext4/results-ext3conv/generic/791.out.bad)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/791
+Failures: generic/791
+===== phase C: patched generic/563 and generic/791
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:23:02 UTC 2026
+generic/563         [11:23:04] [11:23:07] 3s
+generic/791         [11:23:08] [11:23:14] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:23:19 UTC 2026
+generic/563         [11:23:22] [11:23:24] 2s
+generic/791         [11:23:25] [11:23:32] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 4k (2 tests): Ext4 4k block Sat Nov 28 11:23:37 UTC 2026
+generic/563         [11:23:39] [11:23:42] 3s
+generic/791         [11:23:42] [11:23:49] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 1k (2 tests): Ext4 1k block Sat Nov 28 11:23:56 UTC 2026
+generic/563         [11:24:00] [11:24:03] 3s
+generic/791         [11:24:04] [11:24:13] 9s
+Ran: generic/563 generic/791
+Passed all 2 tests
+DONE

@@ -1,0 +1,237 @@
+CMDLINE: ""
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/4k ext4/1k ext4/ext3 ext4/ext3conv ext4/64k ext4/bigalloc_4k ext4/bigalloc_1k ext4/nojournal ext4/data_journal"
+FSTESTSET: "generic/791"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "1969.75"
+               total        used        free      shared  buff/cache   available
+Mem:            1969         197        1824           0          44        1772
+Swap:              0           0           0
+BEGIN TEST 4k (1 test): Ext4 4k block Sat Nov 28 11:50:24 UTC 2026
+DEVICE: /dev/vdb
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791  7s ...  [11:50:28] [11:50:35] 7s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-4k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         183        1844           0          30        1785
+Swap:              0           0           0
+END TEST: Ext4 4k block Sat Nov 28 11:50:37 UTC 2026
+BEGIN TEST 1k (1 test): Ext4 1k block Sat Nov 28 11:50:45 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 1024
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791  8s ...  [11:50:51] [11:51:01] 10s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         201        1826           0          31        1767
+Swap:              0           0           0
+END TEST: Ext4 1k block Sat Nov 28 11:51:04 UTC 2026
+BEGIN TEST ext3 (1 test): Ext4 4k block emulating ext3 Sat Nov 28 11:51:07 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/791  8s ...  [11:51:10] [11:51:17] 7s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         250        1777           0          30        1719
+Swap:              0           0           0
+END TEST: Ext4 4k block emulating ext3 Sat Nov 28 11:51:18 UTC 2026
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:51:22 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^flex_bg
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/791  9s ...  [11:51:25] [11:51:33] 8s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         215        1812           0          30        1753
+Swap:              0           0           0
+END TEST: Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:51:34 UTC 2026
+Warning: blocksize 65536 not usable on most systems.
+Warning: 65536-byte blocks too big for system (max 4096), forced to continue
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:51:36 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 65536
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 65536 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791  7s ...  [11:51:38] [11:51:44] 6s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-64k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         202        1826           0          30        1767
+Swap:              0           0           0
+END TEST: Ext4 64k block Sat Nov 28 11:51:45 UTC 2026
+FSX_AVOID: -C -I
+FSSTRESS_AVOID: -f collapse=0 -f insert=0
+XFS_IO_AVOID: fcollapse finsert
+TEST_SET_EXCLUDE: -x collapse,insert
+BEGIN TEST bigalloc_4k (1 test): Ext4 4k block w/bigalloc Sat Nov 28 11:51:50 UTC 2026
+DEVICE: /dev/vde
+EXT_MKFS_OPTIONS: -b 4096 -O bigalloc
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 -O bigalloc /dev/vdf
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdf /vdf
+
+generic/791  11s ...  [11:51:53] [11:52:00] 7s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_4k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         196        1831           0          31        1773
+Swap:              0           0           0
+END TEST: Ext4 4k block w/bigalloc Sat Nov 28 11:52:01 UTC 2026
+FSX_AVOID: -C -I
+FSSTRESS_AVOID: -f collapse=0 -f insert=0
+XFS_IO_AVOID: fcollapse finsert
+TEST_SET_EXCLUDE: -x collapse,insert
+BEGIN TEST bigalloc_1k (1 test): Ext4 1k block w/bigalloc Sat Nov 28 11:52:05 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 1024 -O bigalloc
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 -O bigalloc /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791  13s ...  [11:52:08] [11:52:15] 7s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-bigalloc_1k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         189        1838           0          31        1780
+Swap:              0           0           0
+END TEST: Ext4 1k block w/bigalloc Sat Nov 28 11:52:16 UTC 2026
+BEGIN TEST nojournal (1 test): Ext4 4k block w/ no journal Sat Nov 28 11:52:18 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 4096 -O ^has_journal
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 -O ^has_journal /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791  7s ...  [11:52:21] [11:52:27] 6s
+Ran: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-nojournal/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         184        1843           0          31        1785
+Swap:              0           0           0
+END TEST: Ext4 4k block w/ no journal Sat Nov 28 11:52:28 UTC 2026
+BEGIN TEST data_journal (1 test): Ext4 4k block w/data=journal Sat Nov 28 11:52:33 UTC 2026
+DEVICE: /dev/vdb
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,data=journal
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+generic/791         [11:52:36] [11:52:38] [not run]
+	generic/791 -- ext4 data journaling doesn't support O_DIRECT
+Ran: generic/791
+Not run: generic/791
+Passed all 1 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         199        1828           0          31        1770
+Swap:              0           0           0
+END TEST: Ext4 4k block w/data=journal Sat Nov 28 11:52:39 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+CPUS:      2
+MEM:       1969.75
+
+ext4/4k: 1 tests, 10 seconds
+  generic/791  Pass     7s
+ext4/1k: 1 tests, 14 seconds
+  generic/791  Pass     10s
+ext4/ext3: 1 tests, 8 seconds
+  generic/791  Pass     7s
+ext4/ext3conv: 1 tests, 10 seconds
+  generic/791  Pass     8s
+ext4/64k: 1 tests, 7 seconds
+  generic/791  Pass     6s
+ext4/bigalloc_4k: 1 tests, 9 seconds
+  generic/791  Pass     7s
+ext4/bigalloc_1k: 1 tests, 9 seconds
+  generic/791  Pass     7s
+ext4/nojournal: 1 tests, 8 seconds
+  generic/791  Pass     6s
+ext4/data_journal: 1 tests, 1 skipped, 4 seconds
+  generic/791  Skipped  2s
+Totals: 9 tests, 1 skipped, 0 failures, 0 errors, 60s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/4k ext4/1k ext4/ext3 ext4/ext3conv ext4/64k ext4/bigalloc_4k ext4/bigalloc_1k ext4/nojournal ext4/data_journal
+FSTESTSET: generic/791
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k

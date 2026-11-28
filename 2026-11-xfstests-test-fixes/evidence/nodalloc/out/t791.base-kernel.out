@@ -1,0 +1,631 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a
+nproc=2
+
+===== ext3 plain #1: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          137936..137943       8 0x1000
+   1: [8..31]:         139264..139287      24 0x1001
+BLOCKS:
+(0):17242, (1-3):17408-17410
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-415     [001] .....    16.865302: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 0 goal 30720 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-415     [001] .....    16.865311: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-415     [001] .....    16.865317: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-415     [001] .....    16.865320: ext4_read_block_bitmap_load: dev 253,32 group 2 prefetch 1
+          xfs_io-415     [001] .....    16.865344: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-415     [001] .....    16.865347: ext4_read_block_bitmap_load: dev 253,32 group 4 prefetch 1
+          xfs_io-415     [001] .....    16.865351: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-415     [001] .....    16.865355: ext4_read_block_bitmap_load: dev 253,32 group 6 prefetch 1
+          xfs_io-415     [001] .....    16.865358: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-415     [001] .....    16.865361: ext4_read_block_bitmap_load: dev 253,32 group 8 prefetch 1
+          xfs_io-415     [001] .....    16.865363: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-415     [001] .....    16.865365: ext4_read_block_bitmap_load: dev 253,32 group 10 prefetch 1
+          xfs_io-415     [001] .....    16.865368: ext4_read_block_bitmap_load: dev 253,32 group 11 prefetch 1
+          xfs_io-415     [001] .....    16.865370: ext4_read_block_bitmap_load: dev 253,32 group 12 prefetch 1
+          xfs_io-415     [001] .....    16.865373: ext4_read_block_bitmap_load: dev 253,32 group 13 prefetch 1
+          xfs_io-415     [001] .....    16.865375: ext4_read_block_bitmap_load: dev 253,32 group 14 prefetch 1
+          xfs_io-415     [001] .....    16.865376: ext4_read_block_bitmap_load: dev 253,32 group 15 prefetch 1
+          xfs_io-415     [001] .....    16.865379: ext4_read_block_bitmap_load: dev 253,32 group 16 prefetch 1
+          xfs_io-415     [001] .....    16.865381: ext4_read_block_bitmap_load: dev 253,32 group 17 prefetch 1
+          xfs_io-415     [001] .....    16.865383: ext4_read_block_bitmap_load: dev 253,32 group 18 prefetch 1
+          xfs_io-415     [001] .....    16.865385: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-415     [001] .....    16.865387: ext4_read_block_bitmap_load: dev 253,32 group 20 prefetch 1
+          xfs_io-415     [001] .....    16.865389: ext4_read_block_bitmap_load: dev 253,32 group 21 prefetch 1
+          xfs_io-415     [001] .....    16.865391: ext4_read_block_bitmap_load: dev 253,32 group 22 prefetch 1
+          xfs_io-415     [001] .....    16.865394: ext4_read_block_bitmap_load: dev 253,32 group 23 prefetch 1
+          xfs_io-415     [001] .....    16.865398: ext4_read_block_bitmap_load: dev 253,32 group 24 prefetch 1
+          xfs_io-415     [001] .....    16.865401: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-415     [001] .....    16.865403: ext4_read_block_bitmap_load: dev 253,32 group 26 prefetch 1
+          xfs_io-415     [001] .....    16.865405: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-415     [001] .....    16.865407: ext4_read_block_bitmap_load: dev 253,32 group 28 prefetch 1
+          xfs_io-415     [001] .....    16.865409: ext4_read_block_bitmap_load: dev 253,32 group 29 prefetch 1
+          xfs_io-415     [001] .....    16.865411: ext4_read_block_bitmap_load: dev 253,32 group 30 prefetch 1
+          xfs_io-415     [001] .....    16.865413: ext4_read_block_bitmap_load: dev 253,32 group 31 prefetch 1
+          xfs_io-415     [001] .....    16.867673: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/30720/1@0 goal 0/30720/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+          xfs_io-415     [001] .....    16.867675: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 30720 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-415     [001] .....    16.867709: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-415     [001] ...1.    16.867716: ext4_mb_new_group_pa: dev 253,32 ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-415     [001] .....    16.867718: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-415     [001] .....    16.867718: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-415     [001] .....    16.867727: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-415     [001] .....    16.867730: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17408/1@2 result 0/17409/1@2
+          xfs_io-415     [001] .....    16.867730: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-415     [001] .....    16.867734: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-415     [001] .....    16.867735: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17409/1@3 result 0/17410/1@3
+          xfs_io-415     [001] .....    16.867735: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-415     [001] d..4.    16.870073: sched_migrate_task: comm=jbd2/vdc-8 pid=413 prio=120 orig_cpu=1 dest_cpu=0
+
+===== ext3conv plain #1: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-434     [000] .....    17.566833: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 0 goal 4096 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-434     [000] .....    17.566841: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-434     [000] .....    17.566848: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-434     [000] .....    17.566864: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-434     [000] .....    17.566873: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-434     [000] .....    17.566882: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-434     [000] .....    17.566890: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-434     [000] .....    17.566946: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-434     [000] .....    17.566986: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-434     [000] .....    17.566995: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-434     [000] ...1.    17.567078: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-434     [000] .....    17.568292: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/4096/1@0 goal 0/4096/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-434     [000] .....    17.568293: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 4096 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-434     [000] .....    17.568324: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0 
+          xfs_io-434     [000] .....    17.568327: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-434     [000] .....    17.568328: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0
+          xfs_io-434     [000] .....    17.568333: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0 
+          xfs_io-434     [000] .....    17.568335: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-434     [000] .....    17.568335: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0
+          xfs_io-434     [000] .....    17.568339: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0 
+          xfs_io-434     [000] .....    17.568341: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-434     [000] .....    17.568341: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0
+
+===== ext3 plain #2: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          137936..137943       8 0x1000
+   1: [8..31]:         139264..139287      24 0x1001
+BLOCKS:
+(0):17242, (1-3):17408-17410
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-453     [000] .....    17.899864: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 0 goal 10240 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-453     [000] .....    17.899873: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-453     [000] .....    17.899880: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-453     [000] .....    17.899884: ext4_read_block_bitmap_load: dev 253,32 group 2 prefetch 1
+          xfs_io-453     [000] .....    17.899887: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-453     [000] .....    17.899909: ext4_read_block_bitmap_load: dev 253,32 group 4 prefetch 1
+          xfs_io-453     [000] .....    17.899912: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-453     [000] .....    17.899915: ext4_read_block_bitmap_load: dev 253,32 group 6 prefetch 1
+          xfs_io-453     [000] .....    17.899918: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-453     [000] .....    17.899923: ext4_read_block_bitmap_load: dev 253,32 group 8 prefetch 1
+          xfs_io-453     [000] .....    17.899925: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-453     [000] .....    17.899928: ext4_read_block_bitmap_load: dev 253,32 group 10 prefetch 1
+          xfs_io-453     [000] .....    17.899930: ext4_read_block_bitmap_load: dev 253,32 group 11 prefetch 1
+          xfs_io-453     [000] .....    17.899933: ext4_read_block_bitmap_load: dev 253,32 group 12 prefetch 1
+          xfs_io-453     [000] .....    17.899936: ext4_read_block_bitmap_load: dev 253,32 group 13 prefetch 1
+          xfs_io-453     [000] .....    17.899939: ext4_read_block_bitmap_load: dev 253,32 group 14 prefetch 1
+          xfs_io-453     [000] .....    17.899942: ext4_read_block_bitmap_load: dev 253,32 group 15 prefetch 1
+          xfs_io-453     [000] .....    17.899945: ext4_read_block_bitmap_load: dev 253,32 group 16 prefetch 1
+          xfs_io-453     [000] .....    17.899947: ext4_read_block_bitmap_load: dev 253,32 group 17 prefetch 1
+          xfs_io-453     [000] .....    17.899950: ext4_read_block_bitmap_load: dev 253,32 group 18 prefetch 1
+          xfs_io-453     [000] .....    17.899952: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-453     [000] .....    17.899954: ext4_read_block_bitmap_load: dev 253,32 group 20 prefetch 1
+          xfs_io-453     [000] .....    17.899957: ext4_read_block_bitmap_load: dev 253,32 group 21 prefetch 1
+          xfs_io-453     [000] .....    17.899960: ext4_read_block_bitmap_load: dev 253,32 group 22 prefetch 1
+          xfs_io-453     [000] .....    17.899963: ext4_read_block_bitmap_load: dev 253,32 group 23 prefetch 1
+          xfs_io-453     [000] .....    17.899969: ext4_read_block_bitmap_load: dev 253,32 group 24 prefetch 1
+          xfs_io-453     [000] .....    17.899972: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-453     [000] .....    17.899974: ext4_read_block_bitmap_load: dev 253,32 group 26 prefetch 1
+          xfs_io-453     [000] .....    17.899977: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-453     [000] .....    17.899980: ext4_read_block_bitmap_load: dev 253,32 group 28 prefetch 1
+          xfs_io-453     [000] .....    17.899982: ext4_read_block_bitmap_load: dev 253,32 group 29 prefetch 1
+          xfs_io-453     [000] .....    17.899984: ext4_read_block_bitmap_load: dev 253,32 group 30 prefetch 1
+          xfs_io-453     [000] .....    17.899987: ext4_read_block_bitmap_load: dev 253,32 group 31 prefetch 1
+          xfs_io-453     [000] .....    17.904476: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/10240/1@0 goal 0/10240/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+          xfs_io-453     [000] .....    17.904477: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 10240 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-453     [000] .....    17.904519: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-453     [000] ...1.    17.904526: ext4_mb_new_group_pa: dev 253,32 ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-453     [000] .....    17.904528: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-453     [000] .....    17.904529: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-453     [000] .....    17.904534: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-453     [000] .....    17.904536: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17408/1@2 result 0/17409/1@2
+          xfs_io-453     [000] .....    17.904536: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-453     [000] .....    17.904540: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-453     [000] .....    17.904541: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17409/1@3 result 0/17410/1@3
+          xfs_io-453     [000] .....    17.904542: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0
+
+===== ext3conv plain #2: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-472     [000] .....    18.545363: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 0 goal 16384 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-472     [000] .....    18.545372: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-472     [000] .....    18.545384: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-472     [000] .....    18.545396: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-472     [000] .....    18.545406: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-472     [000] .....    18.545416: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-472     [000] .....    18.545426: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-472     [000] .....    18.545487: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-472     [000] .....    18.545518: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-472     [000] .....    18.545526: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-472     [000] ...1.    18.545620: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-472     [000] .....    18.546482: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/16384/1@0 goal 0/16384/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-472     [000] .....    18.546484: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 16384 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-472     [000] .....    18.546510: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0 
+          xfs_io-472     [000] .....    18.546514: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-472     [000] .....    18.546514: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0
+          xfs_io-472     [000] .....    18.546520: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0 
+          xfs_io-472     [000] .....    18.546522: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-472     [000] .....    18.546522: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0
+          xfs_io-472     [000] .....    18.546526: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0 
+          xfs_io-472     [000] .....    18.546528: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-472     [000] .....    18.546528: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0
+
+===== ext3 plain #3: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          137936..137943       8 0x1000
+   1: [8..31]:         139264..139287      24 0x1001
+BLOCKS:
+(0):17242, (1-3):17408-17410
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-491     [000] .....    18.845202: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 0 goal 22528 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-491     [000] .....    18.845212: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-491     [000] .....    18.845220: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-491     [000] .....    18.845223: ext4_read_block_bitmap_load: dev 253,32 group 2 prefetch 1
+          xfs_io-491     [000] .....    18.845227: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-491     [000] .....    18.845230: ext4_read_block_bitmap_load: dev 253,32 group 4 prefetch 1
+          xfs_io-491     [000] .....    18.845233: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-491     [000] .....    18.845237: ext4_read_block_bitmap_load: dev 253,32 group 6 prefetch 1
+          xfs_io-491     [000] .....    18.845240: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-491     [000] .....    18.845244: ext4_read_block_bitmap_load: dev 253,32 group 8 prefetch 1
+          xfs_io-491     [000] .....    18.845247: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-491     [000] .....    18.845251: ext4_read_block_bitmap_load: dev 253,32 group 10 prefetch 1
+          xfs_io-491     [000] .....    18.845254: ext4_read_block_bitmap_load: dev 253,32 group 11 prefetch 1
+          xfs_io-491     [000] .....    18.845256: ext4_read_block_bitmap_load: dev 253,32 group 12 prefetch 1
+          xfs_io-491     [000] .....    18.845258: ext4_read_block_bitmap_load: dev 253,32 group 13 prefetch 1
+          xfs_io-491     [000] .....    18.845262: ext4_read_block_bitmap_load: dev 253,32 group 14 prefetch 1
+          xfs_io-491     [000] .....    18.845264: ext4_read_block_bitmap_load: dev 253,32 group 15 prefetch 1
+          xfs_io-491     [000] .....    18.845267: ext4_read_block_bitmap_load: dev 253,32 group 16 prefetch 1
+          xfs_io-491     [000] .....    18.845269: ext4_read_block_bitmap_load: dev 253,32 group 17 prefetch 1
+          xfs_io-491     [000] .....    18.845273: ext4_read_block_bitmap_load: dev 253,32 group 18 prefetch 1
+          xfs_io-491     [000] .....    18.845276: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-491     [000] .....    18.845279: ext4_read_block_bitmap_load: dev 253,32 group 20 prefetch 1
+          xfs_io-491     [000] .....    18.845281: ext4_read_block_bitmap_load: dev 253,32 group 21 prefetch 1
+          xfs_io-491     [000] .....    18.845285: ext4_read_block_bitmap_load: dev 253,32 group 22 prefetch 1
+          xfs_io-491     [000] .....    18.845288: ext4_read_block_bitmap_load: dev 253,32 group 23 prefetch 1
+          xfs_io-491     [000] .....    18.845297: ext4_read_block_bitmap_load: dev 253,32 group 24 prefetch 1
+          xfs_io-491     [000] .....    18.845300: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-491     [000] .....    18.845302: ext4_read_block_bitmap_load: dev 253,32 group 26 prefetch 1
+          xfs_io-491     [000] .....    18.845304: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-491     [000] .....    18.845306: ext4_read_block_bitmap_load: dev 253,32 group 28 prefetch 1
+          xfs_io-491     [000] .....    18.845310: ext4_read_block_bitmap_load: dev 253,32 group 29 prefetch 1
+          xfs_io-491     [000] .....    18.845312: ext4_read_block_bitmap_load: dev 253,32 group 30 prefetch 1
+          xfs_io-491     [000] .....    18.845315: ext4_read_block_bitmap_load: dev 253,32 group 31 prefetch 1
+          xfs_io-491     [000] .....    18.846835: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/22528/1@0 goal 0/22528/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+          xfs_io-491     [000] .....    18.846837: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 22528 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-491     [000] .....    18.846861: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-491     [000] ...1.    18.846867: ext4_mb_new_group_pa: dev 253,32 ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-491     [000] .....    18.846869: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-491     [000] .....    18.846869: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-491     [000] .....    18.846876: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-491     [000] .....    18.846878: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17408/1@2 result 0/17409/1@2
+          xfs_io-491     [000] .....    18.846879: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-491     [000] .....    18.846883: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-491     [000] .....    18.846884: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17409/1@3 result 0/17410/1@3
+          xfs_io-491     [000] .....    18.846884: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0
+
+===== ext3conv plain #3: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-510     [000] .....    19.628232: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 0 goal 28672 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-510     [000] .....    19.628247: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-510     [000] .....    19.628266: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-510     [000] .....    19.628278: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-510     [000] .....    19.628287: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-510     [000] .....    19.628297: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-510     [000] .....    19.628307: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-510     [000] .....    19.628375: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-510     [000] .....    19.628409: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-510     [000] .....    19.628418: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-510     [000] ...1.    19.628758: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-510     [000] .....    19.630425: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/28672/1@0 goal 0/28672/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-510     [000] .....    19.630426: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 28672 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-510     [000] .....    19.630459: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0 
+          xfs_io-510     [000] .....    19.630463: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-510     [000] .....    19.630463: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0
+          xfs_io-510     [000] .....    19.630468: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0 
+          xfs_io-510     [000] .....    19.630470: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-510     [000] .....    19.630470: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0
+          xfs_io-510     [000] .....    19.630475: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0 
+          xfs_io-510     [000] .....    19.630476: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-510     [000] .....    19.630476: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0
+
+===== ext3 pinned cpu0: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: taskset -c 0 xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          137936..137943       8 0x1000
+   1: [8..31]:         139264..139287      24 0x1001
+BLOCKS:
+(0):17242, (1-3):17408-17410
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-529     [000] .....    20.005521: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 0 goal 2048 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-529     [000] .....    20.005527: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-529     [000] .....    20.005534: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-529     [000] .....    20.005537: ext4_read_block_bitmap_load: dev 253,32 group 2 prefetch 1
+          xfs_io-529     [000] .....    20.005540: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-529     [000] .....    20.005542: ext4_read_block_bitmap_load: dev 253,32 group 4 prefetch 1
+          xfs_io-529     [000] .....    20.005545: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-529     [000] .....    20.005547: ext4_read_block_bitmap_load: dev 253,32 group 6 prefetch 1
+          xfs_io-529     [000] .....    20.005549: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-529     [000] .....    20.005552: ext4_read_block_bitmap_load: dev 253,32 group 8 prefetch 1
+          xfs_io-529     [000] .....    20.005554: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-529     [000] .....    20.005556: ext4_read_block_bitmap_load: dev 253,32 group 10 prefetch 1
+          xfs_io-529     [000] .....    20.005558: ext4_read_block_bitmap_load: dev 253,32 group 11 prefetch 1
+          xfs_io-529     [000] .....    20.005560: ext4_read_block_bitmap_load: dev 253,32 group 12 prefetch 1
+          xfs_io-529     [000] .....    20.005566: ext4_read_block_bitmap_load: dev 253,32 group 13 prefetch 1
+          xfs_io-529     [000] .....    20.005568: ext4_read_block_bitmap_load: dev 253,32 group 14 prefetch 1
+          xfs_io-529     [000] .....    20.005569: ext4_read_block_bitmap_load: dev 253,32 group 15 prefetch 1
+          xfs_io-529     [000] .....    20.005571: ext4_read_block_bitmap_load: dev 253,32 group 16 prefetch 1
+          xfs_io-529     [000] .....    20.005573: ext4_read_block_bitmap_load: dev 253,32 group 17 prefetch 1
+          xfs_io-529     [000] .....    20.005575: ext4_read_block_bitmap_load: dev 253,32 group 18 prefetch 1
+          xfs_io-529     [000] .....    20.005577: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-529     [000] .....    20.005579: ext4_read_block_bitmap_load: dev 253,32 group 20 prefetch 1
+          xfs_io-529     [000] .....    20.005590: ext4_read_block_bitmap_load: dev 253,32 group 21 prefetch 1
+          xfs_io-529     [000] .....    20.005593: ext4_read_block_bitmap_load: dev 253,32 group 22 prefetch 1
+          xfs_io-529     [000] .....    20.005596: ext4_read_block_bitmap_load: dev 253,32 group 23 prefetch 1
+          xfs_io-529     [000] .....    20.005598: ext4_read_block_bitmap_load: dev 253,32 group 24 prefetch 1
+          xfs_io-529     [000] .....    20.005601: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-529     [000] .....    20.005603: ext4_read_block_bitmap_load: dev 253,32 group 26 prefetch 1
+          xfs_io-529     [000] .....    20.005606: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-529     [000] .....    20.005609: ext4_read_block_bitmap_load: dev 253,32 group 28 prefetch 1
+          xfs_io-529     [000] .....    20.005611: ext4_read_block_bitmap_load: dev 253,32 group 29 prefetch 1
+          xfs_io-529     [000] .....    20.005614: ext4_read_block_bitmap_load: dev 253,32 group 30 prefetch 1
+          xfs_io-529     [000] .....    20.005617: ext4_read_block_bitmap_load: dev 253,32 group 31 prefetch 1
+          xfs_io-529     [000] .....    20.006787: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/2048/1@0 goal 0/2048/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+          xfs_io-529     [000] .....    20.006788: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 2048 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-529     [000] .....    20.006810: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-529     [000] ...1.    20.006816: ext4_mb_new_group_pa: dev 253,32 ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-529     [000] .....    20.006819: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-529     [000] .....    20.006819: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-529     [000] .....    20.006825: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-529     [000] .....    20.006826: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17408/1@2 result 0/17409/1@2
+          xfs_io-529     [000] .....    20.006827: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-529     [000] .....    20.006831: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-529     [000] .....    20.006833: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17409/1@3 result 0/17410/1@3
+          xfs_io-529     [000] .....    20.006833: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0
+
+===== ext3conv pinned cpu0: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: taskset -c 0 xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-548     [000] .....    20.700830: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 0 goal 8192 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-548     [000] .....    20.700839: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-548     [000] .....    20.700848: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-548     [000] .....    20.700860: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-548     [000] .....    20.700869: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-548     [000] .....    20.700883: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-548     [000] .....    20.700893: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-548     [000] .....    20.700954: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-548     [000] .....    20.700986: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-548     [000] .....    20.700994: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-548     [000] ...1.    20.701086: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-548     [000] .....    20.704050: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/8192/1@0 goal 0/8192/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-548     [000] .....    20.704052: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 8192 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-548     [000] .....    20.704085: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0 
+          xfs_io-548     [000] .....    20.704089: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-548     [000] .....    20.704090: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0
+          xfs_io-548     [000] .....    20.704096: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0 
+          xfs_io-548     [000] .....    20.704097: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-548     [000] .....    20.704098: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0
+          xfs_io-548     [000] .....    20.704102: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0 
+          xfs_io-548     [000] .....    20.704104: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-548     [000] .....    20.704105: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0
+
+===== ext3conv pinned cpu1: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: taskset -c 1 xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-567     [001] .....    21.359366: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 0 goal 14336 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-567     [001] .....    21.359376: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-567     [001] .....    21.359384: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-567     [001] .....    21.359394: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-567     [001] .....    21.359404: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-567     [001] .....    21.359413: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-567     [001] .....    21.359422: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-567     [001] .....    21.359485: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-567     [001] .....    21.359519: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-567     [001] .....    21.359527: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-567     [001] ...1.    21.359604: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-567     [001] .....    21.361547: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/14336/1@0 goal 0/14336/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-567     [001] .....    21.361548: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 14336 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-567     [001] .....    21.361579: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0 
+          xfs_io-567     [001] .....    21.361583: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-567     [001] .....    21.361583: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0
+          xfs_io-567     [001] .....    21.361588: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0 
+          xfs_io-567     [001] .....    21.361590: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-567     [001] .....    21.361590: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0
+          xfs_io-567     [001] .....    21.361594: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0 
+          xfs_io-567     [001] .....    21.361596: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-567     [001] .....    21.361596: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0
+
+===== ext3conv prewarmed (bitmap cached, both lg PAs exist): mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [taskset -c 0 xfs_io -f -c "pwrite 0 4096" -c fsync $M/w0 >/dev/null; taskset -c 1 xfs_io -f -c "pwrite 0 4096" -c fsync $M/w1 >/dev/null] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532488..532519      32   0x1
+EXTENTS:
+(0-3):66561-66564
+--- trace (xfs_io lines)
+          xfs_io-588     [000] .....    21.991266: ext4_request_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 lblk 0 goal 24576 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-588     [000] .....    21.991277: ext4_mballoc_prealloc: dev 253,32 inode 15 orig 0/24576/1@0 result 2/1025/1@0
+          xfs_io-588     [000] .....    21.991278: ext4_allocate_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 block 66561 lblk 0 goal 24576 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-588     [000] .....    21.991290: ext4_request_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 lblk 1 goal 66562 lleft 0 lright 1 pleft 66561 pright 0 
+          xfs_io-588     [000] .....    21.991292: ext4_mballoc_prealloc: dev 253,32 inode 15 orig 2/1026/1@1 result 2/1026/1@1
+          xfs_io-588     [000] .....    21.991293: ext4_allocate_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 block 66562 lblk 1 goal 66562 lleft 0 lright 1 pleft 66561 pright 0
+          xfs_io-588     [000] .....    21.991298: ext4_request_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 lblk 2 goal 66563 lleft 1 lright 2 pleft 66562 pright 0 
+          xfs_io-588     [000] .....    21.991300: ext4_mballoc_prealloc: dev 253,32 inode 15 orig 2/1027/1@2 result 2/1027/1@2
+          xfs_io-588     [000] .....    21.991300: ext4_allocate_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 block 66563 lblk 2 goal 66563 lleft 1 lright 2 pleft 66562 pright 0
+          xfs_io-588     [000] .....    21.991305: ext4_request_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 lblk 3 goal 66564 lleft 2 lright 3 pleft 66563 pright 0 
+          xfs_io-588     [000] .....    21.991306: ext4_mballoc_prealloc: dev 253,32 inode 15 orig 2/1028/1@3 result 2/1028/1@3
+          xfs_io-588     [000] .....    21.991307: ext4_allocate_blocks: dev 253,32 ino 15 flags HINT_DATA len 1 block 66564 lblk 3 goal 66564 lleft 2 lright 3 pleft 66563 pright 0
+
+===== ext3 prewarmed: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [taskset -c 0 xfs_io -f -c "pwrite 0 4096" -c fsync $M/w0 >/dev/null; taskset -c 1 xfs_io -f -c "pwrite 0 4096" -c fsync $M/w1 >/dev/null] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         143360..143391      32 0x1001
+BLOCKS:
+(0-3):17920-17923
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-609     [000] .....    22.318032: ext4_request_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 lblk 0 goal 2048 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-609     [000] ...1.    22.318042: ext4_mb_new_group_pa: dev 253,32 ino 14 pstart 17920 len 512 lstart 17920
+          xfs_io-609     [000] .....    22.318049: ext4_mballoc_alloc: dev 253,32 inode 14 orig 0/2048/1@0 goal 0/2048/512@0 result 0/17920/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 0 broken 0
+          xfs_io-609     [000] .....    22.318050: ext4_allocate_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 block 17920 lblk 0 goal 2048 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-609     [000] .....    22.318061: ext4_request_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 lblk 1 goal 17920 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-609     [000] .....    22.318063: ext4_mballoc_prealloc: dev 253,32 inode 14 orig 0/17920/1@1 result 0/17921/1@1
+          xfs_io-609     [000] .....    22.318063: ext4_allocate_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 block 17921 lblk 1 goal 17920 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-609     [000] .....    22.318068: ext4_request_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 lblk 2 goal 17921 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-609     [000] .....    22.318070: ext4_mballoc_prealloc: dev 253,32 inode 14 orig 0/17921/1@2 result 0/17922/1@2
+          xfs_io-609     [000] .....    22.318070: ext4_allocate_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 block 17922 lblk 2 goal 17921 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-609     [000] .....    22.318074: ext4_request_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 lblk 3 goal 17922 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-609     [000] .....    22.318076: ext4_mballoc_prealloc: dev 253,32 inode 14 orig 0/17922/1@3 result 0/17923/1@3
+          xfs_io-609     [000] .....    22.318076: ext4_allocate_blocks: dev 253,32 ino 14 flags HINT_DATA len 1 block 17923 lblk 3 goal 17922 lleft 0 lright 0 pleft 0 pright 0
+
+===== ext3conv single 16k buffered write: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 -b 16384 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-628     [000] .....    22.888770: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 0 goal 8192 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-628     [000] .....    22.888779: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-628     [000] .....    22.888784: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-628     [000] .....    22.888797: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-628     [000] .....    22.888807: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-628     [000] .....    22.888817: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-628     [000] .....    22.888826: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-628     [000] .....    22.888890: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-628     [000] .....    22.888924: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-628     [000] .....    22.888933: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-628     [000] ...1.    22.889010: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-628     [000] .....    22.890449: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/8192/1@0 goal 0/8192/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-628     [000] .....    22.890450: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 8192 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-628     [000] .....    22.890458: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0 
+          xfs_io-628     [000] .....    22.890463: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-628     [000] .....    22.890463: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561 lleft 0 lright 1 pleft 66560 pright 0
+          xfs_io-628     [000] .....    22.890465: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0 
+          xfs_io-628     [000] .....    22.890467: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-628     [000] .....    22.890467: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562 lleft 1 lright 2 pleft 66561 pright 0
+          xfs_io-628     [000] .....    22.890469: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0 
+          xfs_io-628     [000] .....    22.890470: ext4_mballoc_prealloc: dev 253,32 inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-628     [000] .....    22.890471: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563 lleft 2 lright 3 pleft 66562 pright 0
+
+===== ext3 single 16k buffered write: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 -b 16384 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          137936..137943       8 0x1000
+   1: [8..31]:         139264..139287      24 0x1001
+BLOCKS:
+(0):17242, (1-3):17408-17410
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-647     [000] .....    23.188790: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 0 goal 14336 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-647     [000] .....    23.188798: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-647     [000] .....    23.188803: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-647     [000] .....    23.188806: ext4_read_block_bitmap_load: dev 253,32 group 2 prefetch 1
+          xfs_io-647     [000] .....    23.188810: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-647     [000] .....    23.188813: ext4_read_block_bitmap_load: dev 253,32 group 4 prefetch 1
+          xfs_io-647     [000] .....    23.188815: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-647     [000] .....    23.188818: ext4_read_block_bitmap_load: dev 253,32 group 6 prefetch 1
+          xfs_io-647     [000] .....    23.188821: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-647     [000] .....    23.188825: ext4_read_block_bitmap_load: dev 253,32 group 8 prefetch 1
+          xfs_io-647     [000] .....    23.188829: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-647     [000] .....    23.188831: ext4_read_block_bitmap_load: dev 253,32 group 10 prefetch 1
+          xfs_io-647     [000] .....    23.188835: ext4_read_block_bitmap_load: dev 253,32 group 11 prefetch 1
+          xfs_io-647     [000] .....    23.188837: ext4_read_block_bitmap_load: dev 253,32 group 12 prefetch 1
+          xfs_io-647     [000] .....    23.188839: ext4_read_block_bitmap_load: dev 253,32 group 13 prefetch 1
+          xfs_io-647     [000] .....    23.188842: ext4_read_block_bitmap_load: dev 253,32 group 14 prefetch 1
+          xfs_io-647     [000] .....    23.188844: ext4_read_block_bitmap_load: dev 253,32 group 15 prefetch 1
+          xfs_io-647     [000] .....    23.188847: ext4_read_block_bitmap_load: dev 253,32 group 16 prefetch 1
+          xfs_io-647     [000] .....    23.188849: ext4_read_block_bitmap_load: dev 253,32 group 17 prefetch 1
+          xfs_io-647     [000] .....    23.188852: ext4_read_block_bitmap_load: dev 253,32 group 18 prefetch 1
+          xfs_io-647     [000] .....    23.188855: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-647     [000] .....    23.188857: ext4_read_block_bitmap_load: dev 253,32 group 20 prefetch 1
+          xfs_io-647     [000] .....    23.188860: ext4_read_block_bitmap_load: dev 253,32 group 21 prefetch 1
+          xfs_io-647     [000] .....    23.188862: ext4_read_block_bitmap_load: dev 253,32 group 22 prefetch 1
+          xfs_io-647     [000] .....    23.188865: ext4_read_block_bitmap_load: dev 253,32 group 23 prefetch 1
+          xfs_io-647     [000] .....    23.188868: ext4_read_block_bitmap_load: dev 253,32 group 24 prefetch 1
+          xfs_io-647     [000] .....    23.188870: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-647     [000] .....    23.188873: ext4_read_block_bitmap_load: dev 253,32 group 26 prefetch 1
+          xfs_io-647     [000] .....    23.188875: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-647     [000] .....    23.188878: ext4_read_block_bitmap_load: dev 253,32 group 28 prefetch 1
+          xfs_io-647     [000] .....    23.188881: ext4_read_block_bitmap_load: dev 253,32 group 29 prefetch 1
+          xfs_io-647     [000] .....    23.188886: ext4_read_block_bitmap_load: dev 253,32 group 30 prefetch 1
+          xfs_io-647     [000] .....    23.188889: ext4_read_block_bitmap_load: dev 253,32 group 31 prefetch 1
+          xfs_io-647     [000] .....    23.190728: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/14336/1@0 goal 0/14336/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+          xfs_io-647     [000] .....    23.190730: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 14336 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-647     [000] .....    23.190740: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-647     [000] ...1.    23.190746: ext4_mb_new_group_pa: dev 253,32 ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-647     [000] .....    23.190748: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-647     [000] .....    23.190749: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-647     [000] .....    23.190750: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-647     [000] .....    23.190752: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17408/1@2 result 0/17409/1@2
+          xfs_io-647     [000] .....    23.190753: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-647     [000] .....    23.190754: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-647     [000] .....    23.190755: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17409/1@3 result 0/17410/1@3
+          xfs_io-647     [000] .....    23.190756: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0
+
+===== ext3conv single 16k direct write: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -d -c pwrite -S 0x58 -b 16384 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-666     [000] .....    23.819217: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA len 4 lblk 0 goal 20480 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-666     [000] .....    23.819227: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-666     [000] .....    23.819234: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-666     [000] .....    23.819247: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-666     [000] .....    23.819256: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-666     [000] .....    23.819264: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-666     [000] .....    23.819274: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-666     [000] .....    23.819330: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-666     [000] .....    23.819360: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-666     [000] .....    23.819368: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-666     [000] ...1.    23.819409: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-666     [000] .....    23.823156: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/20480/4@0 goal 0/20480/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-666     [000] .....    23.823157: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA len 4 block 66560 lblk 0 goal 20480 lleft 0 lright 0 pleft 0 pright 0
+
+===== ext3 single 16k direct write: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -d -c pwrite -S 0x58 -b 16384 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..7]:          137936..137943       8 0x1000
+   1: [8..31]:         139264..139287      24 0x1001
+BLOCKS:
+(0):17242, (1-3):17408-17410
+TOTAL: 4
+
+--- trace (xfs_io lines)
+          xfs_io-685     [000] .....    24.145447: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 0 goal 26624 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-685     [000] .....    24.145457: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-685     [000] .....    24.145463: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-685     [000] .....    24.145467: ext4_read_block_bitmap_load: dev 253,32 group 2 prefetch 1
+          xfs_io-685     [000] .....    24.145469: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-685     [000] .....    24.145471: ext4_read_block_bitmap_load: dev 253,32 group 4 prefetch 1
+          xfs_io-685     [000] .....    24.145474: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-685     [000] .....    24.145476: ext4_read_block_bitmap_load: dev 253,32 group 6 prefetch 1
+          xfs_io-685     [000] .....    24.145478: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-685     [000] .....    24.145482: ext4_read_block_bitmap_load: dev 253,32 group 8 prefetch 1
+          xfs_io-685     [000] .....    24.145484: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-685     [000] .....    24.145486: ext4_read_block_bitmap_load: dev 253,32 group 10 prefetch 1
+          xfs_io-685     [000] .....    24.145488: ext4_read_block_bitmap_load: dev 253,32 group 11 prefetch 1
+          xfs_io-685     [000] .....    24.145490: ext4_read_block_bitmap_load: dev 253,32 group 12 prefetch 1
+          xfs_io-685     [000] .....    24.145492: ext4_read_block_bitmap_load: dev 253,32 group 13 prefetch 1
+          xfs_io-685     [000] .....    24.145494: ext4_read_block_bitmap_load: dev 253,32 group 14 prefetch 1
+          xfs_io-685     [000] .....    24.145497: ext4_read_block_bitmap_load: dev 253,32 group 15 prefetch 1
+          xfs_io-685     [000] .....    24.145499: ext4_read_block_bitmap_load: dev 253,32 group 16 prefetch 1
+          xfs_io-685     [000] .....    24.145501: ext4_read_block_bitmap_load: dev 253,32 group 17 prefetch 1
+          xfs_io-685     [000] .....    24.145503: ext4_read_block_bitmap_load: dev 253,32 group 18 prefetch 1
+          xfs_io-685     [000] .....    24.145505: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-685     [000] .....    24.145507: ext4_read_block_bitmap_load: dev 253,32 group 20 prefetch 1
+          xfs_io-685     [000] .....    24.145514: ext4_read_block_bitmap_load: dev 253,32 group 21 prefetch 1
+          xfs_io-685     [000] .....    24.145519: ext4_read_block_bitmap_load: dev 253,32 group 22 prefetch 1
+          xfs_io-685     [000] .....    24.145521: ext4_read_block_bitmap_load: dev 253,32 group 23 prefetch 1
+          xfs_io-685     [000] .....    24.145523: ext4_read_block_bitmap_load: dev 253,32 group 24 prefetch 1
+          xfs_io-685     [000] .....    24.145525: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-685     [000] .....    24.145526: ext4_read_block_bitmap_load: dev 253,32 group 26 prefetch 1
+          xfs_io-685     [000] .....    24.145528: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-685     [000] .....    24.145530: ext4_read_block_bitmap_load: dev 253,32 group 28 prefetch 1
+          xfs_io-685     [000] .....    24.145532: ext4_read_block_bitmap_load: dev 253,32 group 29 prefetch 1
+          xfs_io-685     [000] .....    24.145534: ext4_read_block_bitmap_load: dev 253,32 group 30 prefetch 1
+          xfs_io-685     [000] .....    24.145536: ext4_read_block_bitmap_load: dev 253,32 group 31 prefetch 1
+          xfs_io-685     [000] .....    24.147193: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/26624/1@0 goal 0/26624/1@0 result 0/17242/1@0 blks 8 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 1 broken 2
+          xfs_io-685     [000] .....    24.147196: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 26624 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-685     [000] .....    24.147218: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-685     [000] ...1.    24.147225: ext4_mb_new_group_pa: dev 253,32 ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-685     [000] .....    24.147227: ext4_mballoc_alloc: dev 253,32 inode 12 orig 0/17242/1@1 goal 0/17242/512@1 result 0/17408/512@1 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-685     [000] .....    24.147227: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17408 lblk 1 goal 17242 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-685     [000] .....    24.147231: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-685     [000] .....    24.147233: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17408/1@2 result 0/17409/1@2
+          xfs_io-685     [000] .....    24.147233: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17409 lblk 2 goal 17408 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-685     [000] .....    24.147236: ext4_request_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-685     [000] .....    24.147238: ext4_mballoc_prealloc: dev 253,32 inode 12 orig 0/17409/1@3 result 0/17410/1@3
+          xfs_io-685     [000] .....    24.147238: ext4_allocate_blocks: dev 253,32 ino 12 flags HINT_DATA len 1 block 17410 lblk 3 goal 17409 lleft 0 lright 0 pleft 0 pright 0
+
+===== 4k default features + nodelalloc: mkfs [] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         1048576..1048607    32   0x1
+EXTENTS:
+(0-3):131072-131075
+--- trace (xfs_io lines)
+          xfs_io-704     [000] .....    24.681919: ext4_request_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 lblk 0 goal 32768 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-704     [000] .....    24.681931: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-704     [000] .....    24.681941: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-704     [000] .....    24.681951: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-704     [000] .....    24.681958: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-704     [000] .....    24.681964: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-704     [000] ...1.    24.682051: ext4_mb_new_group_pa: dev 253,32 ino 16385 pstart 131072 len 512 lstart 131072
+          xfs_io-704     [000] .....    24.682699: ext4_mballoc_alloc: dev 253,32 inode 16385 orig 1/0/1@0 goal 1/0/512@0 result 4/0/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 8192
+          xfs_io-704     [000] .....    24.682700: ext4_allocate_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 block 131072 lblk 0 goal 32768 lleft 0 lright 0 pleft 0 pright 0
+          xfs_io-704     [000] .....    24.682722: ext4_request_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 lblk 1 goal 131073 lleft 0 lright 1 pleft 131072 pright 0 
+          xfs_io-704     [000] .....    24.682725: ext4_mballoc_prealloc: dev 253,32 inode 16385 orig 4/1/1@1 result 4/1/1@1
+          xfs_io-704     [000] .....    24.682726: ext4_allocate_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 block 131073 lblk 1 goal 131073 lleft 0 lright 1 pleft 131072 pright 0
+          xfs_io-704     [000] .....    24.682731: ext4_request_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 lblk 2 goal 131074 lleft 1 lright 2 pleft 131073 pright 0 
+          xfs_io-704     [000] .....    24.682733: ext4_mballoc_prealloc: dev 253,32 inode 16385 orig 4/2/1@2 result 4/2/1@2
+          xfs_io-704     [000] .....    24.682733: ext4_allocate_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 block 131074 lblk 2 goal 131074 lleft 1 lright 2 pleft 131073 pright 0
+          xfs_io-704     [000] .....    24.682738: ext4_request_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 lblk 3 goal 131075 lleft 2 lright 3 pleft 131074 pright 0 
+          xfs_io-704     [000] .....    24.682740: ext4_mballoc_prealloc: dev 253,32 inode 16385 orig 4/3/1@3 result 4/3/1@3
+          xfs_io-704     [000] .....    24.682740: ext4_allocate_blocks: dev 253,32 ino 16385 flags HINT_DATA len 1 block 131075 lblk 3 goal 131075 lleft 2 lright 3 pleft 131074 pright 0
+
+===== ext3conv features, delalloc: mkfs [-O ^flex_bg] mount [block_validity] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace (xfs_io lines)
+          xfs_io-723     [000] .....    25.274939: ext4_request_blocks: dev 253,32 ino 13 flags HINT_DATA|DELALLOC_RESV|USE_RESV len 4 lblk 0 goal 0 lleft 0 lright 0 pleft 0 pright 0 
+          xfs_io-723     [000] .....    25.274947: ext4_read_block_bitmap_load: dev 253,32 group 0 prefetch 1
+          xfs_io-723     [000] .....    25.274952: ext4_read_block_bitmap_load: dev 253,32 group 1 prefetch 1
+          xfs_io-723     [000] .....    25.274962: ext4_read_block_bitmap_load: dev 253,32 group 3 prefetch 1
+          xfs_io-723     [000] .....    25.274973: ext4_read_block_bitmap_load: dev 253,32 group 5 prefetch 1
+          xfs_io-723     [000] .....    25.274980: ext4_read_block_bitmap_load: dev 253,32 group 7 prefetch 1
+          xfs_io-723     [000] .....    25.274988: ext4_read_block_bitmap_load: dev 253,32 group 9 prefetch 1
+          xfs_io-723     [000] .....    25.275037: ext4_read_block_bitmap_load: dev 253,32 group 19 prefetch 1
+          xfs_io-723     [000] .....    25.275064: ext4_read_block_bitmap_load: dev 253,32 group 25 prefetch 1
+          xfs_io-723     [000] .....    25.275071: ext4_read_block_bitmap_load: dev 253,32 group 27 prefetch 1
+          xfs_io-723     [000] ...1.    25.275110: ext4_mb_new_group_pa: dev 253,32 ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-723     [000] .....    25.275952: ext4_mballoc_alloc: dev 253,32 inode 13 orig 0/0/4@0 goal 0/0/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC|DELALLOC_RESV|USE_RESV tail 512 broken 1024
+          xfs_io-723     [000] .....    25.275953: ext4_allocate_blocks: dev 253,32 ino 13 flags HINT_DATA|DELALLOC_RESV|USE_RESV len 4 block 66560 lblk 0 goal 0 lleft 0 lright 0 pleft 0 pright 0
+DONE

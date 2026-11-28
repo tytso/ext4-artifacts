@@ -1,0 +1,29 @@
+spawn /tmp/ext4-triage/runvm.sh e2 /tmp/ext4-triage/eof1k/bzImage.e1bf -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.1.0-rc1-xfstests-00007-ge1bf79628453 #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:53:16 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   16.244636] EXT4-fs (vdc): mounted filesystem 05cbac2c-536d-4d7d-9d0c-ec87aad5a74d r/w with ordered data mode. Quota mode: none.
+[   19.460552] clocksource: Watchdog remote CPU 1 read timed out
+[   47.291436] EXT4-fs (vdc): unmounting filesystem 05cbac2c-536d-4d7d-9d0c-ec87aad5a74d.
+Powering off.
+[   47.322651] ACPI: PM: Preparing to enter system sleep state S5
+[   47.325337] reboot: Power down
+[   47.328162] I/O error, dev vda, sector 2898976 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+rm: cannot remove '/tmp/log.202611280654': No such file or directory
+[?7h

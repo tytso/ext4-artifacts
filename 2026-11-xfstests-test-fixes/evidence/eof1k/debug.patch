@@ -1,0 +1,82 @@
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..f59ed61fa463 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -2280,6 +2280,9 @@ static void mpage_submit_folio(struct mpage_da_data *mpd, struct folio *folio)
+ 	if (folio_pos(folio) + len > size &&
+ 	    !ext4_verity_in_progress(mpd->inode))
+ 		len = size & (len - 1);
++	trace_printk("wb_submit ino %llu folio %lu isize %lld len %zu can_map %d sync %d\n",
++		     (unsigned long long)mpd->inode->i_ino, folio->index, size,
++		     len, mpd->can_map, mpd->wbc->sync_mode);
+ 	ext4_bio_write_folio(&mpd->io_submit, folio, len);
+ }
+ 
+diff --git a/mm/truncate.c b/mm/truncate.c
+index 9e9bf029635c..be9b879d5256 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -893,6 +893,23 @@ EXPORT_SYMBOL(truncate_setsize);
+  * makes sure i_size is stable but also that userspace cannot observe new
+  * i_size value before we are prepared to store mmap writes at new inode size.
+  */
++static bool dbg_folio_range_nonzero(struct folio *folio, size_t offset,
++				    size_t end)
++{
++	while (offset < end) {
++		size_t n = min_t(size_t, end - offset,
++				 PAGE_SIZE - offset_in_page(offset));
++		void *kaddr = kmap_local_folio(folio, offset);
++		bool nz = memchr_inv(kaddr, 0, n) != NULL;
++
++		kunmap_local(kaddr);
++		if (nz)
++			return true;
++		offset += n;
++	}
++	return false;
++}
++
+ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+ {
+ 	int bsize = i_blocksize(inode);
+@@ -924,12 +941,39 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+ 	 * to the file. Writeback normally does this, but since i_size has been
+ 	 * increased we handle it here.
+ 	 */
++	trace_printk("isize_ext ino %llu from %lld to %lld isize %lld folio %lu dirty %d wb %d caller %pS\n",
++		     (unsigned long long)inode->i_ino, from, to,
++		     i_size_read(inode), folio->index,
++		     folio_test_dirty(folio), folio_test_writeback(folio),
++		     __builtin_return_address(0));
+ 	if (folio_test_dirty(folio)) {
+ 		unsigned int offset, end;
+ 
+ 		offset = from - folio_pos(folio);
+ 		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
+ 		folio_zero_segment(folio, offset, end);
++	} else {
++		unsigned int offset, end;
++		static atomic_t dbg_hits;
++
++		offset = from - folio_pos(folio);
++		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
++		if (dbg_folio_range_nonzero(folio, offset, end)) {
++			int hit = atomic_inc_return(&dbg_hits);
++
++			trace_printk("STALE-EOF ino %llu from %lld to %lld folio %lu clean, nonzero in [%u,%u)\n",
++				     (unsigned long long)inode->i_ino, from,
++				     to, folio->index, offset, end);
++			if (hit <= 50)
++				pr_warn("STALE-EOF #%d: ino %llu from %lld to %lld folio %lu wb %d: clean folio has nonzero data in [%u,%u), caller %pS, comm %s\n",
++					hit, (unsigned long long)inode->i_ino,
++					from, to, folio->index,
++					folio_test_writeback(folio), offset,
++					end, __builtin_return_address(0),
++					current->comm);
++			if (hit == 1)
++				tracing_off();
++		}
+ 	}
+ 
+ 	folio_unlock(folio);

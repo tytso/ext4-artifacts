@@ -1,0 +1,51 @@
+mm/filemap: retry minimum-order folio allocations above the costly order
+
+When a mapping has a minimum folio order (block size > page size, e.g. a
+64k block ext4 or XFS file system on a 4k page machine), the page cache
+cannot use anything smaller than a folio of that order.
+filemap_create_folio(), __filemap_get_folio_mpol() and
+do_read_cache_folio() allocate such a folio with the caller's gfp mask
+and return -ENOMEM if that fails, which read(2), write(2) and
+sb_getblk_gfp() callers then see.
+
+The page allocator treats orders above PAGE_ALLOC_COSTLY_ORDER as
+optional: without __GFP_RETRY_MAYFAIL or __GFP_NOFAIL,
+__alloc_pages_slowpath() does a single round of direct reclaim and
+compaction and gives up, without invoking the OOM killer.  For a mapping
+with a minimum order of 4 that means every page cache allocation can fail
+on a machine that has gigabytes of clean, reclaimable page cache:
+
+  md5sum: page allocation failure: order:4, mode:0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP)
+   __alloc_pages_slowpath
+   __alloc_frozen_pages_noprof
+   alloc_pages_mpol
+   folio_alloc_noprof
+   filemap_get_pages
+   filemap_read
+   vfs_read
+  Node 0 Normal free:126112kB min:36580kB low:45724kB high:54868kB ...
+  Node 0 Normal: 5051*4kB 3711*8kB 1769*16kB 1452*32kB 0*64kB 0*128kB ...
+  1511295 total pagecache pages
+
+This makes xfstests generic/251 fail intermittently on ext4 with a 64k
+block size ("md5sum: ...: Cannot allocate memory"), and a simple stress
+test (three readers of sparse files, two buffered writers, 7.5G of RAM)
+gets 77 to 172 ENOMEM errors from read() and write() in two minutes.
+
+A folio of the minimum order is the smallest unit the page cache can use
+for the mapping, so there is nothing to fall back to.  Ask the page
+allocator to retry reclaim and compaction for these allocations by adding
+__GFP_RETRY_MAYFAIL when the minimum order is above
+PAGE_ALLOC_COSTLY_ORDER.  Allocations of larger than minimum order keep
+__GFP_NORETRY, readahead keeps failing fast (it falls back to
+filemap_create_folio()), and __GFP_NORETRY callers are left alone.
+
+With this change the stress test no longer sees any ENOMEM with the
+default watermarks, and generic/251 on an aged 6.5G VM fails 1 of 23
+runs instead of 25 of 26.  This is not a complete fix: the allocation
+can still fail when all 16 reclaim retries find nothing reclaimable
+(dirty folios at the tail of the inactive list, compaction deferred);
+making minimum-order allocations as reliable as order-0 ones needs
+further work in the allocator and reclaim.
+
+Fixes: ab95d23bab22 ("filemap: allocate mapping_min_order folios in the page cache")

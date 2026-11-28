@@ -1,0 +1,72 @@
+spawn /tmp/ext4-triage/runvm.sh tr1 /tmp/ext4-triage/eof1k/bzImage.debug -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM...
+c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:50 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   14.850179] EXT4-fs (vdc): mounted filesystem 42c47a6a-9059-4fe0-b239-7139a81b1d15 r/w with ordered data mode. Quota mode: none.
+[   15.101920] STALE-EOF #1: ino 1025 from 205803 to 240378 folio 50 wb 0: clean folio has nonzero data in [1003,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   16.110448] STALE-EOF #2: ino 1025 from 230098 to 238179 folio 56 wb 0: clean folio has nonzero data in [722,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   19.198443] STALE-EOF #3: ino 1025 from 198282 to 227638 folio 48 wb 0: clean folio has nonzero data in [1674,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   26.568579] STALE-EOF #4: ino 1025 from 185038 to 188154 folio 45 wb 0: clean folio has nonzero data in [718,3834), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   29.402739] STALE-EOF #5: ino 1025 from 231301 to 243432 folio 56 wb 0: clean folio has nonzero data in [1925,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   29.722572] STALE-EOF #6: ino 1025 from 200970 to 236943 folio 49 wb 0: clean folio has nonzero data in [266,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   33.182697] STALE-EOF #7: ino 1025 from 199316 to 202436 folio 48 wb 0: clean folio has nonzero data in [2708,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   33.924147] STALE-EOF #8: ino 1025 from 92247 to 99804 folio 22 wb 0: clean folio has nonzero data in [2135,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   35.613655] STALE-EOF #9: ino 1025 from 157198 to 167800 folio 38 wb 0: clean folio has nonzero data in [1550,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   37.584235] STALE-EOF #10: ino 1025 from 252497 to 262144 folio 61 wb 0: clean folio has nonzero data in [2641,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   43.524692] STALE-EOF #11: ino 1025 from 163878 to 178433 folio 40 wb 0: clean folio has nonzero data in [38,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   49.630321] STALE-EOF #12: ino 1025 from 70073 to 131321 folio 17 wb 0: clean folio has nonzero data in [441,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   49.735986] STALE-EOF #13: ino 1025 from 194487 to 196966 folio 47 wb 0: clean folio has nonzero data in [1975,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   54.525438] STALE-EOF #14: ino 1025 from 247244 to 252591 folio 60 wb 0: clean folio has nonzero data in [1484,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   56.073180] STALE-EOF #15: ino 1025 from 235361 to 262144 folio 57 wb 0: clean folio has nonzero data in [1889,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   56.230868] STALE-EOF #16: ino 1025 from 227688 to 262144 folio 55 wb 0: clean folio has nonzero data in [2408,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   57.398897] STALE-EOF #17: ino 1025 from 224108 to 260073 folio 54 wb 0: clean folio has nonzero data in [2924,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   58.653797] STALE-EOF #18: ino 1025 from 251739 to 255692 folio 61 wb 0: clean folio has nonzero data in [1883,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   59.571423] STALE-EOF #19: ino 1025 from 127305 to 128121 folio 31 wb 0: clean folio has nonzero data in [329,1145), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   59.598266] STALE-EOF #20: ino 1025 from 260489 to 262144 folio 63 wb 0: clean folio has nonzero data in [2441,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   64.123679] STALE-EOF #21: ino 1025 from 229714 to 262144 folio 56 wb 0: clean folio has nonzero data in [338,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   64.842540] STALE-EOF #22: ino 1025 from 250597 to 252465 folio 61 wb 0: clean folio has nonzero data in [741,2609), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   65.573875] STALE-EOF #23: ino 1025 from 260713 to 262144 folio 63 wb 0: clean folio has nonzero data in [2665,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   66.658003] STALE-EOF #24: ino 1025 from 229511 to 235910 folio 56 wb 0: clean folio has nonzero data in [135,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   66.908016] STALE-EOF #25: ino 1025 from 260001 to 262144 folio 63 wb 0: clean folio has nonzero data in [1953,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   67.654032] STALE-EOF #26: ino 1025 from 174365 to 186179 folio 42 wb 0: clean folio has nonzero data in [2333,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   70.430087] STALE-EOF #27: ino 1025 from 242432 to 248927 folio 59 wb 0: clean folio has nonzero data in [768,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   75.171562] STALE-EOF #28: ino 1025 from 238905 to 252715 folio 58 wb 0: clean folio has nonzero data in [1337,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   82.806178] STALE-EOF #29: ino 1025 from 23123 to 224654 folio 5 wb 1: clean folio has nonzero data in [2643,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   87.317396] STALE-EOF #30: ino 1025 from 202213 to 227465 folio 49 wb 0: clean folio has nonzero data in [1509,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   91.652608] STALE-EOF #31: ino 1025 from 152608 to 191593 folio 37 wb 0: clean folio has nonzero data in [1056,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   93.267587] STALE-EOF #32: ino 1025 from 234110 to 239231 folio 57 wb 0: clean folio has nonzero data in [638,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   93.267622] STALE-EOF #33: ino 1025 from 239231 to 262144 folio 58 wb 0: clean folio has nonzero data in [1663,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[   93.856773] STALE-EOF #34: ino 1025 from 222165 to 241298 folio 54 wb 0: clean folio has nonzero data in [981,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   97.663618] STALE-EOF #35: ino 1025 from 141649 to 209634 folio 34 wb 1: clean folio has nonzero data in [2385,4096), caller ext4_da_do_write_end.isra.0+0x216/0x2f0, comm fsx
+[   97.770377] STALE-EOF #36: ino 1025 from 259633 to 262144 folio 63 wb 0: clean folio has nonzero data in [1585,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[   99.051062] STALE-EOF #37: ino 1025 from 251212 to 262144 folio 61 wb 0: clean folio has nonzero data in [1356,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  100.223176] STALE-EOF #38: ino 1025 from 204810 to 219339 folio 50 wb 0: clean folio has nonzero data in [10,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  101.950087] STALE-EOF #39: ino 1025 from 192760 to 196093 folio 47 wb 0: clean folio has nonzero data in [248,3581), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  110.094725] STALE-EOF #40: ino 1025 from 260026 to 262144 folio 63 wb 0: clean folio has nonzero data in [1978,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[  110.353123] STALE-EOF #41: ino 1025 from 261052 to 262144 folio 63 wb 0: clean folio has nonzero data in [3004,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[  110.464632] STALE-EOF #42: ino 1025 from 116673 to 149218 folio 28 wb 0: clean folio has nonzero data in [1985,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[  111.085754] STALE-EOF #43: ino 1025 from 157160 to 164641 folio 38 wb 0: clean folio has nonzero data in [1512,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  111.161565] STALE-EOF #44: ino 1025 from 234735 to 236245 folio 57 wb 0: clean folio has nonzero data in [1263,2773), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  111.327910] STALE-EOF #45: ino 1025 from 202560 to 250370 folio 49 wb 0: clean folio has nonzero data in [1856,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[  113.191686] STALE-EOF #46: ino 1025 from 136261 to 165799 folio 33 wb 0: clean folio has nonzero data in [1093,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  113.191933] STALE-EOF #47: ino 1025 from 165799 to 217988 folio 40 wb 0: clean folio has nonzero data in [1959,4096), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  118.428629] STALE-EOF #48: ino 1025 from 164840 to 205757 folio 40 wb 0: clean folio has nonzero data in [1000,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx
+[  118.567108] STALE-EOF #49: ino 1025 from 254016 to 257977 folio 62 wb 0: clean folio has nonzero data in [64,4025), caller ext4_alloc_file_blocks.isra.0+0x6cb/0x700, comm fsx
+[  122.610776] STALE-EOF #50: ino 1025 from 202212 to 215643 folio 49 wb 0: clean folio has nonzero data in [1508,4096), caller ext4_truncate_up+0x1b8/0x1f0, comm fsx

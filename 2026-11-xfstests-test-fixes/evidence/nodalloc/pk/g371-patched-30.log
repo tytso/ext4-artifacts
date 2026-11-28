@@ -1,0 +1,450 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/nodalloc/vm-nodalloc-q2/vtmp --kernel /tmp/ext4-triage/nodalloc/build/arch/x86/boot/bzImage -r 7680 -c ext4/ext3conv -C 30 generic/371"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/ext3conv"
+FSTESTSET: "generic/371"
+FSTESTEXC: ""
+FSTESTOPT: "count 30 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7439.99"
+               total        used        free      shared  buff/cache   available
+Mem:            7439         300        7203           0         143        7139
+Swap:              0           0           0
+BEGIN TEST ext3conv (1 test): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 12:29:34 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^flex_bg
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  14s ...  [12:29:36][    6.817236] run fstests generic/371 at 2026-11-28 12:29:36
+ [12:29:54]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:29:54.172742503 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+Ran: generic/371
+Failures: generic/371
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  14s ...  [12:29:56][   26.574173] run fstests generic/371 at 2026-11-28 12:29:56
+ [12:30:14]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:30:14.286415454 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+Ran: generic/371
+Failures: generic/371
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  14s ...  [12:30:16][   46.591211] run fstests generic/371 at 2026-11-28 12:30:16
+ [12:30:34] 18s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  18s ...  [12:30:36][   66.416707] run fstests generic/371 at 2026-11-28 12:30:36
+ [12:30:53] 17s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  17s ...  [12:30:55][   85.661110] run fstests generic/371 at 2026-11-28 12:30:55
+ [12:31:12]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:31:12.686669076 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+Ran: generic/371
+Failures: generic/371
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  17s ...  [12:31:14][  104.901761] run fstests generic/371 at 2026-11-28 12:31:14
+ [12:31:31] 17s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  17s ...  [12:31:33][  123.368065] run fstests generic/371 at 2026-11-28 12:31:33
+ [12:31:49] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:31:51][  141.813732] run fstests generic/371 at 2026-11-28 12:31:51
+ [12:32:08] 17s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  17s ...  [12:32:10][  160.309219] run fstests generic/371 at 2026-11-28 12:32:10
+ [12:32:26] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:32:28][  178.860773] run fstests generic/371 at 2026-11-28 12:32:28
+ [12:32:45] 17s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  17s ...  [12:32:48][  198.143859] run fstests generic/371 at 2026-11-28 12:32:48
+ [12:33:07] 19s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  19s ...  [12:33:09][  219.751191] run fstests generic/371 at 2026-11-28 12:33:09
+ [12:33:28] 19s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  19s ...  [12:33:31][  241.225188] run fstests generic/371 at 2026-11-28 12:33:31
+ [12:33:51] 20s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  20s ...  [12:33:54][  264.731450] run fstests generic/371 at 2026-11-28 12:33:54
+ [12:34:23] 29s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  29s ...  [12:34:28][  298.813355] run fstests generic/371 at 2026-11-28 12:34:28
+ [12:35:00]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:35:00.293567540 +0000
+    @@ -1,2 +1,4 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+Ran: generic/371
+Failures: generic/371
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  29s ...  [12:35:02][  332.544038] run fstests generic/371 at 2026-11-28 12:35:02
+ [12:35:19] 17s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  17s ...  [12:35:22][  352.288746] run fstests generic/371 at 2026-11-28 12:35:22
+ [12:35:38] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:35:40][  371.065162] run fstests generic/371 at 2026-11-28 12:35:40
+ [12:35:56] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:35:59][  389.557310] run fstests generic/371 at 2026-11-28 12:35:59
+ [12:36:20] 21s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  21s ...  [12:36:22][  413.057509] run fstests generic/371 at 2026-11-28 12:36:22
+ [12:36:43] 21s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  21s ...  [12:36:45][  435.875626] run fstests generic/371 at 2026-11-28 12:36:45
+ [12:37:01] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:37:04][  454.099451] run fstests generic/371 at 2026-11-28 12:37:04
+ [12:37:20] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:37:22][  472.325561] run fstests generic/371 at 2026-11-28 12:37:22
+ [12:37:38] 16s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  16s ...  [12:37:41][  491.320825] run fstests generic/371 at 2026-11-28 12:37:41
+ [12:38:00] 19s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  19s ...  [12:38:04][  514.617794] run fstests generic/371 at 2026-11-28 12:38:04
+ [12:38:28] 24s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  24s ...  [12:38:32][  543.046859] run fstests generic/371 at 2026-11-28 12:38:32
+ [12:38:59] 27s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  27s ...  [12:39:02][  572.428357] run fstests generic/371 at 2026-11-28 12:39:02
+ [12:39:29] 27s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  27s ...  [12:39:31][  601.949573] run fstests generic/371 at 2026-11-28 12:39:31
+ [12:39:57] 26s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  26s ...  [12:39:59][  629.933950] run fstests generic/371 at 2026-11-28 12:39:59
+ [12:40:28] 29s
+Ran: generic/371
+Passed all 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+generic/371  29s ...  [12:40:33][  663.851823] run fstests generic/371 at 2026-11-28 12:40:33
+ [12:40:59]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:40:59.543818304 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+Ran: generic/371
+Failures: generic/371
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7439         408        7150           0          32        7031
+Swap:              0           0           0
+END TEST: Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 12:41:00 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/nodalloc/vm-nodalloc-q2/vtmp --kernel /tmp/ext4-triage/nodalloc/build/arch/x86/boot/bzImage -r 7680 -c ext4/ext3conv -C 30 generic/371
+CPUS:      2
+MEM:       7439.99
+
+ext4/ext3conv: 30 tests, 5 failures, 607 seconds
+  Flaky: generic/371: 17% (5/30)
+Totals: 30 tests, 0 skipped, 5 failures, 0 errors, 607s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/ext3conv
+FSTESTSET: generic/371
+FSTESTOPT: count 30 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[  691.055605] reboot: Power down
+[  691.056927] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  691.060531] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  691.065194] Buffer I/O error on device vda, logical block 362073
+[  691.067312] Buffer I/O error on device vda, logical block 362074
+[  691.069419] Buffer I/O error on device vda, logical block 362075
+[  691.071559] Buffer I/O error on device vda, logical block 362076
+[  691.073689] Buffer I/O error on device vda, logical block 362077
+[  691.075671] Buffer I/O error on device vda, logical block 362078
+[  691.077806] Buffer I/O error on device vda, logical block 362079
+[  691.080011] Buffer I/O error on device vda, logical block 362080
+[  691.082139] Buffer I/O error on device vda, logical block 362081
+[  691.084152] Buffer I/O error on device vda, logical block 362082
+rm: cannot remove '/tmp/log.202611280729': No such file or directory
+[?7h

@@ -1,0 +1,24 @@
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.0153 sec (1.016 GiB/sec and 266233.3442 ops/sec)
+read 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.0998 sec (160.276 MiB/sec and 41030.5726 ops/sec)
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 16384 ops; 0.0206 sec (774.706 MiB/sec and 793298.7944 ops/sec)
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.0064 sec (2.406 GiB/sec and 630638.9530 ops/sec)
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 16384 ops; 0.0235 sec (678.541 MiB/sec and 694826.1238 ops/sec)
+read 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.0038 sec (4.021 GiB/sec and 1054040.1441 ops/sec)
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 16384 ops; 0.0114 sec (1.370 GiB/sec and 1436940.8876 ops/sec)
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.0068 sec (2.288 GiB/sec and 599794.9919 ops/sec)
+read 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.1104 sec (144.928 MiB/sec and 37101.4493 ops/sec)
+read 16777216/16777216 bytes at offset 0
+16 MiB, 4096 ops; 0.0036 sec (4.248 GiB/sec and 1113648.7221 ops/sec)
+wrote 16777216/16777216 bytes at offset 0
+16 MiB, 16384 ops; 0.0217 sec (737.022 MiB/sec and 754710.0281 ops/sec)
+umount: /vdc: not mounted.
+umount: /dev/vdc: not mounted.

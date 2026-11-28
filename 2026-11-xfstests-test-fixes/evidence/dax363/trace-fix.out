@@ -1,0 +1,13 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty
+--- collapse: -c fcollapse 0x2000 0x1000 -c mmap -r 0x7000 0x1000 -c mread -v 0x70f8 0x10
+000000f8:  41 41 41 41 41 41 41 41 00 00 00 00 00 00 00 00  AAAAAAAA........
+xfs_io-444     [002] .....    15.516390: ext4_collapse_range: dev 259,0 ino 16385 offset 8192 len 4096
+xfs_io-444     [002] .....    15.516400: ext4_block_zero_eof: dev 259:0 ino 16385 zero EOF from 33024 length 3840 i_size 33024 i_disksize 33024 did_zero 1 zero_written 0
+--- insert: -c finsert 0x2000 0x1000 -c mmap -r 0x9000 0x1000 -c mread -v 0x90f8 0x10
+000000f8:  41 41 41 41 41 41 41 41 00 00 00 00 00 00 00 00  AAAAAAAA........
+xfs_io-448     [000] .....    15.593530: ext4_insert_range: dev 259,0 ino 16386 offset 8192 len 4096
+xfs_io-448     [000] .....    15.593536: ext4_block_zero_eof: dev 259:0 ino 16386 zero EOF from 33024 length 3840 i_size 33024 i_disksize 33024 did_zero 1 zero_written 0
+--- truncup: -c truncate 0x8800 -c mmap -r 0x8000 0x1000 -c mread -v 0x80f8 0x10
+000000f8:  41 41 41 41 41 41 41 41 00 00 00 00 00 00 00 00  AAAAAAAA........
+xfs_io-452     [000] .....    15.686848: ext4_block_zero_eof: dev 259:0 ino 16387 zero EOF from 33024 length 3840 i_size 33024 i_disksize 33024 did_zero 1 zero_written 0
+systemd-journal-119     [000] .....    15.687313: ext4_truncate_enter: dev 253,0 ino 24598 blocks 16384

@@ -1,0 +1,54 @@
+Subject: [PATCH 2/3] libext2fs: count all the extent tree blocks in ext2fs_count_blocks()
+
+ext2fs_count_blocks() is used by the fast commit replay in e2fsck to set
+i_blocks.  To count each extent tree block once, it remembers
+path[i].end_blk for every level above the leaf and counts a block
+whenever that value changes.  But path[0] is the root of the tree in the
+inode, which is not a block and whose end_blk never changes, and the
+node at the lowest level, path[handle->level], is never looked at.  So a
+tree of depth 1 is always counted as one block, however many leaf blocks
+it has, and the remembered values start out uninitialized.
+
+After replaying a fast commit for a file with more than one leaf block,
+e2fsck -fn reports:
+
+  Inode 16385, i_blocks is 2097160, should be 2097168.  Fix? no
+
+Use the block number of the node at each level below the root instead.
+---
+diff --git a/lib/ext2fs/extent.c b/lib/ext2fs/extent.c
+index 3628326c..8235c6d6 100644
+--- a/lib/ext2fs/extent.c
++++ b/lib/ext2fs/extent.c
+@@ -1857,8 +1857,8 @@ errcode_t ext2fs_count_blocks(ext2_filsys fs, ext2_ino_t ino,
+ 	if (errcode)
+ 		goto out;
+ 
+-	errcode = ext2fs_get_array(handle->max_depth, sizeof(blk64_t),
+-				   &intermediate_nodes);
++	errcode = ext2fs_get_arrayzero(handle->max_depth, sizeof(blk64_t),
++				       &intermediate_nodes);
+ 	if (errcode)
+ 		goto out;
+ 
+@@ -1866,12 +1866,18 @@ errcode_t ext2fs_count_blocks(ext2_filsys fs, ext2_ino_t ino,
+ 	while (!errcode) {
+ 		if (extent.e_flags & EXT2_EXTENT_FLAGS_LEAF) {
+ 			blkcount += extent.e_len;
++			/*
++			 * Count each tree block on the path to this leaf
++			 * once.  path[0] is the root in the inode, which is
++			 * not a block; the block of the node at level i + 1
++			 * is path[i + 1].blk.
++			 */
+ 			for (i = 0; i < handle->level; i++) {
+ 				if (intermediate_nodes[i] !=
+-					handle->path[i].end_blk) {
++					handle->path[i + 1].blk) {
+ 					blkcount++;
+ 					intermediate_nodes[i] =
+-						handle->path[i].end_blk;
++						handle->path[i + 1].blk;
+ 				}
+ 			}
+ 		}

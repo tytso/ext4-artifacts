@@ -1,0 +1,31 @@
+ext4: zero the EOF block beyond i_size in collapse/insert range on DAX
+
+Collapse range and insert range do not free the block that contains EOF,
+they only move it to another logical block.  The part of that block
+beyond i_size may contain data that was stored through a shared mapping,
+and like every other operation that changes i_size they have to leave it
+zeroed.
+
+For inodes using the page cache this happens as a side effect: both
+operations write back the EOF folio before dropping the page cache, and
+writeback zeroes the part of the folio beyond i_size.  A DAX inode has no
+page cache and no writeback, the store went straight to the media, and
+neither operation zeroes it, so the data remains visible beyond EOF
+through a mapping of the EOF block after the operation:
+
+  xfs_io -f -c "pwrite -q -S 0x41 0 0x8100" -c fsync \
+	 -c "mmap -rw 0x8000 0x1000" -c "mwrite -S 0x58 0x8100 0xf00" \
+	 -c munmap -c "fcollapse 0x2000 0x1000" \
+	 -c "mmap -r 0x7000 0x1000" -c "mread -v 0x70f8 0x10" /mnt/dax/f
+  000000f8:  41 41 41 41 41 41 41 41 58 58 58 58 58 58 58 58
+
+This makes generic/363 (fsx with EOF pollution) fail on ext4 with -o dax
+within the first few hundred operations:
+
+  Mapped Read: non-zero data past EOF (0x30ee7) page offset 0xee8 is 0x726a
+
+Truncate, extending writes and extending fallocate already zero the EOF
+block explicitly with ext4_block_zero_eof(), which uses dax_zero_range()
+for DAX inodes.  Do the same in collapse range and insert range for DAX
+inodes, after the mappings have been torn down so that the block cannot
+be dirtied again before the extents are shifted.

@@ -1,0 +1,29 @@
+spawn /tmp/ext4-triage/runvm.sh sh3 /tmp/ext4-triage/eof1k/bzImage.fix -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:23 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   14.671908] EXT4-fs (vdc): mounted filesystem 7e91523a-ecd0-4743-b03b-60b8996001ab r/w with ordered data mode. Quota mode: none.
+[   23.552776] clocksource: Watchdog remote CPU 1 read timed out
+[ 1504.144139] EXT4-fs (vdc): unmounting filesystem 7e91523a-ecd0-4743-b03b-60b8996001ab.
+[ 1504.463024] EXT4-fs (vdc): mounted filesystem a1cd481f-3833-49f9-af2c-703603390983 r/w with ordered data mode. Quota mode: none.
+[ 1507.651428] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #16385: block 1076: len 9: ext4_map_blocks returned 0
+[ 1507.651436] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -22)
+[ 1509.484016] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[ 1512.906988] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #16385: block 1052: len 9: ext4_map_blocks returned 0
+[ 1512.906997] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -22)

@@ -1,0 +1,1001 @@
+spawn /tmp/ext4-triage/runvm.sh h /tmp/ext4-triage/bzImage -r 6656 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/guest-seq3.sh 5 'echo 53000 > /proc/sys/vm/min_free_kbbytes'; poweroff -f
+[?2004l[   22.349618] run fstests ext4/001 at 2026-11-28 12:34:38
+[   33.713519] run fstests ext4/003 at 2026-11-28 12:34:50
+[   35.283951] run fstests ext4/004 at 2026-11-28 12:34:51
+[   38.179059] run fstests ext4/005 at 2026-11-28 12:34:54
+[   39.201879] run fstests ext4/020 at 2026-11-28 12:34:55
+[   40.407102] run fstests ext4/021 at 2026-11-28 12:34:56
+[   51.372106] run fstests ext4/022 at 2026-11-28 12:35:07
+[   53.307833] EXT4-fs warning (device vdc): ext4_expand_extra_isize_ea:2922: Unable to expand inode 16393. Delete some EAs or run e2fsck.
+[   54.122747] run fstests ext4/023 at 2026-11-28 12:35:10
+[   60.170468] run fstests ext4/024 at 2026-11-28 12:35:16
+[   60.551611] EXT4-fs (vdc): bs(65536) > ps(4096) unsupported for encrypt
+[   60.973471] run fstests ext4/025 at 2026-11-28 12:35:17
+[   61.354040] EXT4-fs (vdc): first meta block group too large: 842150400 (group descriptor block count 1)
+[   61.843941] run fstests ext4/026 at 2026-11-28 12:35:18
+[   63.279865] run fstests ext4/027 at 2026-11-28 12:35:19
+[   64.216068] run fstests ext4/028 at 2026-11-28 12:35:20
+[   69.462495] run fstests ext4/029 at 2026-11-28 12:35:26
+[   70.317887] run fstests ext4/032 at 2026-11-28 12:35:26
+[   76.085759] set_capacity_and_notify: 5 callbacks suppressed
+[   81.131159] set_capacity_and_notify: 4 callbacks suppressed
+[   82.828929] run fstests ext4/034 at 2026-11-28 12:35:39
+[   83.936817] run fstests ext4/035 at 2026-11-28 12:35:40
+[   84.966048] run fstests ext4/036 at 2026-11-28 12:35:41
+[   85.882556] run fstests ext4/037 at 2026-11-28 12:35:42
+[   86.219573] EXT4-fs (vdc): required journal recovery suppressed and not mounted read-only
+[   86.680055] run fstests ext4/038 at 2026-11-28 12:35:43
+[   87.103290] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 1
+[   87.103297] vdc: lost filesystem error report for type 5 error -117
+[   87.185400] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 2
+[   87.185415] vdc: lost filesystem error report for type 5 error -117
+[   87.245681] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 3
+[   87.245688] vdc: lost filesystem error report for type 5 error -117
+[   87.303305] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 4
+[   87.303311] vdc: lost filesystem error report for type 5 error -117
+[   87.366449] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 5
+[   87.366456] vdc: lost filesystem error report for type 5 error -117
+[   87.516174] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 6
+[   87.516181] vdc: lost filesystem error report for type 5 error -117
+[   87.601306] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 7
+[   87.601311] vdc: lost filesystem error report for type 5 error -117
+[   87.648193] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 8
+[   87.648200] vdc: lost filesystem error report for type 5 error -117
+[   87.694975] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 9
+[   87.694982] vdc: lost filesystem error report for type 5 error -117
+[   87.742980] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 10
+[   87.742986] vdc: lost filesystem error report for type 5 error -117
+[   88.238650] run fstests ext4/039 at 2026-11-28 12:35:44
+[   92.724410] run fstests ext4/042 at 2026-11-28 12:35:49
+[   92.927477] EXT4-fs mount: 76 callbacks suppressed
+[   93.766396] run fstests ext4/043 at 2026-11-28 12:35:50
+[   94.759033] run fstests ext4/044 at 2026-11-28 12:35:51
+[   96.358237] ext3: block size(65536) > page size(4096) not supported by filesystem
+[   96.358241] EXT4-fs (vdc): bad block size 65536
+[   96.906230] run fstests ext4/045 at 2026-11-28 12:35:53
+[  143.749038] run fstests ext4/046 at 2026-11-28 12:36:40
+[  144.503248] run fstests ext4/048 at 2026-11-28 12:36:41
+[  181.917813] run fstests ext4/049 at 2026-11-28 12:37:18
+[  188.452592] run fstests ext4/050 at 2026-11-28 12:37:25
+[  189.128204] run fstests ext4/051 at 2026-11-28 12:37:25
+[  189.382933] EXT4-fs (vdc): shut down requested (1)
+[  189.382937] Aborting journal on device vdc-8.
+[  189.485937] EXT4-fs (vdc): shut down requested (2)
+[  189.485941] Aborting journal on device vdc-8.
+[  190.080142] run fstests ext4/052 at 2026-11-28 12:37:26
+[  198.043685] run fstests ext4/053 at 2026-11-28 12:37:34
+[  199.955741] EXT4-fs (vdc): warning: mounting unchecked fs, running e2fsck is recommended
+[  199.977538] EXT4-fs: Ignoring sb option on remount
+[  200.007914] EXT4-fs: Ignoring sb option on remount
+[  200.830406] EXT4-fs: Ignoring removed oldalloc option
+[  200.846812] EXT4-fs: Ignoring removed oldalloc option
+[  200.920473] EXT4-fs: Ignoring removed orlov option
+[  200.940771] EXT4-fs: Ignoring removed orlov option
+[  201.580419] EXT4-fs: Ignoring removed bh option
+[  201.597601] EXT4-fs: Ignoring removed bh option
+[  201.671983] EXT4-fs: Ignoring removed nobh option
+[  201.821631] EXT4-fs: Ignoring removed nobh option
+[  202.269326] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.305017] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.316316] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.343689] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.377103] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.388327] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.424564] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.459088] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.470710] EXT4-fs: Mount option(s) incompatible with ext3
+[  202.538472] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  202.538475] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  202.594974] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  203.469420] EXT4-fs: journaled quota format not specified
+[  203.501502] EXT4-fs: journaled quota format not specified
+[  203.514388] EXT4-fs: journaled quota format not specified
+[  203.754310] EXT4-fs: journaled quota format not specified
+[  203.785653] EXT4-fs: journaled quota format not specified
+[  203.797320] EXT4-fs: journaled quota format not specified
+[  205.546698] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.583604] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.600227] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.636647] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.668495] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.681528] EXT4-fs: Mount option(s) incompatible with ext3
+[  205.907207] EXT4-fs: Invalid want_extra_isize 512
+[  205.953291] EXT4-fs: Invalid want_extra_isize 512
+[  205.965395] EXT4-fs: Invalid want_extra_isize 512
+[  206.054186] EXT4-fs: Ignoring removed mblk_io_submit option
+[  206.072896] EXT4-fs: Ignoring removed mblk_io_submit option
+[  206.130951] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  206.148176] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  207.690213] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.731380] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.747236] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.778776] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.814478] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.828952] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.858030] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.893745] EXT4-fs: Mount option(s) incompatible with ext3
+[  207.907348] EXT4-fs: Mount option(s) incompatible with ext3
+[  209.146091] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  209.165697] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  209.659923] EXT4-fs: Ignoring removed check option
+[  209.684030] EXT4-fs: Ignoring removed check option
+[  209.736285] EXT4-fs: Ignoring removed nocheck option
+[  209.759169] EXT4-fs: Ignoring removed nocheck option
+[  209.824712] EXT4-fs: Ignoring removed reservation option
+[  209.881276] EXT4-fs: Ignoring removed reservation option
+[  210.015166] EXT4-fs: Ignoring removed noreservation option
+[  210.045584] EXT4-fs: Ignoring removed noreservation option
+[  210.111815] EXT4-fs: Ignoring removed journal option
+[  210.130303] EXT4-fs: Ignoring removed journal option
+[  212.527653] EXT4-fs: Mount option(s) incompatible with ext3
+[  214.374068] EXT4-fs: old and new quota format mixing
+[  214.391094] EXT4-fs: old and new quota format mixing
+[  214.519081] EXT4-fs: old and new quota format mixing
+[  214.535186] EXT4-fs: old and new quota format mixing
+[  215.448114] EXT4-fs: old and new quota format mixing
+[  215.461253] EXT4-fs: old and new quota format mixing
+[  215.991687] EXT4-fs: user quota file already specified
+[  216.004920] EXT4-fs: user quota file already specified
+[  216.083478] EXT4-fs: group quota file already specified
+[  216.101415] EXT4-fs: group quota file already specified
+[  217.362917] EXT4-fs: old and new quota format mixing
+[  217.374267] EXT4-fs: old and new quota format mixing
+[  217.519512] EXT4-fs: old and new quota format mixing
+[  217.533019] EXT4-fs: old and new quota format mixing
+[  220.787838] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  221.332802] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  221.415878] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  221.447644] EXT4-fs: Cannot change data mode on remount
+[  221.463787] EXT4-fs: Mount option(s) incompatible with ext3
+[  221.806354] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  221.895205] EXT4-fs: Cannot change data mode on remount
+[  221.908541] EXT4-fs: Mount option(s) incompatible with ext3
+[  222.052454] EXT4-fs: Cannot change data mode on remount
+[  222.066902] EXT4-fs: Cannot change data mode on remount
+[  222.521434] EXT4-fs: Cannot change data mode on remount
+[  222.534265] EXT4-fs: Cannot change data mode on remount
+[  222.674643] EXT4-fs: Cannot change data mode on remount
+[  222.693263] EXT4-fs: Cannot change data mode on remount
+[  223.276731] EXT4-fs: Cannot change data mode on remount
+[  223.290662] EXT4-fs: Cannot change data mode on remount
+[  223.308063] operation not supported error, dev loop0, sector 0 op 0x9:(WRITE_ZEROES) flags 0x20800800 phys_seg 0 prio class 2
+[  223.480528] EXT4-fs: error: could not find journal device path
+[  223.513121] EXT4-fs: Cannot specify journal on remount
+[  223.527799] EXT4-fs: Cannot specify journal on remount
+[  223.563571] EXT4-fs (vdc): failed to open journal device unknown-block(482,64) -ENXIO
+[  223.757446] EXT4-fs: Cannot specify journal on remount
+[  223.770013] EXT4-fs: Cannot specify journal on remount
+[  225.180994] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  225.199566] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  225.211624] EXT4-fs: user quota file already specified
+[  225.225258] EXT4-fs: user quota file already specified
+[  225.241827] EXT4-fs: group quota file already specified
+[  225.257977] EXT4-fs: group quota file already specified
+[  225.274516] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  225.291235] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  225.310637] EXT4-fs: Cannot change quota options when quota turned on
+[  225.325620] EXT4-fs: Cannot change quota options when quota turned on
+[  225.778750] EXT4-fs unmount: 274 callbacks suppressed
+[  226.697665] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  226.738086] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  226.757194] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  227.415183] EXT4-fs: Cannot change quota options when quota turned on
+[  227.433566] EXT4-fs: Cannot change quota options when quota turned on
+[  227.448857] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  227.469794] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  227.486257] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  227.499638] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  227.512912] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  227.525873] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  229.830115] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  229.849690] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  230.252587] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  230.267408] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  230.318100] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  230.334559] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  230.808668] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  230.852966] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  230.872886] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  230.906606] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  230.947669] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  230.966968] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  231.000465] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  231.039079] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  231.057727] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  231.095412] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  231.206264] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  231.223266] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  234.111596] EXT4-fs (vdc): warning: mounting unchecked fs, running e2fsck is recommended
+[  234.153116] EXT4-fs: Ignoring sb option on remount
+[  234.176786] EXT4-fs: Ignoring sb option on remount
+[  235.905259] EXT4-fs: Ignoring removed oldalloc option
+[  235.944640] EXT4-fs: Ignoring removed oldalloc option
+[  236.450928] EXT4-fs: Ignoring removed orlov option
+[  236.511273] EXT4-fs: Ignoring removed orlov option
+[  238.856589] EXT4-fs: Ignoring removed bh option
+[  238.911371] EXT4-fs: Ignoring removed bh option
+[  239.022137] EXT4-fs: Ignoring removed nobh option
+[  239.282504] EXT4-fs: Ignoring removed nobh option
+[  241.603454] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  242.151053] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  244.205163] EXT4-fs: journaled quota format not specified
+[  244.570898] EXT4-fs: journaled quota format not specified
+[  244.637424] EXT4-fs: journaled quota format not specified
+[  245.141053] EXT4-fs: journaled quota format not specified
+[  245.205723] EXT4-fs: journaled quota format not specified
+[  245.220251] EXT4-fs: journaled quota format not specified
+[  251.694909] EXT4-fs: Invalid want_extra_isize 512
+[  251.923945] EXT4-fs: Invalid want_extra_isize 512
+[  251.941276] EXT4-fs: Invalid want_extra_isize 512
+[  252.116386] EXT4-fs: Ignoring removed mblk_io_submit option
+[  252.164279] EXT4-fs: Ignoring removed mblk_io_submit option
+[  252.484470] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  252.725362] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  255.997004] EXT4-fs mount: 133 callbacks suppressed
+[  259.790634] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  259.831775] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  261.113145] EXT4-fs: Ignoring removed check option
+[  261.153327] EXT4-fs: Ignoring removed check option
+[  261.219984] EXT4-fs: Ignoring removed nocheck option
+[  261.272637] EXT4-fs: Ignoring removed nocheck option
+[  261.706872] EXT4-fs: Ignoring removed reservation option
+[  261.814149] EXT4-fs: Ignoring removed reservation option
+[  261.884847] EXT4-fs: Ignoring removed noreservation option
+[  261.924863] EXT4-fs: Ignoring removed noreservation option
+[  261.989516] EXT4-fs: Ignoring removed journal option
+[  262.041874] EXT4-fs: Ignoring removed journal option
+[  267.646454] EXT4-fs (vdc): DAX unsupported by block device.
+[  271.119906] EXT4-fs: old and new quota format mixing
+[  271.135640] EXT4-fs: old and new quota format mixing
+[  271.752363] EXT4-fs: old and new quota format mixing
+[  271.770111] EXT4-fs: old and new quota format mixing
+[  273.158459] EXT4-fs: old and new quota format mixing
+[  273.176813] EXT4-fs: old and new quota format mixing
+[  274.726878] EXT4-fs: user quota file already specified
+[  274.740897] EXT4-fs: user quota file already specified
+[  274.836010] EXT4-fs: group quota file already specified
+[  274.849087] EXT4-fs: group quota file already specified
+[  276.262320] EXT4-fs: old and new quota format mixing
+[  276.281745] EXT4-fs: old and new quota format mixing
+[  276.714746] EXT4-fs: old and new quota format mixing
+[  276.728620] EXT4-fs: old and new quota format mixing
+[  279.534589] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  280.031790] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  280.099958] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  280.207630] EXT4-fs: Cannot change data mode on remount
+[  280.221561] EXT4-fs: Cannot change data mode on remount
+[  280.265985] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  280.760271] EXT4-fs: Cannot change data mode on remount
+[  280.773636] EXT4-fs: Cannot change data mode on remount
+[  280.928080] EXT4-fs: Cannot change data mode on remount
+[  280.940995] EXT4-fs: Cannot change data mode on remount
+[  281.424875] EXT4-fs: Cannot change data mode on remount
+[  281.440718] EXT4-fs: Cannot change data mode on remount
+[  281.595098] EXT4-fs: Cannot change data mode on remount
+[  281.608697] EXT4-fs: Cannot change data mode on remount
+[  282.085230] EXT4-fs: Cannot change data mode on remount
+[  282.101374] EXT4-fs: Cannot change data mode on remount
+[  282.596572] EXT4-fs: error: could not find journal device path
+[  282.653622] EXT4-fs: Cannot specify journal on remount
+[  282.668518] EXT4-fs: Cannot specify journal on remount
+[  283.029575] EXT4-fs (vdc): failed to open journal device unknown-block(482,64) -ENXIO
+[  283.131364] EXT4-fs: Cannot specify journal on remount
+[  283.145470] EXT4-fs: Cannot specify journal on remount
+[  283.918622] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  283.932483] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  283.945498] EXT4-fs: user quota file already specified
+[  283.958288] EXT4-fs: user quota file already specified
+[  283.972022] EXT4-fs: group quota file already specified
+[  283.985249] EXT4-fs: group quota file already specified
+[  283.998476] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  284.014373] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  284.033880] EXT4-fs: Cannot change quota options when quota turned on
+[  284.048433] EXT4-fs: Cannot change quota options when quota turned on
+[  284.569214] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  284.630184] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  284.644256] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  285.199707] EXT4-fs: Cannot change quota options when quota turned on
+[  285.217258] EXT4-fs: Cannot change quota options when quota turned on
+[  285.234614] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  285.252572] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  285.267835] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  285.281910] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  285.299342] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  285.314250] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  286.735247] EXT4-fs mount: 120 callbacks suppressed
+[  288.030368] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  288.044190] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  288.112907] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  288.123923] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  288.189362] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  288.203513] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  288.750086] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  288.897310] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  289.374912] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  289.503062] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  289.633592] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  289.647511] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  290.454140] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  290.466175] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  290.553099] EXT4-fs (vdc): Test dummy encryption mode enabled
+[  290.652682] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  290.669582] EXT4-fs: Conflicting test_dummy_encryption options
+[  290.720250] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  290.904634] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  290.921399] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  291.215492] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  291.609067] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  291.621567] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  291.674166] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  291.737707] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  291.751720] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  292.052624] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  292.218195] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  292.231343] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  293.144726] run fstests ext4/054 at 2026-11-28 12:39:09
+[  299.921992] EXT4-fs error (device vdc): ext4_ext_search_right:1637: inode #1025: comm xfs_io: pblk 8491 bad header/extent: invalid extent entries - magic f30a, entries 15, max 84(84), depth 0(0)
+[  301.274626] run fstests ext4/055 at 2026-11-28 12:39:17
+[  303.166751] Quota error (device vdc): do_check_range: Getting block 6 out of range 1-5
+[  303.166754] Quota error (device vdc): qtree_read_dquot: Can't read quota structure for id 0
+[  303.166756] EXT4-fs error (device vdc): ext4_acquire_dquot:7178: comm chown: Failed to acquire dquot type 0
+[  303.169103] Quota error (device vdc): do_check_range: Getting block 6 out of range 1-5
+[  303.169106] Quota error (device vdc): qtree_read_dquot: Can't read quota structure for id 0
+[  303.169108] EXT4-fs error (device vdc): ext4_acquire_dquot:7178: comm touch: Failed to acquire dquot type 0
+[  303.176221] Quota error (device vdc): do_check_range: Getting block 6 out of range 1-5
+[  303.176225] Quota error (device vdc): qtree_read_dquot: Can't read quota structure for id 0
+[  303.176226] EXT4-fs error (device vdc): ext4_acquire_dquot:7178: comm chown: Failed to acquire dquot type 0
+[  304.958289] run fstests ext4/056 at 2026-11-28 12:39:21
+[  305.707455] EXT4-fs (vdc): Online resizing not supported with sparse_super2
+[  306.592357] run fstests ext4/057 at 2026-11-28 12:39:23
+[  309.481800] run fstests ext4/058 at 2026-11-28 12:39:26
+[  313.885693] run fstests ext4/059 at 2026-11-28 12:39:30
+[  314.525973] EXT4-fs error (device vdc): ext4_resize_begin:71: comm resize2fs: resize_inode disabled but reserved GDT blocks non-zero
+[  315.245097] run fstests ext4/060 at 2026-11-28 12:39:31
+[  316.452316] run fstests ext4/061 at 2026-11-28 12:39:33
+[  317.486362] run fstests ext4/062 at 2026-11-28 12:39:34
+[  318.293675] run fstests ext4/063 at 2026-11-28 12:39:34
+[  318.606639] EXT4-fs mount: 16 callbacks suppressed
+[  319.242811] run fstests ext4/271 at 2026-11-28 12:39:35
+[  321.389750] run fstests ext4/301 at 2026-11-28 12:39:37
+[  353.877933] run fstests ext4/302 at 2026-11-28 12:40:10
+[  388.101330] run fstests ext4/303 at 2026-11-28 12:40:44
+[  421.093472] run fstests ext4/304 at 2026-11-28 12:41:17
+[  453.247871] run fstests ext4/305 at 2026-11-28 12:41:49
+[  458.924348] run fstests ext4/306 at 2026-11-28 12:41:55
+[  462.837170] run fstests ext4/307 at 2026-11-28 12:41:59
+[  474.624203] run fstests ext4/308 at 2026-11-28 12:42:11
+[  482.452347] run fstests generic/001 at 2026-11-28 12:42:19
+[  482.951481] EXT4-fs mount: 16 callbacks suppressed
+[  488.107512] run fstests generic/002 at 2026-11-28 12:42:24
+[  490.231306] run fstests generic/003 at 2026-11-28 12:42:26
+[  502.773009] run fstests generic/004 at 2026-11-28 12:42:39
+[  504.033653] run fstests generic/005 at 2026-11-28 12:42:40
+[  505.123555] run fstests generic/006 at 2026-11-28 12:42:41
+[  506.970364] run fstests generic/007 at 2026-11-28 12:42:43
+[  508.561350] run fstests generic/008 at 2026-11-28 12:42:45
+[  510.210999] run fstests generic/009 at 2026-11-28 12:42:46
+[  513.363187] run fstests generic/010 at 2026-11-28 12:42:49
+[  513.987038] run fstests generic/011 at 2026-11-28 12:42:50
+[  515.286361] run fstests generic/012 at 2026-11-28 12:42:51
+[  516.394172] run fstests generic/013 at 2026-11-28 12:42:52
+[  521.634719] run fstests generic/014 at 2026-11-28 12:42:58
+[  522.705520] run fstests generic/015 at 2026-11-28 12:42:59
+[  523.714823] run fstests generic/016 at 2026-11-28 12:43:00
+[  524.784363] run fstests generic/017 at 2026-11-28 12:43:01
+[  547.577889] run fstests generic/018 at 2026-11-28 12:43:24
+[  549.300825] run fstests generic/020 at 2026-11-28 12:43:25
+[  555.295586] run fstests generic/021 at 2026-11-28 12:43:31
+[  556.353710] run fstests generic/022 at 2026-11-28 12:43:32
+[  557.381955] run fstests generic/023 at 2026-11-28 12:43:33
+[  558.553211] run fstests generic/024 at 2026-11-28 12:43:35
+[  559.709036] run fstests generic/025 at 2026-11-28 12:43:36
+[  560.935282] run fstests generic/026 at 2026-11-28 12:43:37
+[  561.574953] run fstests generic/027 at 2026-11-28 12:43:38
+[  568.646719] run fstests generic/028 at 2026-11-28 12:43:45
+[  574.384500] run fstests generic/029 at 2026-11-28 12:43:50
+[  575.325043] run fstests generic/030 at 2026-11-28 12:43:51
+[  576.423373] run fstests generic/031 at 2026-11-28 12:43:53
+[  577.157692] run fstests generic/032 at 2026-11-28 12:43:53
+[  577.479399] EXT4-fs mount: 7 callbacks suppressed
+[  584.643607] run fstests generic/033 at 2026-11-28 12:44:01
+[  585.570546] run fstests generic/034 at 2026-11-28 12:44:02
+[  586.642462] run fstests generic/035 at 2026-11-28 12:44:03
+[  587.402089] run fstests generic/036 at 2026-11-28 12:44:03
+[  598.287341] run fstests generic/037 at 2026-11-28 12:44:14
+[  605.623529] run fstests generic/038 at 2026-11-28 12:44:22
+[  606.415292] run fstests generic/039 at 2026-11-28 12:44:23
+[  607.640639] run fstests generic/040 at 2026-11-28 12:44:24
+[  615.669206] run fstests generic/041 at 2026-11-28 12:44:32
+[  624.974791] run fstests generic/043 at 2026-11-28 12:44:41
+[  625.284788] EXT4-fs (vdc): shut down requested (1)
+[  625.284792] Aborting journal on device vdc-8.
+[  637.582637] EXT4-fs (vdc): shut down requested (2)
+[  637.582642] Aborting journal on device vdc-8.
+[  639.894857] run fstests generic/047 at 2026-11-28 12:44:56
+[  640.253073] EXT4-fs (vdc): shut down requested (1)
+[  640.253077] Aborting journal on device vdc-8.
+[  657.781133] EXT4-fs (vdc): shut down requested (2)
+[  657.781138] Aborting journal on device vdc-8.
+[  669.715784] run fstests generic/048 at 2026-11-28 12:45:26
+[  670.173627] EXT4-fs (vdc): shut down requested (1)
+[  670.173630] Aborting journal on device vdc-8.
+[  671.241272] run fstests generic/049 at 2026-11-28 12:45:27
+[  671.772022] EXT4-fs (vdc): shut down requested (1)
+[  671.772026] Aborting journal on device vdc-8.
+[  674.596881] EXT4-fs (vdc): shut down requested (2)
+[  674.596886] Aborting journal on device vdc-8.
+[  686.183157] run fstests generic/050 at 2026-11-28 12:45:42
+[  686.747342] EXT4-fs (vdc): shut down requested (1)
+[  686.747347] Aborting journal on device vdc-8.
+[  687.078805] EXT4-fs (vdc): shut down requested (1)
+[  687.228165] Aborting journal on device vdc-8.
+[  687.253827] EXT4-fs (vdc): write access unavailable, cannot proceed (try mounting with noload)
+[  687.867206] run fstests generic/051 at 2026-11-28 12:45:44
+[  688.366401] EXT4-fs (vdc): shut down requested (1)
+[  688.366406] Aborting journal on device vdc-8.
+[  754.323761] EXT4-fs (vdc): shut down requested (2)
+[  754.323772] Aborting journal on device vdc-8.
+[  770.773577] run fstests generic/052 at 2026-11-28 12:47:07
+[  771.090422] EXT4-fs (vdc): shut down requested (1)
+[  771.090426] Aborting journal on device vdc-8.
+[  771.475063] EXT4-fs (vdc): shut down requested (1)
+[  771.481690] Aborting journal on device vdc-8.
+[  771.998381] run fstests generic/053 at 2026-11-28 12:47:08
+[  773.950842] run fstests generic/054 at 2026-11-28 12:47:10
+[  774.650982] EXT4-fs (vdc): shut down requested (1)
+[  774.650986] Aborting journal on device vdc-8.
+[  778.775802] EXT4-fs (vdc): shut down requested (1)
+[  779.163601] Aborting journal on device vdc-8.
+[  781.920667] EXT4-fs (vdc): shut down requested (1)
+[  781.925371] Aborting journal on device vdc-8.
+[  782.547743] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  782.547747] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  785.576553] EXT4-fs (vdc): shut down requested (1)
+[  785.582001] Aborting journal on device vdc-8.
+[  785.621117] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  793.147415] EXT4-fs (vdc): shut down requested (1)
+[  793.155935] Aborting journal on device vdc-8.
+[  797.751965] EXT4-fs (vdc): shut down requested (1)
+[  797.756900] Aborting journal on device vdc-8.
+[  799.595316] EXT4-fs (vdc): shut down requested (1)
+[  799.735908] Aborting journal on device vdc-8.
+[  800.829644] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  803.915374] EXT4-fs (vdc): shut down requested (1)
+[  803.919877] Aborting journal on device vdc-8.
+[  803.957929] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  808.459301] EXT4-fs (vdc): shut down requested (1)
+[  808.465108] Aborting journal on device vdc-8.
+[  813.155673] EXT4-fs (vdc): shut down requested (1)
+[  813.162111] Aborting journal on device vdc-8.
+[  819.705521] EXT4-fs (vdc): shut down requested (1)
+[  819.709862] Aborting journal on device vdc-8.
+[  820.714832] EXT4-fs (vdc): shut down requested (1)
+[  820.720442] Aborting journal on device vdc-8.
+[  821.462596] EXT4-fs (vdc): shut down requested (1)
+[  821.468361] Aborting journal on device vdc-8.
+[  822.333196] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  822.485477] EXT4-fs (vdc): shut down requested (1)
+[  822.491546] Aborting journal on device vdc-8.
+[  822.532467] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  823.165835] EXT4-fs (vdc): shut down requested (1)
+[  823.176839] Aborting journal on device vdc-8.
+[  823.873505] EXT4-fs (vdc): shut down requested (1)
+[  823.881509] Aborting journal on device vdc-8.
+[  824.607238] EXT4-fs (vdc): shut down requested (1)
+[  824.617467] Aborting journal on device vdc-8.
+[  825.135770] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  825.264209] EXT4-fs (vdc): shut down requested (1)
+[  825.269695] Aborting journal on device vdc-8.
+[  825.603447] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  826.284335] EXT4-fs (vdc): shut down requested (1)
+[  826.290254] Aborting journal on device vdc-8.
+[  826.996473] EXT4-fs (vdc): shut down requested (1)
+[  827.002955] Aborting journal on device vdc-8.
+[  827.682156] EXT4-fs (vdc): shut down requested (1)
+[  827.688186] Aborting journal on device vdc-8.
+[  828.723562] run fstests generic/055 at 2026-11-28 12:48:05
+[  829.024334] EXT4-fs (vdc): shut down requested (1)
+[  829.024339] Aborting journal on device vdc-8.
+[  829.887336] EXT4-fs (vdc): shut down requested (1)
+[  830.140666] Aborting journal on device vdc-8.
+[  831.027578] EXT4-fs (vdc): shut down requested (1)
+[  831.042060] Aborting journal on device vdc-8.
+[  831.487103] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  831.487106] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  831.931665] EXT4-fs (vdc): shut down requested (1)
+[  831.994779] Aborting journal on device vdc-8.
+[  832.054531] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  832.983988] EXT4-fs (vdc): shut down requested (1)
+[  833.163516] Aborting journal on device vdc-8.
+[  834.250870] EXT4-fs (vdc): shut down requested (1)
+[  835.523951] Aborting journal on device vdc-8.
+[  840.509972] EXT4-fs (vdc): shut down requested (1)
+[  845.138972] Aborting journal on device vdc-8.
+[  852.466891] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  853.290316] EXT4-fs (vdc): shut down requested (1)
+[  855.206020] Aborting journal on device vdc-8.
+[  855.555428] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  859.706235] EXT4-fs (vdc): shut down requested (1)
+[  861.257488] Aborting journal on device vdc-8.
+[  865.122596] EXT4-fs (vdc): shut down requested (1)
+[  867.168867] Aborting journal on device vdc-8.
+[  869.807513] EXT4-fs (vdc): shut down requested (1)
+[  869.823280] Aborting journal on device vdc-8.
+[  871.357432] run fstests generic/056 at 2026-11-28 12:48:47
+[  873.029814] run fstests generic/057 at 2026-11-28 12:48:49
+[  874.741843] run fstests generic/058 at 2026-11-28 12:48:51
+[  876.685105] run fstests generic/059 at 2026-11-28 12:48:53
+[  879.422611] run fstests generic/060 at 2026-11-28 12:48:56
+[  881.274113] run fstests generic/061 at 2026-11-28 12:48:57
+[  882.674593] run fstests generic/062 at 2026-11-28 12:48:59
+[  886.279417] run fstests generic/063 at 2026-11-28 12:49:02
+[  888.956082] run fstests generic/064 at 2026-11-28 12:49:05
+[  892.343289] run fstests generic/065 at 2026-11-28 12:49:08
+[  894.507571] run fstests generic/066 at 2026-11-28 12:49:11
+[  896.356306] run fstests generic/067 at 2026-11-28 12:49:12
+[  896.737520] EXT4-fs (loop0): unable to read superblock
+[  896.761092] XFS (vdc): Invalid superblock magic number
+[  897.907467] run fstests generic/068 at 2026-11-28 12:49:14
+[  940.691626] run fstests generic/069 at 2026-11-28 12:49:57
+[  943.355878] run fstests generic/070 at 2026-11-28 12:49:59
+[  945.421283] run fstests generic/071 at 2026-11-28 12:50:02
+[  946.342020] run fstests generic/072 at 2026-11-28 12:50:02
+[  951.164673] run fstests generic/073 at 2026-11-28 12:50:07
+[  952.218075] run fstests generic/074 at 2026-11-28 12:50:08
+[  961.938555] run fstests generic/075 at 2026-11-28 12:50:18
+[  968.445405] run fstests generic/076 at 2026-11-28 12:50:25
+[  970.878971] run fstests generic/077 at 2026-11-28 12:50:27
+[  974.847076] run fstests generic/078 at 2026-11-28 12:50:31
+[  976.092667] run fstests generic/079 at 2026-11-28 12:50:32
+[  976.927773] run fstests generic/080 at 2026-11-28 12:50:33
+[  979.682778] run fstests generic/081 at 2026-11-28 12:50:36
+[  980.347211] device-mapper: snapshots: Invalidating snapshot: Unable to allocate exception.
+[  980.347795] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1159)
+[  980.347800] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  980.347803] Buffer I/O error on device dm-3, logical block 1144
+[  980.347806] Buffer I/O error on device dm-3, logical block 1145
+[  980.347808] Buffer I/O error on device dm-3, logical block 1146
+[  980.347809] Buffer I/O error on device dm-3, logical block 1147
+[  980.347810] Buffer I/O error on device dm-3, logical block 1148
+[  980.347811] Buffer I/O error on device dm-3, logical block 1149
+[  980.347812] Buffer I/O error on device dm-3, logical block 1150
+[  980.347814] Buffer I/O error on device dm-3, logical block 1151
+[  980.347815] Buffer I/O error on device dm-3, logical block 1152
+[  980.347816] Buffer I/O error on device dm-3, logical block 1153
+[  980.377556] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1143)
+[  980.377579] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  980.379538] Buffer I/O error on dev dm-3, logical block 6, lost sync page write
+[  980.379541] JBD2: I/O error when updating journal superblock for dm-3-8.
+[  980.379542] Aborting journal on device dm-3-8.
+[  980.379548] Buffer I/O error on dev dm-3, logical block 6, lost sync page write
+[  980.379549] JBD2: I/O error when updating journal superblock for dm-3-8.
+[  980.381743] Buffer I/O error on dev dm-3, logical block 0, lost sync page write
+[  980.381745] EXT4-fs (dm-3): I/O error while writing superblock
+[  981.410018] run fstests generic/082 at 2026-11-28 12:50:37
+[  982.442811] run fstests generic/083 at 2026-11-28 12:50:39
+[  986.317836] run fstests generic/084 at 2026-11-28 12:50:42
+[  992.163826] run fstests generic/086 at 2026-11-28 12:50:48
+[  993.120374] run fstests generic/087 at 2026-11-28 12:50:49
+[  993.943550] run fstests generic/088 at 2026-11-28 12:50:50
+[  994.670804] run fstests generic/089 at 2026-11-28 12:50:51
+[ 1029.351725] run fstests generic/090 at 2026-11-28 12:51:25
+[ 1030.442503] run fstests generic/091 at 2026-11-28 12:51:27
+[ 1067.518162] run fstests generic/092 at 2026-11-28 12:52:04
+[ 1068.283198] run fstests generic/093 at 2026-11-28 12:52:04
+[ 1069.129996] run fstests generic/094 at 2026-11-28 12:52:05
+[ 1071.376457] run fstests generic/095 at 2026-11-28 12:52:07
+[ 1072.059456] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.059459] File: /vdc/file1 PID: 229039 Comm: kworker/0:0
+[ 1072.070655] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.070658] File: /vdc/file1 PID: 289140 Comm: fio
+[ 1072.072582] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.072585] File: /vdc/file2 PID: 289131 Comm: fio
+[ 1072.086413] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.086415] File: /vdc/file2 PID: 289137 Comm: fio
+[ 1072.090907] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.090908] File: /vdc/file1 PID: 289140 Comm: fio
+[ 1072.091799] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.091800] File: /vdc/file2 PID: 289092 Comm: fio
+[ 1072.091827] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.091828] File: /vdc/file2 PID: 289095 Comm: fio
+[ 1072.091867] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.091869] File: /vdc/file2 PID: 87918 Comm: kworker/1:104
+[ 1072.091905] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.091905] File: /vdc/file2 PID: 289093 Comm: fio
+[ 1072.101679] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[ 1072.101681] File: /vdc/file2 PID: 289141 Comm: fio
+[ 1074.400418] run fstests generic/096 at 2026-11-28 12:52:10
+[ 1075.198684] run fstests generic/097 at 2026-11-28 12:52:11
+[ 1076.021177] run fstests generic/098 at 2026-11-28 12:52:12
+[ 1076.898673] run fstests generic/099 at 2026-11-28 12:52:13
+[ 1077.968397] run fstests generic/100 at 2026-11-28 12:52:14
+[ 1093.342098] run fstests generic/101 at 2026-11-28 12:52:29
+[ 1094.371304] run fstests generic/102 at 2026-11-28 12:52:30
+[ 1100.213340] run fstests generic/103 at 2026-11-28 12:52:36
+[ 1101.443243] run fstests generic/104 at 2026-11-28 12:52:38
+[ 1102.450164] run fstests generic/105 at 2026-11-28 12:52:39
+[ 1103.271822] run fstests generic/106 at 2026-11-28 12:52:39
+[ 1104.338223] run fstests generic/107 at 2026-11-28 12:52:40
+[ 1105.368898] run fstests generic/108 at 2026-11-28 12:52:41
+[ 1106.105165] run fstests generic/109 at 2026-11-28 12:52:42
+[ 1107.846384] run fstests generic/112 at 2026-11-28 12:52:44
+[ 1114.488175] run fstests generic/113 at 2026-11-28 12:52:51
+[ 1120.021063] run fstests generic/114 at 2026-11-28 12:52:56
+[ 1139.666680] EXT4-fs unmount: 3 callbacks suppressed
+[ 1140.225899] run fstests generic/117 at 2026-11-28 12:53:16
+[ 1143.626121] run fstests generic/120 at 2026-11-28 12:53:20
+[ 1159.455589] run fstests generic/123 at 2026-11-28 12:53:36
+[ 1160.286286] run fstests generic/124 at 2026-11-28 12:53:36
+[ 1162.444912] run fstests generic/125 at 2026-11-28 12:53:39
+[ 1224.358016] run fstests generic/126 at 2026-11-28 12:54:40
+[ 1225.226843] run fstests generic/127 at 2026-11-28 12:54:41
+[ 1259.647701] run fstests generic/128 at 2026-11-28 12:55:16
+[ 1260.457050] run fstests generic/129 at 2026-11-28 12:55:17
+[ 1262.239869] run fstests generic/130 at 2026-11-28 12:55:18
+[ 1267.227231] run fstests generic/131 at 2026-11-28 12:55:23
+[ 1269.055079] run fstests generic/132 at 2026-11-28 12:55:25
+[ 1281.280646] run fstests generic/133 at 2026-11-28 12:55:37
+[ 1325.445114] run fstests generic/135 at 2026-11-28 12:56:22
+[ 1326.338822] run fstests generic/141 at 2026-11-28 12:56:22
+[ 1327.127406] run fstests generic/169 at 2026-11-28 12:56:23
+[ 1328.047246] run fstests generic/177 at 2026-11-28 12:56:24
+[ 1329.165767] run fstests generic/184 at 2026-11-28 12:56:25
+[ 1330.228339] run fstests generic/192 at 2026-11-28 12:56:26
+[ 1336.089113] run fstests generic/193 at 2026-11-28 12:56:32
+[ 1337.150008] run fstests generic/198 at 2026-11-28 12:56:33
+[ 1338.194124] run fstests generic/204 at 2026-11-28 12:56:34
+[ 1407.063353] run fstests generic/207 at 2026-11-28 12:57:43
+[ 1571.154530] run fstests generic/208 at 2026-11-28 13:00:27
+[ 1772.037230] run fstests generic/209 at 2026-11-28 13:03:48
+[ 1803.133334] run fstests generic/210 at 2026-11-28 13:04:19
+[ 1803.955179] run fstests generic/211 at 2026-11-28 13:04:20
+[ 1805.374877] run fstests generic/212 at 2026-11-28 13:04:21
+[ 1806.241397] run fstests generic/213 at 2026-11-28 13:04:22
+[ 1807.014223] run fstests generic/214 at 2026-11-28 13:04:23
+[ 1807.853828] run fstests generic/215 at 2026-11-28 13:04:24
+[ 1810.880948] run fstests generic/219 at 2026-11-28 13:04:27
+[ 1812.068495] run fstests generic/221 at 2026-11-28 13:04:28
+[ 1813.850129] run fstests generic/224 at 2026-11-28 13:04:30
+[ 1826.526335] run fstests generic/225 at 2026-11-28 13:04:43
+[ 1829.656013] run fstests generic/226 at 2026-11-28 13:04:46
+[ 1833.900715] run fstests generic/228 at 2026-11-28 13:04:50
+[ 1834.676523] run fstests generic/230 at 2026-11-28 13:04:51
+[ 1848.334279] run fstests generic/231 at 2026-11-28 13:05:04
+[ 1923.141321] run fstests generic/232 at 2026-11-28 13:06:19
+[ 1930.759372] run fstests generic/233 at 2026-11-28 13:06:27
+[ 1935.451087] run fstests generic/234 at 2026-11-28 13:06:32
+[ 1944.598896] run fstests generic/235 at 2026-11-28 13:06:41
+[ 1945.558629] run fstests generic/236 at 2026-11-28 13:06:42
+[ 1947.332701] run fstests generic/237 at 2026-11-28 13:06:43
+[ 1948.084408] run fstests generic/239 at 2026-11-28 13:06:44
+[ 1973.593254] run fstests generic/240 at 2026-11-28 13:07:10
+[ 1974.956869] run fstests generic/241 at 2026-11-28 13:07:11
+[ 2048.443632] run fstests generic/244 at 2026-11-28 13:08:25
+[ 2053.859343] run fstests generic/245 at 2026-11-28 13:08:30
+[ 2054.986131] run fstests generic/246 at 2026-11-28 13:08:31
+[ 2056.046515] run fstests generic/247 at 2026-11-28 13:08:32
+[ 2070.373574] run fstests generic/248 at 2026-11-28 13:08:46
+[ 2071.575247] run fstests generic/249 at 2026-11-28 13:08:48
+[ 2072.715659] run fstests generic/250 at 2026-11-28 13:08:49
+[ 2077.268741] Buffer I/O error on dev dm-0, logical block 81919, async page read
+[ 2078.434384] run fstests generic/251 at 2026-11-28 13:08:55
+[ 2146.126433] run fstests generic/251 at 2026-11-28 13:10:02
+[ 2173.541247] md5sum: page allocation failure: order:4, mode:0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[ 2173.541258] CPU: 1 UID: 0 PID: 477609 Comm: md5sum Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 PREEMPT(lazy) 
+[ 2173.541260] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[ 2173.541261] Call Trace:
+[ 2173.541274]  <TASK>
+[ 2173.541276]  dump_stack_lvl+0x4d/0x70
+[ 2173.541283]  warn_alloc.cold+0x4a/0x5e
+[ 2173.541286]  ? try_to_compact_pages+0x132/0x2c0
+[ 2173.541290]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[ 2173.541296]  __alloc_frozen_pages_noprof+0x38c/0x410
+[ 2173.541298]  alloc_pages_mpol+0xbc/0x180
+[ 2173.541301]  folio_alloc_noprof+0x45/0xb0
+[ 2173.541303]  filemap_get_pages+0x34f/0x470
+[ 2173.541307]  filemap_read+0x108/0x410
+[ 2173.541310]  vfs_read+0x296/0x360
+[ 2173.541314]  ksys_read+0x73/0xf0
+[ 2173.541317]  do_syscall_64+0x73/0x390
+[ 2173.541321]  ? clear_bhb_loop+0x40/0x90
+[ 2173.541323]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2173.541325] RIP: 0033:0x7ff98109b3a7
+[ 2173.541327] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[ 2173.541328] RSP: 002b:00007ffc8511cdb0 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
+[ 2173.541330] RAX: ffffffffffffffda RBX: 00007ff9818ca640 RCX: 00007ff98109b3a7
+[ 2173.541332] RDX: 0000000000008000 RSI: 0000564ec6af44e0 RDI: 0000000000000003
+[ 2173.541332] RBP: 00007ff9811f0030 R08: 0000000000000000 R09: 0000000000000000
+[ 2173.541333] R10: 0000000000000000 R11: 0000000000000202 R12: 0000564ec6af44e0
+[ 2173.541334] R13: 0000000000008000 R14: 00007ff9811efee0 R15: 0000000000008000
+[ 2173.541335]  </TASK>
+[ 2173.541336] Mem-Info:
+[ 2173.541337] active_anon:50 inactive_anon:14665 isolated_anon:0
+[ 2173.541337]  active_file:320277 inactive_file:1238283 isolated_file:0
+[ 2173.541337]  unevictable:0 dirty:63737 writeback:0
+[ 2173.541337]  slab_reclaimable:6627 slab_unreclaimable:10205
+[ 2173.541337]  mapped:7107 shmem:6722 pagetables:730
+[ 2173.541337]  sec_pagetables:0 bounce:0
+[ 2173.541337]  kernel_misc_reclaimable:0
+[ 2173.541337]  free:30353 free_pcp:0 free_cma:0
+[ 2173.541340] Node 0 active_anon:200kB inactive_anon:58660kB active_file:1281108kB inactive_file:4953132kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:28428kB dirty:254948kB writeback:0kB shmem:26888kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:6144kB kernel_stack:1936kB pagetables:2920kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[ 2173.541343] Node 0 DMA free:15360kB boost:0kB min:120kB low:148kB high:176kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2173.541346] lowmem_reserve[]: 0 1926 6416 6416 6416
+[ 2173.541348] Node 0 DMA32 free:33872kB boost:0kB min:15872kB low:19840kB high:23808kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:94848kB inactive_file:1841920kB unevictable:0kB writepending:113728kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2173.541351] lowmem_reserve[]: 0 0 4490 4490 4490
+[ 2173.541353] Node 0 Normal free:72180kB boost:0kB min:37000kB low:46248kB high:55496kB reserved_highatomic:0kB free_highatomic:0kB active_anon:200kB inactive_anon:58660kB active_file:1186260kB inactive_file:3111212kB unevictable:0kB writepending:141220kB zspages:0kB present:4718592kB managed:4598516kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2173.541356] lowmem_reserve[]: 0 0 0 0 0
+[ 2173.541357] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[ 2173.541363] Node 0 DMA32: 4*4kB (UME) 2*8kB (ME) 7*16kB (UME) 4*32kB (UE) 5*64kB (UME) 4*128kB (UME) 2*256kB (ME) 3*512kB (UME) 10*1024kB (UME) 0*2048kB 5*4096kB (UM) = 33872kB
+[ 2173.541371] Node 0 Normal: 2089*4kB (UME) 1622*8kB (UM) 1205*16kB (UM) 988*32kB (UM) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 72228kB
+[ 2173.541377] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[ 2173.541378] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[ 2173.541379] 1565309 total pagecache pages
+[ 2173.541379] 0 pages in swap cache
+[ 2173.541380] Free swap  = 0kB
+[ 2173.541380] Total swap = 0kB
+[ 2173.541380] 1703775 pages RAM
+[ 2173.541381] 0 pages HighMem/MovableOnly
+[ 2173.541381] 57186 pages reserved
+[ 2173.541382] Memory cgroup min protection 0kB -- low protection 0kB
+[ 2176.750769] run fstests generic/251 at 2026-11-28 13:10:33
+[ 2206.645304] warn_alloc: 9 callbacks suppressed
+[ 2206.645309] md5sum: page allocation failure: order:4, mode:0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[ 2206.645318] CPU: 0 UID: 0 PID: 481533 Comm: md5sum Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 PREEMPT(lazy) 
+[ 2206.645320] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[ 2206.645321] Call Trace:
+[ 2206.645331]  <TASK>
+[ 2206.645333]  dump_stack_lvl+0x4d/0x70
+[ 2206.645341]  warn_alloc.cold+0x4a/0x5e
+[ 2206.645345]  ? try_to_compact_pages+0x132/0x2c0
+[ 2206.645349]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[ 2206.645356]  __alloc_frozen_pages_noprof+0x38c/0x410
+[ 2206.645358]  alloc_pages_mpol+0xbc/0x180
+[ 2206.645361]  folio_alloc_noprof+0x45/0xb0
+[ 2206.645363]  filemap_get_pages+0x34f/0x470
+[ 2206.645367]  ? tracing_record_taskinfo_sched_switch.part.0+0xd0/0x1f0
+[ 2206.645370]  filemap_read+0x108/0x410
+[ 2206.645373]  vfs_read+0x296/0x360
+[ 2206.645377]  ksys_read+0x73/0xf0
+[ 2206.645380]  do_syscall_64+0x73/0x390
+[ 2206.645383]  ? clear_bhb_loop+0x40/0x90
+[ 2206.645385]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2206.645387] RIP: 0033:0x7f6de149b3a7
+[ 2206.645389] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[ 2206.645390] RSP: 002b:00007ffc8d55acc0 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
+[ 2206.645392] RAX: ffffffffffffffda RBX: 00007f6de1c54640 RCX: 00007f6de149b3a7
+[ 2206.645393] RDX: 0000000000008000 RSI: 000055c647bcf4e0 RDI: 0000000000000003
+[ 2206.645394] RBP: 00007f6de15f0030 R08: 0000000000000000 R09: 0000000000000000
+[ 2206.645394] R10: 0000000000000000 R11: 0000000000000202 R12: 000055c647bcf4e0
+[ 2206.645395] R13: 0000000000008000 R14: 00007f6de15efee0 R15: 0000000000008000
+[ 2206.645396]  </TASK>
+[ 2206.645397] Mem-Info:
+[ 2206.645398] active_anon:50 inactive_anon:14668 isolated_anon:0
+[ 2206.645398]  active_file:305823 inactive_file:1254276 isolated_file:0
+[ 2206.645398]  unevictable:0 dirty:78960 writeback:1504
+[ 2206.645398]  slab_reclaimable:6854 slab_unreclaimable:10218
+[ 2206.645398]  mapped:7557 shmem:6722 pagetables:752
+[ 2206.645398]  sec_pagetables:0 bounce:0
+[ 2206.645398]  kernel_misc_reclaimable:0
+[ 2206.645398]  free:28639 free_pcp:0 free_cma:0
+[ 2206.645402] Node 0 active_anon:200kB inactive_anon:58672kB active_file:1223292kB inactive_file:5017104kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:30228kB dirty:315840kB writeback:6016kB shmem:26888kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:6144kB kernel_stack:1936kB pagetables:3008kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[ 2206.645406] Node 0 DMA free:15360kB boost:0kB min:120kB low:148kB high:176kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2206.645409] lowmem_reserve[]: 0 1926 6416 6416 6416
+[ 2206.645411] Node 0 DMA32 free:33768kB boost:0kB min:15872kB low:19840kB high:23808kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:115776kB inactive_file:1822272kB unevictable:0kB writepending:64kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2206.645414] lowmem_reserve[]: 0 0 4490 4490 4490
+[ 2206.645415] Node 0 Normal free:65428kB boost:0kB min:37000kB low:46248kB high:55496kB reserved_highatomic:0kB free_highatomic:0kB active_anon:200kB inactive_anon:58672kB active_file:1107388kB inactive_file:3194832kB unevictable:0kB writepending:321792kB zspages:0kB present:4718592kB managed:4598516kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2206.645418] lowmem_reserve[]: 0 0 0 0 0
+[ 2206.645420] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[ 2206.645426] Node 0 DMA32: 16*4kB (UME) 3*8kB (ME) 19*16kB (UME) 11*32kB (UE) 5*64kB (UE) 5*128kB (ME) 3*256kB (ME) 1*512kB (E) 2*1024kB (ME) 0*2048kB 7*4096kB (UM) = 33704kB
+[ 2206.645433] Node 0 Normal: 1579*4kB (UM) 1033*8kB (UME) 1152*16kB (UME) 1013*32kB (UME) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 65428kB
+[ 2206.645439] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[ 2206.645441] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[ 2206.645441] 1566816 total pagecache pages
+[ 2206.645442] 0 pages in swap cache
+[ 2206.645442] Free swap  = 0kB
+[ 2206.645443] Total swap = 0kB
+[ 2206.645443] 1703775 pages RAM
+[ 2206.645443] 0 pages HighMem/MovableOnly
+[ 2206.645444] 57186 pages reserved
+[ 2206.645444] Memory cgroup min protection 0kB -- low protection 0kB
+[ 2207.739348] EXT4-fs (vdc): pa 00000000e15f3ed6: logic 200, phys. 67949, len 11
+[ 2207.739354] EXT4-fs error (device vdc): ext4_mb_release_inode_pa:5464: group 1, free 8, pa_free 7
+[ 2210.376370] run fstests generic/251 at 2026-11-28 13:11:06
+[ 2240.314162] warn_alloc: 12 callbacks suppressed
+[ 2240.314167] md5sum: page allocation failure: order:4, mode:0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[ 2240.314174] CPU: 1 UID: 0 PID: 485421 Comm: md5sum Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 PREEMPT(lazy) 
+[ 2240.314176] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[ 2240.314178] Call Trace:
+[ 2240.314186]  <TASK>
+[ 2240.314187]  dump_stack_lvl+0x4d/0x70
+[ 2240.314195]  warn_alloc.cold+0x4a/0x5e
+[ 2240.314198]  ? try_to_compact_pages+0x132/0x2c0
+[ 2240.314202]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[ 2240.314207]  __alloc_frozen_pages_noprof+0x38c/0x410
+[ 2240.314209]  alloc_pages_mpol+0xbc/0x180
+[ 2240.314212]  folio_alloc_noprof+0x45/0xb0
+[ 2240.314215]  filemap_get_pages+0x34f/0x470
+[ 2240.314220]  filemap_read+0x108/0x410
+[ 2240.314222]  vfs_read+0x296/0x360
+[ 2240.314226]  ksys_read+0x73/0xf0
+[ 2240.314229]  do_syscall_64+0x73/0x390
+[ 2240.314234]  ? clear_bhb_loop+0x40/0x90
+[ 2240.314236]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2240.314237] RIP: 0033:0x7f56ca29b3a7
+[ 2240.314239] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[ 2240.314241] RSP: 002b:00007fff658972a0 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
+[ 2240.314242] RAX: ffffffffffffffda RBX: 00007f56cab1a640 RCX: 00007f56ca29b3a7
+[ 2240.314243] RDX: 0000000000008000 RSI: 00005582bbcd94e0 RDI: 0000000000000003
+[ 2240.314244] RBP: 00007f56ca3f0030 R08: 0000000000000000 R09: 0000000000000000
+[ 2240.314245] R10: 0000000000000000 R11: 0000000000000202 R12: 00005582bbcd94e0
+[ 2240.314246] R13: 0000000000008000 R14: 00007f56ca3efee0 R15: 0000000000008000
+[ 2240.314247]  </TASK>
+[ 2240.314248] Mem-Info:
+[ 2240.314248] active_anon:50 inactive_anon:14672 isolated_anon:0
+[ 2240.314248]  active_file:315479 inactive_file:1244436 isolated_file:0
+[ 2240.314248]  unevictable:0 dirty:42570 writeback:0
+[ 2240.314248]  slab_reclaimable:7246 slab_unreclaimable:10189
+[ 2240.314248]  mapped:7381 shmem:6722 pagetables:751
+[ 2240.314248]  sec_pagetables:0 bounce:0
+[ 2240.314248]  kernel_misc_reclaimable:0
+[ 2240.314248]  free:28366 free_pcp:1 free_cma:0
+[ 2240.314252] Node 0 active_anon:200kB inactive_anon:58688kB active_file:1261916kB inactive_file:4977744kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:29524kB dirty:170280kB writeback:0kB shmem:26888kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:6144kB kernel_stack:1952kB pagetables:3004kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[ 2240.314255] Node 0 DMA free:15360kB boost:0kB min:120kB low:148kB high:176kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2240.314258] lowmem_reserve[]: 0 1926 6416 6416 6416
+[ 2240.314260] Node 0 DMA32 free:33944kB boost:0kB min:15872kB low:19840kB high:23808kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:133760kB inactive_file:1804288kB unevictable:0kB writepending:3392kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2240.314263] lowmem_reserve[]: 0 0 4490 4490 4490
+[ 2240.314264] Node 0 Normal free:64160kB boost:0kB min:37000kB low:46248kB high:55496kB reserved_highatomic:0kB free_highatomic:0kB active_anon:200kB inactive_anon:58688kB active_file:1128092kB inactive_file:3173524kB unevictable:0kB writepending:166888kB zspages:0kB present:4718592kB managed:4598516kB mlocked:0kB bounce:0kB free_pcp:4kB local_pcp:0kB free_cma:0kB
+[ 2240.314267] lowmem_reserve[]: 0 0 0 0 0
+[ 2240.314269] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[ 2240.314275] Node 0 DMA32: 16*4kB (UME) 23*8kB (ME) 20*16kB (UME) 9*32kB (UE) 3*64kB (UE) 8*128kB (UME) 2*256kB (E) 3*512kB (UME) 3*1024kB (ME) 1*2048kB (M) 6*4096kB (M) = 33816kB
+[ 2240.314283] Node 0 Normal: 1818*4kB (UME) 1146*8kB (UME) 1079*16kB (UM) 955*32kB (UME) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 64264kB
+[ 2240.314290] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[ 2240.314291] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[ 2240.314292] 1566681 total pagecache pages
+[ 2240.314293] 0 pages in swap cache
+[ 2240.314293] Free swap  = 0kB
+[ 2240.314293] Total swap = 0kB
+[ 2240.314294] 1703775 pages RAM
+[ 2240.314294] 0 pages HighMem/MovableOnly
+[ 2240.314295] 57186 pages reserved
+[ 2240.314296] Memory cgroup min protection 0kB -- low protection 0kB
+[ 2244.229119] run fstests generic/251 at 2026-11-28 13:11:40
+[ 2269.111997] md5sum: page allocation failure: order:4, mode:0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[ 2269.112008] CPU: 1 UID: 0 PID: 489531 Comm: md5sum Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 PREEMPT(lazy) 
+[ 2269.112010] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[ 2269.112012] Call Trace:
+[ 2269.112021]  <TASK>
+[ 2269.112023]  dump_stack_lvl+0x4d/0x70
+[ 2269.112030]  warn_alloc.cold+0x4a/0x5e
+[ 2269.112033]  ? try_to_compact_pages+0x132/0x2c0
+[ 2269.112037]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[ 2269.112042]  __alloc_frozen_pages_noprof+0x38c/0x410
+[ 2269.112044]  alloc_pages_mpol+0xbc/0x180
+[ 2269.112047]  folio_alloc_noprof+0x45/0xb0
+[ 2269.112049]  filemap_get_pages+0x34f/0x470
+[ 2269.112053]  filemap_read+0x108/0x410
+[ 2269.112055]  vfs_read+0x296/0x360
+[ 2269.112060]  ksys_read+0x73/0xf0
+[ 2269.112062]  do_syscall_64+0x73/0x390
+[ 2269.112066]  ? clear_bhb_loop+0x40/0x90
+[ 2269.112068]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2269.112069] RIP: 0033:0x7f26d149b3a7
+[ 2269.112071] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[ 2269.112072] RSP: 002b:00007fff90455060 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
+[ 2269.112074] RAX: ffffffffffffffda RBX: 00007f26d1cc1640 RCX: 00007f26d149b3a7
+[ 2269.112075] RDX: 0000000000008000 RSI: 000055d351fdf4e0 RDI: 0000000000000003
+[ 2269.112076] RBP: 00007f26d15f0030 R08: 0000000000000000 R09: 0000000000000000
+[ 2269.112077] R10: 0000000000000000 R11: 0000000000000202 R12: 000055d351fdf4e0
+[ 2269.112078] R13: 0000000000008000 R14: 00007f26d15efee0 R15: 0000000000008000
+[ 2269.112079]  </TASK>
+[ 2269.112080] Mem-Info:
+[ 2269.112081] active_anon:49 inactive_anon:14683 isolated_anon:0
+[ 2269.112081]  active_file:485795 inactive_file:1073783 isolated_file:0
+[ 2269.112081]  unevictable:0 dirty:16 writeback:16
+[ 2269.112081]  slab_reclaimable:6796 slab_unreclaimable:10187
+[ 2269.112081]  mapped:7527 shmem:6722 pagetables:753
+[ 2269.112081]  sec_pagetables:0 bounce:0
+[ 2269.112081]  kernel_misc_reclaimable:0
+[ 2269.112081]  free:29166 free_pcp:0 free_cma:0
+[ 2269.112084] Node 0 active_anon:196kB inactive_anon:58732kB active_file:1943180kB inactive_file:4295132kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:30108kB dirty:64kB writeback:64kB shmem:26888kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:6144kB kernel_stack:1952kB pagetables:3012kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[ 2269.112087] Node 0 DMA free:15360kB boost:0kB min:120kB low:148kB high:176kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2269.112091] lowmem_reserve[]: 0 1926 6416 6416 6416
+[ 2269.112093] Node 0 DMA32 free:33824kB boost:0kB min:15872kB low:19840kB high:23808kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:363712kB inactive_file:1573568kB unevictable:0kB writepending:64kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2269.112096] lowmem_reserve[]: 0 0 4490 4490 4490
+[ 2269.112097] Node 0 Normal free:67480kB boost:0kB min:37000kB low:46248kB high:55496kB reserved_highatomic:0kB free_highatomic:0kB active_anon:196kB inactive_anon:58732kB active_file:1579468kB inactive_file:2721628kB unevictable:0kB writepending:128kB zspages:0kB present:4718592kB managed:4598516kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2269.112100] lowmem_reserve[]: 0 0 0 0 0
+[ 2269.112102] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[ 2269.112108] Node 0 DMA32: 18*4kB (UME) 1*8kB (M) 5*16kB (UME) 2*32kB (UE) 3*64kB (UME) 5*128kB (UE) 10*256kB (ME) 43*512kB (ME) 4*1024kB (UME) 0*2048kB 1*4096kB (M) = 33824kB
+[ 2269.112115] Node 0 Normal: 1906*4kB (UME) 1418*8kB (UM) 1126*16kB (UM) 951*32kB (UM) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 67416kB
+[ 2269.112121] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[ 2269.112122] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[ 2269.112123] 1566312 total pagecache pages
+[ 2269.112124] 0 pages in swap cache
+[ 2269.112124] Free swap  = 0kB
+[ 2269.112125] Total swap = 0kB
+[ 2269.112125] 1703775 pages RAM
+[ 2269.112126] 0 pages HighMem/MovableOnly
+[ 2269.112126] 57186 pages reserved
+[ 2269.112126] Memory cgroup min protection 0kB -- low protection 0kB
+[ 2276.282153] run fstests generic/251 at 2026-11-28 13:12:12
+[ 2298.485716] warn_alloc: 5 callbacks suppressed
+[ 2298.485720] md5sum: page allocation failure: order:4, mode:0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+[ 2298.485729] CPU: 0 UID: 0 PID: 493749 Comm: md5sum Not tainted 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 PREEMPT(lazy) 
+[ 2298.485731] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[ 2298.485732] Call Trace:
+[ 2298.485744]  <TASK>
+[ 2298.485745]  dump_stack_lvl+0x4d/0x70
+[ 2298.485753]  warn_alloc.cold+0x4a/0x5e
+[ 2298.485756]  ? try_to_compact_pages+0x132/0x2c0
+[ 2298.485760]  __alloc_pages_slowpath.constprop.0+0x985/0xf40
+[ 2298.485765]  __alloc_frozen_pages_noprof+0x38c/0x410
+[ 2298.485767]  alloc_pages_mpol+0xbc/0x180
+[ 2298.485770]  folio_alloc_noprof+0x45/0xb0
+[ 2298.485773]  filemap_get_pages+0x34f/0x470
+[ 2298.485777]  filemap_read+0x108/0x410
+[ 2298.485780]  vfs_read+0x296/0x360
+[ 2298.485784]  ksys_read+0x73/0xf0
+[ 2298.485786]  do_syscall_64+0x73/0x390
+[ 2298.485791]  ? clear_bhb_loop+0x40/0x90
+[ 2298.485793]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[ 2298.485795] RIP: 0033:0x7ff5e7a9b3a7
+[ 2298.485796] Code: 48 89 fa 4c 89 df e8 78 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+[ 2298.485798] RSP: 002b:00007ffdbf612bc0 EFLAGS: 00000202 ORIG_RAX: 0000000000000000
+[ 2298.485800] RAX: ffffffffffffffda RBX: 00007ff5e82a9640 RCX: 00007ff5e7a9b3a7
+[ 2298.485801] RDX: 0000000000008000 RSI: 00005651a5eec4e0 RDI: 0000000000000003
+[ 2298.485802] RBP: 00007ff5e7bf0030 R08: 0000000000000000 R09: 0000000000000000
+[ 2298.485803] R10: 0000000000000000 R11: 0000000000000202 R12: 00005651a5eec4e0
+[ 2298.485803] R13: 0000000000008000 R14: 00007ff5e7befee0 R15: 0000000000008000
+[ 2298.485804]  </TASK>
+[ 2298.485805] Mem-Info:
+[ 2298.485806] active_anon:44 inactive_anon:14687 isolated_anon:0
+[ 2298.485806]  active_file:254579 inactive_file:1302918 isolated_file:0
+[ 2298.485806]  unevictable:0 dirty:63652 writeback:0
+[ 2298.485806]  slab_reclaimable:6866 slab_unreclaimable:10177
+[ 2298.485806]  mapped:7528 shmem:6721 pagetables:747
+[ 2298.485806]  sec_pagetables:0 bounce:0
+[ 2298.485806]  kernel_misc_reclaimable:0
+[ 2298.485806]  free:31254 free_pcp:0 free_cma:0
+[ 2298.485809] Node 0 active_anon:176kB inactive_anon:58748kB active_file:1018316kB inactive_file:5211672kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:30112kB dirty:254608kB writeback:0kB shmem:26884kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:6144kB kernel_stack:1936kB pagetables:2988kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[ 2298.485812] Node 0 DMA free:15360kB boost:0kB min:120kB low:148kB high:176kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15992kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2298.485815] lowmem_reserve[]: 0 1926 6416 6416 6416
+[ 2298.485817] Node 0 DMA32 free:33856kB boost:0kB min:15872kB low:19840kB high:23808kB reserved_highatomic:0kB free_highatomic:0kB active_anon:0kB inactive_anon:0kB active_file:141568kB inactive_file:1796608kB unevictable:0kB writepending:6528kB zspages:0kB present:2080516kB managed:1972480kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2298.485821] lowmem_reserve[]: 0 0 4490 4490 4490
+[ 2298.485822] Node 0 Normal free:75800kB boost:0kB min:37000kB low:46248kB high:55496kB reserved_highatomic:0kB free_highatomic:0kB active_anon:176kB inactive_anon:58748kB active_file:876748kB inactive_file:3415064kB unevictable:0kB writepending:248080kB zspages:0kB present:4718592kB managed:4598516kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 2298.485825] lowmem_reserve[]: 0 0 0 0 0
+[ 2298.485827] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 3*4096kB (M) = 15360kB
+[ 2298.485832] Node 0 DMA32: 18*4kB (UME) 17*8kB (ME) 23*16kB (UME) 8*32kB (UE) 6*64kB (UME) 7*128kB (UE) 4*256kB (UME) 2*512kB (ME) 3*1024kB (UME) 3*2048kB (M) 5*4096kB (M) = 33856kB
+[ 2298.485840] Node 0 Normal: 2062*4kB (UME) 1642*8kB (UM) 1255*16kB (UM) 1069*32kB (UM) 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 75672kB
+[ 2298.485846] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[ 2298.485851] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[ 2298.485852] 1564214 total pagecache pages
+[ 2298.485853] 0 pages in swap cache
+[ 2298.485853] Free swap  = 0kB
+[ 2298.485854] Total swap = 0kB
+[ 2298.488604] 1703775 pages RAM
+[ 2298.488605] 0 pages HighMem/MovableOnly
+[ 2298.488606] 57186 pages reserved
+[ 2298.488607] Memory cgroup min protection 0kB -- low protection 0kB
+Powering off.
+[ 2301.030625] reboot: Power down
+[ 2301.033464] I/O error, dev vda, sector 2908864 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+rm: cannot remove '/tmp/log.202611280734': No such file or directory
+[?7h

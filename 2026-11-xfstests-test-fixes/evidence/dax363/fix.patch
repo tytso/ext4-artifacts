@@ -1,0 +1,52 @@
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..6fa892c1d5aa 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -5733,6 +5733,25 @@ ext4_ext_shift_extents(struct inode *inode, handle_t *handle,
+ 	return ret;
+ }
+ 
++/*
++ * Collapse range and insert range do not free the block containing EOF, they
++ * only move it, so the part of that block beyond i_size must end up zeroed as
++ * after any other operation that changes i_size.  With the page cache this is
++ * a side effect of writing back the EOF folio, which both operations do before
++ * they drop the page cache.  A DAX inode has no page cache and no writeback,
++ * so whatever was stored beyond EOF through a shared mapping would stay on the
++ * media and remain visible through a mapping of the new EOF block.  Zero it
++ * explicitly.  The caller must have unmapped the EOF block already (and must
++ * hold the invalidate lock) so that it cannot be dirtied again.
++ */
++static int ext4_dax_zero_eof_before_shift(struct inode *inode)
++{
++	if (!IS_DAX(inode))
++		return 0;
++
++	return ext4_block_zero_eof(inode, inode->i_size, LLONG_MAX);
++}
++
+ /*
+  * ext4_collapse_range:
+  * This implements the fallocate's collapse range functionality for ext4
+@@ -5791,6 +5810,10 @@ static int ext4_collapse_range(struct file *file, loff_t offset, loff_t len)
+ 
+ 	truncate_pagecache(inode, start);
+ 
++	ret = ext4_dax_zero_eof_before_shift(inode);
++	if (ret)
++		return ret;
++
+ 	credits = ext4_chunk_trans_extent(inode, 0);
+ 	handle = ext4_journal_start(inode, EXT4_HT_TRUNCATE, credits);
+ 	if (IS_ERR(handle))
+@@ -5895,6 +5918,10 @@ static int ext4_insert_range(struct file *file, loff_t offset, loff_t len)
+ 
+ 	truncate_pagecache(inode, start);
+ 
++	ret = ext4_dax_zero_eof_before_shift(inode);
++	if (ret)
++		return ret;
++
+ 	credits = ext4_chunk_trans_extent(inode, 0);
+ 	handle = ext4_journal_start(inode, EXT4_HT_TRUNCATE, credits);
+ 	if (IS_ERR(handle))

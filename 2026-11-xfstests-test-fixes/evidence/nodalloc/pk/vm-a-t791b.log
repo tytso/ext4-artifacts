@@ -1,0 +1,86 @@
+spawn /tmp/ext4-triage/runvm.sh nodalloc-a /tmp/ext4-triage/nodalloc/build/arch/x86/boot/bzImage -n 2 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/t791b.sh; poweroff -f
+[?2004l[   15.326108] EXT4-fs (vdc): mounted filesystem 6186f98c-80e8-415e-b020-6ce739fcbbc2 r/w with ordered data mode. Quota mode: none.
+[   15.348665] EXT4-fs (vdc): unmounting filesystem 6186f98c-80e8-415e-b020-6ce739fcbbc2.
+[   15.418255] EXT4-fs (vdc): mounted filesystem 6186f98c-80e8-415e-b020-6ce739fcbbc2 r/w with ordered data mode. Quota mode: none.
+[   15.778696] EXT4-fs (vdc): unmounting filesystem 6186f98c-80e8-415e-b020-6ce739fcbbc2.
+[   16.360862] EXT4-fs (vdc): mounted filesystem 22723a73-336d-4898-b65d-e533ffb0d3aa r/w with ordered data mode. Quota mode: none.
+[   16.376374] EXT4-fs (vdc): unmounting filesystem 22723a73-336d-4898-b65d-e533ffb0d3aa.
+[   16.625279] EXT4-fs (vdc): mounted filesystem 22723a73-336d-4898-b65d-e533ffb0d3aa r/w with ordered data mode. Quota mode: none.
+[   16.710825] EXT4-fs (vdc): unmounting filesystem 22723a73-336d-4898-b65d-e533ffb0d3aa.
+[   17.256458] EXT4-fs (vdc): mounted filesystem 3a5cac9b-2821-4661-8220-6e1945d821b2 r/w with ordered data mode. Quota mode: none.
+[   17.269762] EXT4-fs (vdc): unmounting filesystem 3a5cac9b-2821-4661-8220-6e1945d821b2.
+[   17.658558] EXT4-fs (vdc): mounted filesystem 3a5cac9b-2821-4661-8220-6e1945d821b2 r/w with ordered data mode. Quota mode: none.
+[   17.745675] EXT4-fs (vdc): unmounting filesystem 3a5cac9b-2821-4661-8220-6e1945d821b2.
+[   18.081516] EXT4-fs (vdc): mounted filesystem 10f7e732-fe8a-4dfb-8587-56d1914fd00b r/w with ordered data mode. Quota mode: none.
+[   18.096704] EXT4-fs (vdc): unmounting filesystem 10f7e732-fe8a-4dfb-8587-56d1914fd00b.
+[   18.138760] EXT4-fs (vdc): mounted filesystem 10f7e732-fe8a-4dfb-8587-56d1914fd00b r/w with ordered data mode. Quota mode: none.
+[   18.246903] EXT4-fs (vdc): unmounting filesystem 10f7e732-fe8a-4dfb-8587-56d1914fd00b.
+[   18.715118] EXT4-fs (vdc): mounted filesystem e7816c30-0feb-42d5-bc81-692d8e9cfdff r/w with ordered data mode. Quota mode: none.
+[   18.727379] EXT4-fs (vdc): unmounting filesystem e7816c30-0feb-42d5-bc81-692d8e9cfdff.
+[   19.026063] EXT4-fs (vdc): mounted filesystem e7816c30-0feb-42d5-bc81-692d8e9cfdff r/w with ordered data mode. Quota mode: none.
+[   19.302133] EXT4-fs (vdc): unmounting filesystem e7816c30-0feb-42d5-bc81-692d8e9cfdff.
+[   19.636231] EXT4-fs (vdc): mounted filesystem 4480c755-3846-489e-a604-1859632c7e5d r/w with ordered data mode. Quota mode: none.
+[   19.651773] EXT4-fs (vdc): unmounting filesystem 4480c755-3846-489e-a604-1859632c7e5d.
+[   19.674545] EXT4-fs (vdc): mounted filesystem 4480c755-3846-489e-a604-1859632c7e5d r/w with ordered data mode. Quota mode: none.
+[   19.748518] EXT4-fs (vdc): unmounting filesystem 4480c755-3846-489e-a604-1859632c7e5d.
+[   20.044159] EXT4-fs (vdc): mounted filesystem 936d1cb9-b85b-4247-8373-001c9f0cd4cb r/w with ordered data mode. Quota mode: none.
+[   20.056009] EXT4-fs (vdc): unmounting filesystem 936d1cb9-b85b-4247-8373-001c9f0cd4cb.
+[   20.264442] EXT4-fs (vdc): mounted filesystem 936d1cb9-b85b-4247-8373-001c9f0cd4cb r/w with ordered data mode. Quota mode: none.
+[   20.344130] EXT4-fs (vdc): unmounting filesystem 936d1cb9-b85b-4247-8373-001c9f0cd4cb.
+[   20.695663] EXT4-fs (vdc): mounted filesystem 952a1884-38fb-4379-bd6f-b6e21c4e3dbd r/w with ordered data mode. Quota mode: none.
+[   20.707886] EXT4-fs (vdc): unmounting filesystem 952a1884-38fb-4379-bd6f-b6e21c4e3dbd.
+[   20.879442] EXT4-fs (vdc): mounted filesystem 952a1884-38fb-4379-bd6f-b6e21c4e3dbd r/w with ordered data mode. Quota mode: none.
+[   20.960016] EXT4-fs (vdc): unmounting filesystem 952a1884-38fb-4379-bd6f-b6e21c4e3dbd.
+Powering off.
+[   21.027376] ACPI: PM: Preparing to enter system sleep state S5
+[   21.030639] reboot: Power down
+[   21.034050] I/O error, dev vda, sector 2898976 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.038125] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362372)
+[   21.043568] Buffer I/O error on device vda, logical block 362372
+[   21.046476] I/O error, dev vda, sector 2898432 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.051310] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362304)
+[   21.056400] Buffer I/O error on device vda, logical block 362304
+[   21.061096] I/O error, dev vda, sector 2898368 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.065695] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362296)
+[   21.070450] Buffer I/O error on device vda, logical block 362296
+[   21.073322] Buffer I/O error on device vda, logical block 362297
+[   21.076020] Buffer I/O error on device vda, logical block 362298
+[   21.078725] Buffer I/O error on device vda, logical block 362299
+[   21.081632] Buffer I/O error on device vda, logical block 362300
+[   21.084686] Buffer I/O error on device vda, logical block 362301
+[   21.088587] I/O error, dev vda, sector 2898120 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.093543] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362265)
+[   21.098792] Buffer I/O error on device vda, logical block 362265
+[   21.101487] I/O error, dev vda, sector 2898016 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.105481] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362252)
+[   21.110140] Buffer I/O error on device vda, logical block 362252
+[   21.112853] I/O error, dev vda, sector 2897864 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.117179] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362233)
+[   21.122735] I/O error, dev vda, sector 2897800 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.127292] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362225)
+[   21.132257] I/O error, dev vda, sector 2897696 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.136377] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362212)
+[   21.141705] I/O error, dev vda, sector 2897472 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.145754] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362184)
+[   21.150537] I/O error, dev vda, sector 2897384 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.154492] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362173)
+[?7h

@@ -1,0 +1,218 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/eof1k/vm-f2a/vtmp --kernel /tmp/ext4-triage/eof1k/bzImage.fix2-dmdelay -r 7680 -c ext4/1k -C 10 generic/363"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/1k"
+FSTESTSET: "generic/363"
+FSTESTEXC: ""
+FSTESTOPT: "count 10 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7439.98"
+               total        used        free      shared  buff/cache   available
+Mem:            7439         298        7205           0         142        7141
+Swap:              0           0           0
+BEGIN TEST 1k (1 test): Ext4 1k block Sat Nov 28 12:00:49 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 1024
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363         [12:00:54][   17.780941] run fstests generic/363 at 2026-11-28 12:00:54
+ [12:03:46] 172s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  172s ...  [12:03:49][  193.526661] run fstests generic/363 at 2026-11-28 12:03:49
+ [12:06:04] 135s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  135s ...  [12:06:08][  332.113155] run fstests generic/363 at 2026-11-28 12:06:08
+ [12:08:39] 151s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  151s ...  [12:08:42][  486.133611] run fstests generic/363 at 2026-11-28 12:08:42
+ [12:10:10] 88s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  88s ...  [12:10:13][  576.986045] run fstests generic/363 at 2026-11-28 12:10:13
+[  629.663642] EXT4-fs warning (device vdd): ext4_convert_unwritten_extents:5272: inode #1025: block 255: len 1: ext4_map_blocks returned 0
+[  629.663651] EXT4-fs (vdd): failed to convert unwritten extents to written extents -- potential data loss!  (inode 1025, error -22)
+[failed, exit status 1] [12:11:06]- output mismatch (see /results/ext4/results-1k/generic/363.out.bad)
+    --- tests/generic/363.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-1k/generic/363.out.bad	2026-11-28 12:11:06.308655210 +0000
+    @@ -1,2 +1,10008 @@
+     QA output created by 363
+     fsx -q -S 0 -e 1 -N 100000
+    +insert range: 0x3c00 to 0x5000
+    +do_insert_range: fallocate: Input/output error
+    +LOG DUMP (90855 total operations):
+    +90856(232 mod 256): MAPWRITE 0x2e617 thru 0x2f362	(0xd4c bytes)
+    +90857(233 mod 256): SKIPPED (no operation)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/363.out /results/ext4/results-1k/generic/363.out.bad'  to see the entire diff)
+Ran: generic/363
+Failures: generic/363
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  88s ...  [12:11:10][  634.209797] run fstests generic/363 at 2026-11-28 12:11:10
+ [12:12:33] 83s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  83s ...  [12:12:35][  719.452918] run fstests generic/363 at 2026-11-28 12:12:35
+ [12:13:28] 53s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  53s ...  [12:13:31][  774.925630] run fstests generic/363 at 2026-11-28 12:13:31
+ [12:14:32] 61s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  61s ...  [12:14:35][  838.790302] run fstests generic/363 at 2026-11-28 12:14:35
+ [12:15:39] 64s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026
+MKFS_OPTIONS  -- -F -q -b 1024 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/363  64s ...  [12:15:42][  906.366691] run fstests generic/363 at 2026-11-28 12:15:42
+ [12:16:33] 51s
+Ran: generic/363
+Passed all 1 tests
+Xunit report: /results/ext4/results-1k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7439         283        7276           0          31        7156
+Swap:              0           0           0
+END TEST: Ext4 1k block Sat Nov 28 12:16:34 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #7 SMP PREEMPT_DYNAMIC Sat Nov 28 06:59:46 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/eof1k/vm-f2a/vtmp --kernel /tmp/ext4-triage/eof1k/bzImage.fix2-dmdelay -r 7680 -c ext4/1k -C 10 generic/363
+CPUS:      2
+MEM:       7439.98
+
+ext4/1k: 10 tests, 1 failures, 911 seconds
+  generic/363  Pass     172s
+  generic/363  Pass     135s
+  generic/363  Pass     151s
+  generic/363  Pass     88s
+  generic/363  Failed   53s
+  generic/363  Pass     83s
+  generic/363  Pass     53s
+  generic/363  Pass     61s
+  generic/363  Pass     64s
+  generic/363  Pass     51s
+Totals: 10 tests, 0 skipped, 1 failures, 0 errors, 911s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/1k
+FSTESTSET: generic/363
+FSTESTOPT: count 10 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[  958.656550] reboot: Power down
+[  958.657378] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  958.657382] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  958.657385] Buffer I/O error on device vda, logical block 362073
+[  958.657387] Buffer I/O error on device vda, logical block 362074
+[  958.657387] Buffer I/O error on device vda, logical block 362075
+[  958.657388] Buffer I/O error on device vda, logical block 362076
+[  958.657388] Buffer I/O error on device vda, logical block 362077
+[  958.657389] Buffer I/O error on device vda, logical block 362078
+[  958.657390] Buffer I/O error on device vda, logical block 362079
+[  958.657390] Buffer I/O error on device vda, logical block 362080
+[  958.657390] Buffer I/O error on device vda, logical block 362081
+[  958.657391] Buffer I/O error on device vda, logical block 362082
+[  958.657417] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  958.657419] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+[  958.657497] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  958.657499] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  958.657525] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  958.657527] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+[  958.660522] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  958.660527] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  958.660558] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  958.660560] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+rm: cannot remove '/tmp/log.202611280700': No such file or directory
+[?7h

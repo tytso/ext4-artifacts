@@ -1,0 +1,156 @@
+Subject: [PATCH 1/3] e2fsck: reread the superblock and group descriptors before fast commit replay
+
+The regular journal replay writes the journalled blocks straight to the
+device.  If one of them is the superblock or a group descriptor block,
+the copies which libext2fs read when the file system was opened are
+stale by the time the fast commit replay starts.
+
+The fast commit replay calls ext2fs_flush() when it starts and when it
+finishes.  That writes the stale group descriptors back, and
+write_primary_superblock() only writes the 16-bit words of the
+superblock that differ from fs->orig_super.  The superblock on disk then
+has the fields which the journal replay changed, the fields which e2fsck
+changed, and a checksum that was calculated over the stale copy:
+
+  /dev/vdc: recovering journal
+  e2fsck: Superblock checksum does not match superblock while trying to
+          re-open /dev/vdc
+
+The kernel journals the superblock when it records s_last_mounted on the
+first open for writing after a mount (ext4_sample_last_mounted()), so
+this happens whenever a file system crashes with a fast commit to
+replay and before that first transaction has been checkpointed.
+
+Reproducer: mkfs.ext4 -O fast_commit, mount, create a file and write to
+it, fsync() the root directory (full commit), write to the file again,
+fsync() the file (fast commit), cut the power, e2fsck -E journal_only.
+This is also what makes xfstests generic/757 fail on ext4 with
+fast_commit.
+
+Reread the primary superblock and the group descriptors before the fast
+commit replay starts to use them.  A replayed resize, which changes the
+geometry that the ext2_filsys was set up for, is not handled; it fails
+the replay.
+---
+diff --git a/e2fsck/journal.c b/e2fsck/journal.c
+index b906b201..87c35926 100644
+--- a/e2fsck/journal.c
++++ b/e2fsck/journal.c
+@@ -1097,6 +1109,104 @@ static int ext4_fc_handle_del_range(e2fsck_t ctx, struct ext4_fc_tl *tl,
+ 		&ctx->fc_replay_state.fc_extent_list, &extent);
+ }
+ 
++/*
++ * The regular journal replay writes the journalled blocks straight to the
++ * device.  If one of them was the superblock or a group descriptor block
++ * (the kernel journals the superblock when it records s_last_mounted or
++ * updates the orphan list, for example), the copies which libext2fs read
++ * when the file system was opened are now stale.  Fast commit replay calls
++ * ext2fs_flush(), which would write the stale group descriptors back, and
++ * which only writes the superblock fields that differ from fs->orig_super;
++ * the result is a superblock that mixes the replayed fields with a checksum
++ * calculated over the stale copy.  So reread the primary superblock and the
++ * group descriptors before fast commit replay starts to use them.
++ */
++static errcode_t ext4_fc_reload_sb_and_gdt(ext2_filsys fs)
++{
++	struct ext2_super_block *sb;
++	blk64_t blk;
++	unsigned long i, first_meta_bg;
++	errcode_t retval;
++	char *buf, *dest;
++#ifdef WORDS_BIGENDIAN
++	dgrp_t group;
++#endif
++
++	/* Nothing to do if we are running off a backup superblock */
++	if (!fs->orig_super)
++		return 0;
++
++	retval = ext2fs_get_mem(fs->blocksize, &buf);
++	if (retval)
++		return retval;
++	retval = io_channel_read_blk64(fs->io, SUPERBLOCK_OFFSET / fs->blocksize,
++				       1, buf);
++	if (retval)
++		goto out;
++	sb = (struct ext2_super_block *)(buf +
++					 SUPERBLOCK_OFFSET % fs->blocksize);
++	if (!ext2fs_superblock_csum_verify(fs, sb)) {
++		retval = EXT2_ET_SB_CSUM_INVALID;
++		goto out;
++	}
++	memcpy(fs->orig_super, sb, SUPERBLOCK_SIZE);
++#ifdef WORDS_BIGENDIAN
++	ext2fs_swap_super(sb);
++#endif
++	/*
++	 * The in-memory layout of the ext2_filsys depends on the geometry of
++	 * the file system; we cannot cope with a replayed resize here.
++	 */
++	if (sb->s_magic != EXT2_SUPER_MAGIC ||
++	    ext2fs_blocks_count(sb) != ext2fs_blocks_count(fs->super) ||
++	    sb->s_inodes_count != fs->super->s_inodes_count ||
++	    sb->s_log_block_size != fs->super->s_log_block_size ||
++	    sb->s_blocks_per_group != fs->super->s_blocks_per_group ||
++	    sb->s_inodes_per_group != fs->super->s_inodes_per_group ||
++	    sb->s_first_meta_bg != fs->super->s_first_meta_bg ||
++	    EXT2_DESC_SIZE(sb) != EXT2_DESC_SIZE(fs->super) ||
++	    ext2fs_has_feature_meta_bg(sb) !=
++	    ext2fs_has_feature_meta_bg(fs->super)) {
++		retval = EXT2_ET_CORRUPT_SUPERBLOCK;
++		goto out;
++	}
++	memcpy(fs->super, sb, SUPERBLOCK_SIZE);
++
++	if (!fs->group_desc)
++		goto out;
++	dest = (char *) fs->group_desc;
++	if (ext2fs_has_feature_meta_bg(fs->super)) {
++		first_meta_bg = fs->super->s_first_meta_bg;
++		if (first_meta_bg > fs->desc_blocks)
++			first_meta_bg = fs->desc_blocks;
++	} else
++		first_meta_bg = fs->desc_blocks;
++	if (first_meta_bg) {
++		retval = io_channel_read_blk64(fs->io,
++				SUPERBLOCK_OFFSET / fs->blocksize + 1,
++				first_meta_bg, dest);
++		if (retval)
++			goto out;
++		dest += fs->blocksize * first_meta_bg;
++	}
++	for (i = first_meta_bg; i < fs->desc_blocks; i++) {
++		blk = ext2fs_descriptor_block_loc2(fs,
++				fs->super->s_first_data_block, i);
++		retval = io_channel_read_blk64(fs->io, blk, 1, dest);
++		if (retval)
++			goto out;
++		dest += fs->blocksize;
++	}
++#ifdef WORDS_BIGENDIAN
++	for (group = 0; group < fs->group_desc_count; group++)
++		ext2fs_swap_group_desc2(fs, ext2fs_group_desc(fs,
++						fs->group_desc, group));
++#endif
++out:
++	ext2fs_free_mem(&buf);
++	return retval;
++}
++
+ /*
+  * Main recovery path entry point. This function returns JBD2_FC_REPLAY_CONTINUE
+  * to indicate that it is expecting more fast commit blocks. It returns
+@@ -1127,6 +1237,12 @@ static int ext4_fc_replay(journal_t *journal, struct buffer_head *bh,
+ 	if (state->fc_current_pass != pass) {
+ 		/* Starting replay phase */
+ 		state->fc_current_pass = pass;
++		ret = errcode_to_errno(ext4_fc_reload_sb_and_gdt(ctx->fs));
++		if (ret) {
++			jbd_debug(1, "Error %d while rereading superblock\n",
++				  ret);
++			return ret;
++		}
+ 		/* We will reset checksums */
+ 		ctx->fs->flags |= EXT2_FLAG_IGNORE_CSUM_ERRORS;
+ 		ret = errcode_to_errno(ext2fs_read_bitmaps(ctx->fs));

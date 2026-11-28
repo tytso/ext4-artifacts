@@ -1,0 +1,55 @@
+EXPERIMENT ONLY - not a proposed patch.
+
+ext4: wait for the other fast commit blocks before submitting the tail
+
+Used to check side finding A in findings.md: with this change the
+dm-log-writes log shows the non-tail fast commit blocks before the
+FLUSH|FUA of the tail.  It does not make generic/455 pass.  It waits
+under ext4_fc_lock() and pokes at journal->j_fc_wbuf from ext4; a real
+fix would want a jbd2 helper.
+---
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f..3f5cf49abbb7 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -760,6 +761,23 @@ static u8 *ext4_fc_reserve_space(struct super_block *sb, int len, u32 *crc)
+ 	return sbi->s_fc_bh->b_data;
+ }
+ 
++/*
++ * Wait for the fast commit blocks which have been submitted for the current
++ * fast commit.  The last buffer in j_fc_wbuf is the block which is being
++ * filled, and which has not been submitted yet; the buffers of earlier fast
++ * commits have already been released by jbd2_fc_wait_bufs().
++ */
++static void ext4_fc_wait_submitted_bufs(struct super_block *sb)
++{
++	journal_t *journal = EXT4_SB(sb)->s_journal;
++	int i;
++
++	if (!journal->j_fc_wbuf)
++		return;
++	for (i = journal->j_fc_off - 2; i >= 0 && journal->j_fc_wbuf[i]; i--)
++		wait_on_buffer(journal->j_fc_wbuf[i]);
++}
++
+ /*
+  * Complete a fast commit by writing tail tag.
+  *
+@@ -802,6 +820,16 @@ static int ext4_fc_write_tail(struct super_block *sb, u32 crc)
+ 	dst += sizeof(tail.fc_crc);
+ 	memset(dst, 0, bsize - off); /* Don't leak uninitialized memory. */
+ 
++	/*
++	 * The cache flush that is sent before the tail block only covers the
++	 * writes which have completed by then.  So wait for the other blocks
++	 * of this fast commit before submitting the tail, like jbd2 waits for
++	 * the journal blocks before it submits the commit block.  Otherwise
++	 * fsync() can return while one of these blocks is still in the
++	 * volatile write cache of the device.
++	 */
++	ext4_fc_wait_submitted_bufs(sb);
++
+ 	ext4_fc_submit_bh(sb, true);
+ 
+ 	return 0;

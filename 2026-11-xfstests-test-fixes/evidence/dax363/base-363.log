@@ -1,0 +1,187 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-a/vtmp --kernel /tmp/ext4-triage/bzImage -c ext4/dax -C 5 generic/363"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/dax"
+FSTESTSET: "generic/363"
+FSTESTEXC: ""
+FSTESTOPT: "count 5 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "4"
+MEM: "12971.6"
+               total        used        free      shared  buff/cache   available
+Mem:           12971         574       12482           0         143       12397
+Swap:              0           0           0
+BEGIN TEST dax (1 test): Ext4 using DAX Sat Nov 28 11:18:10 UTC 2026
+DEVICE: /dev/pmem0
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,dax
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363         [11:18:12][    8.344458] run fstests generic/363 at 2026-11-28 11:18:12
+[failed, exit status 1] [11:18:13]- output mismatch (see /results/ext4/results-dax/generic/363.out.bad)
+    --- tests/generic/363.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-dax/generic/363.out.bad	2026-11-28 11:18:13.342179073 +0000
+    @@ -1,2 +1,346 @@
+     QA output created by 363
+     fsx -q -S 0 -e 1 -N 100000
+    +Mapped Read: non-zero data past EOF (0x3fc6c) page offset 0xc6d is 0x1a47
+    +LOG DUMP (339 total operations):
+    +1(  1 mod 256): SKIPPED (no operation)
+    +2(  2 mod 256): SKIPPED (no operation)
+    +3(  3 mod 256): WRITE    0x10220 thru 0x17d15	(0x7af6 bytes) HOLE
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/363.out /results/ext4/results-dax/generic/363.out.bad'  to see the entire diff)
+Ran: generic/363
+Failures: generic/363
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363         [11:18:16][   11.714538] run fstests generic/363 at 2026-11-28 11:18:16
+[failed, exit status 1] [11:18:16]- output mismatch (see /results/ext4/results-dax/generic/363.out.bad)
+    --- tests/generic/363.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-dax/generic/363.out.bad	2026-11-28 11:18:16.937758455 +0000
+    @@ -1,2 +1,804 @@
+     QA output created by 363
+     fsx -q -S 0 -e 1 -N 100000
+    +Mapped Read: non-zero data past EOF (0x3eea8) page offset 0xea9 is 0x4518
+    +LOG DUMP (797 total operations):
+    +1(  1 mod 256): SKIPPED (no operation)
+    +2(  2 mod 256): FALLOC   0x5c0f thru 0x14a0b	(0xedfc bytes) PAST_EOF
+    +3(  3 mod 256): SKIPPED (no operation)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/363.out /results/ext4/results-dax/generic/363.out.bad'  to see the entire diff)
+Ran: generic/363
+Failures: generic/363
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363         [11:18:19][   15.097575] run fstests generic/363 at 2026-11-28 11:18:19
+[failed, exit status 1] [11:18:20]- output mismatch (see /results/ext4/results-dax/generic/363.out.bad)
+    --- tests/generic/363.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-dax/generic/363.out.bad	2026-11-28 11:18:20.011430313 +0000
+    @@ -1,2 +1,299 @@
+     QA output created by 363
+     fsx -q -S 0 -e 1 -N 100000
+    +Mapped Read: non-zero data past EOF (0x3b80f) page offset 0x810 is 0x1fa4
+    +LOG DUMP (292 total operations):
+    +1(  1 mod 256): SKIPPED (no operation)
+    +2(  2 mod 256): SKIPPED (no operation)
+    +3(  3 mod 256): SKIPPED (no operation)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/363.out /results/ext4/results-dax/generic/363.out.bad'  to see the entire diff)
+Ran: generic/363
+Failures: generic/363
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363         [11:18:22][   18.102585] run fstests generic/363 at 2026-11-28 11:18:22
+[failed, exit status 1] [11:18:22]- output mismatch (see /results/ext4/results-dax/generic/363.out.bad)
+    --- tests/generic/363.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-dax/generic/363.out.bad	2026-11-28 11:18:22.978729669 +0000
+    @@ -1,2 +1,89 @@
+     QA output created by 363
+     fsx -q -S 0 -e 1 -N 100000
+    +Mapped Read: non-zero data past EOF (0x1356b) page offset 0x56c is 0x4af1
+    +LOG DUMP (82 total operations):
+    +1(  1 mod 256): FALLOC   0x162d3 thru 0x1b9c1	(0x56ee bytes) EXTENDING
+    +2(  2 mod 256): WRITE    0x1ce6c thru 0x1ec69	(0x1dfe bytes) HOLE
+    +3(  3 mod 256): MAPREAD  0x1a5dc thru 0x1ec69	(0x468e bytes)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/363.out /results/ext4/results-dax/generic/363.out.bad'  to see the entire diff)
+Ran: generic/363
+Failures: generic/363
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+generic/363         [11:18:25][   21.298673] run fstests generic/363 at 2026-11-28 11:18:25
+[failed, exit status 1] [11:18:26]- output mismatch (see /results/ext4/results-dax/generic/363.out.bad)
+    --- tests/generic/363.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-dax/generic/363.out.bad	2026-11-28 11:18:26.237232179 +0000
+    @@ -1,2 +1,294 @@
+     QA output created by 363
+     fsx -q -S 0 -e 1 -N 100000
+    +Mapped Read: non-zero data past EOF (0x3fb70) page offset 0xb71 is 0x4d1c
+    +LOG DUMP (287 total operations):
+    +1(  1 mod 256): WRITE    0x25971 thru 0x2d253	(0x78e3 bytes) HOLE
+    +2(  2 mod 256): SKIPPED (no operation)
+    +3(  3 mod 256): SKIPPED (no operation)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/363.out /results/ext4/results-dax/generic/363.out.bad'  to see the entire diff)
+Ran: generic/363
+Failures: generic/363
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:           12971         606       12506           0          31       12365
+Swap:              0           0           0
+END TEST: Ext4 using DAX Sat Nov 28 11:18:27 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-a/vtmp --kernel /tmp/ext4-triage/bzImage -c ext4/dax -C 5 generic/363
+CPUS:      4
+MEM:       12971.6
+
+ext4/dax: 5 tests, 5 failures, 3 seconds
+  generic/363  Failed   1s
+  generic/363  Failed   0s
+  generic/363  Failed   1s
+  generic/363  Failed   0s
+  generic/363  Failed   1s
+Totals: 5 tests, 0 skipped, 5 failures, 0 errors, 3s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/dax
+FSTESTSET: generic/363
+FSTESTOPT: count 5 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[   23.040213] reboot: Power down
+[   23.045443] I/O error, dev vda, sector 2899048 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+rm: cannot remove '/tmp/log.202611280618': No such file or directory
+[?7h

@@ -1,0 +1,16 @@
++ cd /root/xfstests
++ cp tests/generic/791 /vtmp/791.orig
++ FSTESTCFG=ext4/64k
++ FSTESTSET=generic/791
++ /root/runtests.sh
++ cp /results/ext4/results-64k/generic/791.out.bad /vtmp/791.out.bad.before
++ cp /results/ext4/results-64k/generic/791.full /vtmp/791.full.before
++ sed -i -e 's|^\$XFS_IO_PROG -c "pwrite -S 0x58 0 \$((4 \* file_blksz))" -c fsync \$victim|$XFS_IO_PROG -c "pwrite -b $file_blksz -S 0x58 0 $((4 * file_blksz))" -c fsync $victim|' tests/generic/791
++ diff -u /vtmp/791.orig tests/generic/791
++ FSTESTCFG='ext4/64k ext4/4k ext4/1k'
++ FSTESTSET=generic/791
++ /root/runtests.sh
++ ls -R /results/ext4
++ grep -E '791|results-'
++ echo DONE
+DONE

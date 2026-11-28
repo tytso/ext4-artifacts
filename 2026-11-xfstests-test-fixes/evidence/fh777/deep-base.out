@@ -1,0 +1,20 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a
+------------------N--- /mnt/t/d1
+------------------N--- /mnt/t/d1/d2
+------------------N--- /mnt/t/d1/d2/d3
+------------------N--- /mnt/t/d1/d2/d3/d4
+------------------N--- /mnt/t/x
+------------------N--- /mnt/t/x/y
+--- after cycle mount (expect the original paths)
+handle of /mnt/t/d1/d2/d3/d4: open_by_handle_at failed: ESTALE
+handle of /mnt/t/d1/d2/d3: open_by_handle_at failed: ESTALE
+handle of /mnt/t/d1/d2: open_by_handle_at failed: ESTALE
+handle of /mnt/t/d1: open_by_handle_at failed: ESTALE
+--- after mv d1/d2/d3 x/y/d3 + cycle mount (expect x/y/d3/d4, x/y/d3, d1/d2, d1)
+handle of /mnt/t/d1/d2/d3/d4: open_by_handle_at failed: ESTALE
+handle of /mnt/t/d1/d2/d3: open_by_handle_at failed: ESTALE
+handle of /mnt/t/d1/d2: open_by_handle_at failed: ESTALE
+handle of /mnt/t/d1: open_by_handle_at failed: ESTALE
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/vdc: 19/327680 files (0.0% non-contiguous), 42653/1310720 blocks

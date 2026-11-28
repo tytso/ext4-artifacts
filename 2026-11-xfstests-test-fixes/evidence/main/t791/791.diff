@@ -1,0 +1,20 @@
+--- /vtmp/791.orig	2026-11-28 11:07:15.240235480 +0000
++++ tests/generic/791	2026-11-28 11:07:53.549249612 +0000
+@@ -155,7 +155,7 @@
+ 
+ # See if buffered writes pick it up
+ echo "Try buffered write"
+-$XFS_IO_PROG -c "pwrite -S 0x58 0 $((4 * file_blksz))" -c fsync $victim >> $seqres.full
++$XFS_IO_PROG -c "pwrite -b $file_blksz -S 0x58 0 $((4 * file_blksz))" -c fsync $victim >> $seqres.full
+ 
+ # Now mark the bad range good so that unmount won't fail due to IO errors.
+ echo "Fix device"
+@@ -201,7 +201,7 @@
+ 
+ # See if buffered writes pick it up
+ echo "Try buffered write again"
+-$XFS_IO_PROG -c "pwrite -S 0x58 0 $((4 * file_blksz))" -c fsync $victim >> $seqres.full
++$XFS_IO_PROG -c "pwrite -b $file_blksz -S 0x58 0 $((4 * file_blksz))" -c fsync $victim >> $seqres.full
+ 
+ # Unmount fs and kill fsnotify, then wait for it to finish
+ echo "Kill fsnotify again"

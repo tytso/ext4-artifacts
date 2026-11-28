@@ -1,0 +1,18 @@
+#!/usr/bin/expect -f
+# usage: shell.exp <vm-name> <timeout-seconds> [extra kvm-xfstests args...]
+set vm [lindex $argv 0]
+set timeout [lindex $argv 1]
+set extra [lrange $argv 2 end]
+set S ./scratch
+spawn {*}[concat [list $S/runvm.sh $vm /tmp/ext4-triage/bzImage] $extra [list -o "oops=panic panic=-1" shell]]
+expect {
+  "\x1b\[6n"          { send "\x1b\[24;80R"; exp_continue }
+  "root@kvm-xfstests" { send "/vtmp/run.sh; poweroff -f\r" }
+  "Kernel panic"      { send "\x01x"; exit 2 }
+  timeout             { send "\x01x"; exit 3 }
+}
+expect {
+  eof                 { exit 0 }
+  "Kernel panic"      { send "\x01x"; exit 2 }
+  timeout             { send "\x01x"; exit 3 }
+}

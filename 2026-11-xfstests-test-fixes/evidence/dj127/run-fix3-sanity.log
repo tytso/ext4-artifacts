@@ -1,0 +1,1008 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM...
+c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/dj127/vm-fix3/vtmp --kernel /tmp/ext4-triage/dj127/bzImage-fix --cache unsafe -r 7680 -c ext4/data_journal generic/013 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/039 generic/075 generic/091 generic/092 generic/112 generic/130 generic/263 generic/469 generic/475 generic/483 generic/547 generic/552 ext4/307"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #1 SMP PREEMPT_DYNAMIC Sat Nov 28 00:00:00 UTC 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/data_journal"
+FSTESTSET: "generic/013 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/039 generic/075 generic/091 generic/092 generic/112 generic/130 generic/263 generic/469 generic/475 generic/483 generic/547 generic/552 ext4/307"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7439.99"
+               total        used        free      shared  buff/cache   available
+Mem:            7439         302        7201           0         142        7137
+Swap:              0           0           0
+[   10.363461] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   10.363465] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   10.830643] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   10.966860] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   11.337621] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   11.629126] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   11.744786] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+BEGIN TEST data_journal (20 tests): Ext4 4k block w/data=journal Sat Nov 28 11:50:34 UTC 2026
+DEVICE: /dev/vdb
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,data=journal
+[   12.259594] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #1 SMP PREEMPT_DYNAMIC Sat Nov 28 00:00:00 UTC 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+[   13.241883] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   13.508205] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ext4/307            [11:50:36][   14.064021] run fstests ext4/307 at 2026-11-28 11:50:36
+[   14.361829] EXT4-fs (vdb): Online defrag not supported with data journaling
+ [11:50:37] [not run]
+	ext4/307 -- ext4 test filesystem doesn't support online defrag
+generic/013         [11:50:38][   15.285448] run fstests generic/013 at 2026-11-28 11:50:38
+[   15.619016] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   15.619021] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   16.280110] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   24.414447] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   24.844332] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   25.223669] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:50:48] 10s
+generic/029         [11:50:48][   25.934043] run fstests generic/029 at 2026-11-28 11:50:48
+[   26.423530] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   26.423535] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   26.606523] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   26.784430] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   26.870884] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   27.053499] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:50:50] 2s
+generic/030         [11:50:50][   27.725400] run fstests generic/030 at 2026-11-28 11:50:50
+[   27.994237] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   27.994241] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   28.150845] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   28.250240] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   28.383053] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   28.524801] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   28.727436] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:50:51] 1s
+generic/031         [11:50:52][   29.375788] run fstests generic/031 at 2026-11-28 11:50:52
+[   29.623784] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   29.623789] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   29.892156] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   29.956445] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   30.076078] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:50:52] 0s
+generic/032         [11:50:53][   30.704733] run fstests generic/032 at 2026-11-28 11:50:53
+[   30.923540] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   30.923545] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   31.132364] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   45.077682] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   45.261590] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:51:08] 15s
+generic/033         [11:51:08][   45.966272] run fstests generic/033 at 2026-11-28 11:51:08
+[   46.205382] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   46.205386] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   46.461089] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   46.610214] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   46.957561] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:51:09] 1s
+generic/034         [11:51:10][   47.609446] run fstests generic/034 at 2026-11-28 11:51:10
+[   48.167179] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   48.167184] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   48.625040] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   48.837834] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:51:11] 1s
+generic/039         [11:51:12][   49.955884] run fstests generic/039 at 2026-11-28 11:51:12
+[   50.253922] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   50.253932] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   50.502694] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   50.779262] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:51:13] 1s
+generic/075         [11:51:14][   51.759502] run fstests generic/075 at 2026-11-28 11:51:14
+[   51.966853] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   51.966858] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   52.172567] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   52.770288] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   53.488852] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   60.742709] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   68.189364] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   68.495403] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:51:31] 17s
+generic/091         [11:51:32][   69.266880] run fstests generic/091 at 2026-11-28 11:51:32
+ [11:51:32] [not run]
+	generic/091 -- ext4 data journaling doesn't support O_DIRECT
+generic/092         [11:51:33][   70.307101] run fstests generic/092 at 2026-11-28 11:51:33
+[   71.071528] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   71.071533] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:51:33] 1s
+generic/112         [11:51:34][   71.751529] run fstests generic/112 at 2026-11-28 11:51:34
+[   72.237476] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   72.237479] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   72.893547] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   73.514590] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   80.641255] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   87.579734] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   87.719869] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:51:50] 16s
+generic/130         [11:51:51][   88.329716] run fstests generic/130 at 2026-11-28 11:51:51
+ [11:51:51] [not run]
+	generic/130 -- ext4 data journaling doesn't support O_DIRECT
+generic/263         [11:51:51][   89.196363] run fstests generic/263 at 2026-11-28 11:51:51
+ [11:51:52] [not run]
+	generic/263 -- ext4 data journaling doesn't support O_DIRECT
+generic/469         [11:51:52][   90.070642] run fstests generic/469 at 2026-11-28 11:51:52
+[   90.600349] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   90.600353] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:51:53] 1s
+generic/475         [11:51:54][   91.210427] run fstests generic/475 at 2026-11-28 11:51:54
+[   91.677186] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   91.677212] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   91.758629] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 16, block_bitmap = 524288
+[   91.758698] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 27, block_bitmap = 524299
+[   91.758843] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 27, block_bitmap = 524299
+[   91.759022] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 27, block_bitmap = 524299
+[   91.759266] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 0, block_bitmap = 641
+[   91.759305] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 9, block_bitmap = 650
+[   91.759456] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 27, block_bitmap = 524299
+[   91.759671] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 27, block_bitmap = 524299
+[   91.759744] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 9, block_bitmap = 650
+[   91.760554] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 27, block_bitmap = 524299
+[   91.775700] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[   91.787332] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[   91.787340] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   91.787342] Aborting journal on device dm-0-8.
+[   91.787344] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[   91.787345] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   91.787666] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[   91.787671] EXT4-fs (dm-0): I/O error while writing superblock
+[   91.787673] EXT4-fs (dm-0): Remounting filesystem read-only
+[   91.801599] Buffer I/O error on dev dm-0, logical block 590416, async page read
+[   91.801747] Buffer I/O error on dev dm-0, logical block 590416, async page read
+[   91.806537] Buffer I/O error on dev dm-0, logical block 590416, async page read
+[   91.820460] Buffer I/O error on dev dm-0, logical block 590416, async page read
+[   91.918944] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   92.987981] Aborting journal on device dm-0-8.
+[   92.987990] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[   92.987992] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   92.988143] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm kworker/u8:2: Detected aborted journal
+[   92.988150] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[   92.988151] EXT4-fs (dm-0): I/O error while writing superblock
+[   92.988153] EXT4-fs (dm-0): Remounting filesystem read-only
+[   93.209369] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   94.350901] Aborting journal on device dm-0-8.
+[   94.350910] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   94.351282] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm kworker/u8:4: Detected aborted journal
+[   94.351297] EXT4-fs (dm-0): I/O error while writing superblock
+[   94.351299] EXT4-fs (dm-0): Remounting filesystem read-only
+[   94.598380] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   96.727612] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 122942 starting block 503471)
+[   96.727621] Buffer I/O error on device dm-0, logical block 503471
+[   96.727650] Buffer I/O error on device dm-0, logical block 503472
+[   96.727653] Buffer I/O error on device dm-0, logical block 503473
+[   96.727655] Buffer I/O error on device dm-0, logical block 503474
+[   96.727656] Buffer I/O error on device dm-0, logical block 503475
+[   96.727658] Buffer I/O error on device dm-0, logical block 503476
+[   96.727659] Buffer I/O error on device dm-0, logical block 503477
+[   96.727661] Buffer I/O error on device dm-0, logical block 503478
+[   96.727662] Buffer I/O error on device dm-0, logical block 503479
+[   96.727664] Buffer I/O error on device dm-0, logical block 503480
+[   96.727676] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 114737 starting block 1070625)
+[   96.727870] Aborting journal on device dm-0-8.
+[   96.727878] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   96.727880] EXT4-fs error (device dm-0) in ext4_delete_entry:2598: IO failure
+[   96.727887] EXT4-fs error (device dm-0) in __ext4_unlink:3151: IO failure
+[   96.727905] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[   96.727913] EXT4-fs (dm-0): I/O error while writing superblock
+[   96.727915] EXT4-fs (dm-0): Remounting filesystem read-only
+[   96.728351] EXT4-fs (dm-0): I/O error while writing superblock
+[   96.781893] buffer_io_error: 61 callbacks suppressed
+[   96.781898] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[   97.022861] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   98.159342] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 237 starting block 1298196)
+[   98.159364] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 122959 starting block 634336)
+[   98.159380] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 122959 starting block 1182402)
+[   98.159385] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 32807 starting block 262795)
+[   98.159398] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 57375 starting block 634838)
+[   98.159407] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 180417 starting block 893376)
+[   98.159420] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 188589 starting block 1298064)
+[   98.159426] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 122964 starting block 1249642)
+[   98.159436] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 32816 starting block 1245821)
+[   98.159439] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 32816 starting block 1246144)
+[   98.159578] Buffer I/O error on dev dm-0, logical block 642, lost async page write
+[   98.159583] Buffer I/O error on dev dm-0, logical block 645, lost async page write
+[   98.159585] Buffer I/O error on dev dm-0, logical block 657, lost async page write
+[   98.159586] Buffer I/O error on dev dm-0, logical block 658, lost async page write
+[   98.159588] Buffer I/O error on dev dm-0, logical block 660, lost async page write
+[   98.159590] Buffer I/O error on dev dm-0, logical block 664, lost async page write
+[   98.159592] Buffer I/O error on dev dm-0, logical block 666, lost async page write
+[   98.159593] Buffer I/O error on dev dm-0, logical block 668, lost async page write
+[   98.159595] Buffer I/O error on dev dm-0, logical block 684, lost async page write
+[   98.159745] Aborting journal on device dm-0-8.
+[   98.159756] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   98.159757] EXT4-fs error (device dm-0) in __ext4_new_inode:1176: IO failure
+[   98.159772] EXT4-fs error (device dm-0) in ext4_create:2694: IO failure
+[   98.159926] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: Journal has aborted
+[   98.159935] EXT4-fs error (device dm-0) in ext4_xattr_set:2626: Journal has aborted
+[   98.160027] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[   98.160039] EXT4-fs (dm-0): I/O error while writing superblock
+[   98.160042] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[   98.160125] EXT4-fs (dm-0): Remounting filesystem read-only
+[   98.160194] EXT4-fs (dm-0): I/O error while writing superblock
+[   98.193666] EXT4-fs (dm-0): I/O error while writing superblock
+[   98.445948] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   99.552442] Aborting journal on device dm-0-8.
+[   99.552450] JBD2: I/O error when updating journal superblock for dm-0-8.
+[   99.552499] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[   99.552515] EXT4-fs (dm-0): I/O error while writing superblock
+[   99.552516] EXT4-fs (dm-0): Remounting filesystem read-only
+[   99.818331] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  101.993490] buffer_io_error: 111 callbacks suppressed
+[  101.993495] Buffer I/O error on dev dm-0, logical block 524288, lost async page write
+[  101.993505] Buffer I/O error on dev dm-0, logical block 524289, lost async page write
+[  101.993507] Buffer I/O error on dev dm-0, logical block 524299, lost async page write
+[  101.993509] Buffer I/O error on dev dm-0, logical block 524300, lost async page write
+[  101.993512] Buffer I/O error on dev dm-0, logical block 524302, lost async page write
+[  101.993514] Buffer I/O error on dev dm-0, logical block 524304, lost async page write
+[  101.993516] Buffer I/O error on dev dm-0, logical block 524306, lost async page write
+[  101.993533] Buffer I/O error on dev dm-0, logical block 524308, lost async page write
+[  101.993536] Buffer I/O error on dev dm-0, logical block 524310, lost async page write
+[  101.993550] Buffer I/O error on dev dm-0, logical block 524312, lost async page write
+[  101.993834] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 221454 starting block 947987)
+[  101.993839] buffer_io_error: 315 callbacks suppressed
+[  101.993840] Buffer I/O error on device dm-0, logical block 947987
+[  101.993843] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 221454 starting block 948117)
+[  101.993846] Buffer I/O error on device dm-0, logical block 948117
+[  101.993851] Aborting journal on device dm-0-8.
+[  101.993854] Buffer I/O error on device dm-0, logical block 948118
+[  101.993857] Buffer I/O error on device dm-0, logical block 948119
+[  101.993860] Buffer I/O error on device dm-0, logical block 948120
+[  101.993863] Buffer I/O error on device dm-0, logical block 948121
+[  101.993864] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  101.993865] Buffer I/O error on device dm-0, logical block 948122
+[  101.993867] Buffer I/O error on device dm-0, logical block 948123
+[  101.993870] Buffer I/O error on device dm-0, logical block 948124
+[  101.993875] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  101.993878] Buffer I/O error on device dm-0, logical block 948125
+[  101.993888] EXT4-fs (dm-0): I/O error while writing superblock
+[  101.993890] EXT4-fs (dm-0): Remounting filesystem read-only
+[  101.993948] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 205124 starting block 913036)
+[  101.993967] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 237831 starting block 942054)
+[  101.993977] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 132137 starting block 1288034)
+[  101.993985] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 188643 starting block 280888)
+[  101.993995] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 213303 starting block 447051)
+[  101.994032] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 205084 starting block 1153145)
+[  101.994037] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 205084 starting block 1288231)
+[  102.405490] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  103.575597] Aborting journal on device dm-0-8.
+[  103.575609] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  103.575614] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  103.575624] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #229713: comm fsstress: mark_inode_dirty error
+[  103.575627] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  103.575642] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  103.575654] EXT4-fs (dm-0): I/O error while writing superblock
+[  103.575656] EXT4-fs (dm-0): Remounting filesystem read-only
+[  103.595827] EXT4-fs (dm-0): I/O error while writing superblock
+[  103.862266] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  103.957238] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 17, inode_bitmap = 524305
+[  103.957255] Aborting journal on device dm-0-8.
+[  103.957256] JBD2: previous I/O error detected for journal superblock update for dm-0-8.
+[  103.957264] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  103.957265] EXT4-fs error (device dm-0) in __ext4_new_inode:1176: IO failure
+[  103.957274] EXT4-fs error (device dm-0) in ext4_create:2694: IO failure
+[  103.957307] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  103.957311] EXT4-fs (dm-0): I/O error while writing superblock
+[  103.957313] EXT4-fs (dm-0): Remounting filesystem read-only
+[  103.957492] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.188075] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  104.267970] Aborting journal on device dm-0-8.
+[  104.267978] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  104.267988] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  104.267997] EXT4-fs (dm-0): previous I/O error to superblock detected
+[  104.268000] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.268001] EXT4-fs (dm-0): Remounting filesystem read-only
+[  104.415712] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  104.490791] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 32, block_bitmap = 1048576
+[  104.490845] EXT4-fs error (device dm-0): ext4_wait_block_bitmap:587: comm fsstress: Cannot read block bitmap - block_group = 39, block_bitmap = 1048583
+[  104.490852] Aborting journal on device dm-0-8.
+[  104.490854] JBD2: previous I/O error detected for journal superblock update for dm-0-8.
+[  104.490857] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  104.490861] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  104.490866] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.490867] EXT4-fs (dm-0): Remounting filesystem read-only
+[  104.497751] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.671841] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  104.724262] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 19, inode_bitmap = 524307
+[  104.724272] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 20, inode_bitmap = 524308
+[  104.724275] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 21, inode_bitmap = 524309
+[  104.724278] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 22, inode_bitmap = 524310
+[  104.724281] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 23, inode_bitmap = 524311
+[  104.724284] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 24, inode_bitmap = 524312
+[  104.724287] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 25, inode_bitmap = 524313
+[  104.724290] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 26, inode_bitmap = 524314
+[  104.724292] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 27, inode_bitmap = 524315
+[  104.724295] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 28, inode_bitmap = 524316
+[  104.724343] Aborting journal on device dm-0-8.
+[  104.724346] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  104.724353] EXT4-fs (dm-0): previous I/O error to superblock detected
+[  104.724354] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.724355] EXT4-fs (dm-0): Remounting filesystem read-only
+[  104.724404] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.724409] EXT4-fs (dm-0): I/O error while writing superblock
+[  104.935939] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  105.997387] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 254317 starting block 748804)
+[  105.997416] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 254317 starting block 601204)
+[  105.997462] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 205276 starting block 637823)
+[  105.997471] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 229771 starting block 837210)
+[  105.997483] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 188773 starting block 141971)
+[  105.997493] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 188773 starting block 374707)
+[  105.997501] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 246177 starting block 637769)
+[  105.997506] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 156054 starting block 638574)
+[  105.997513] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 188813 starting block 654004)
+[  105.997962] Aborting journal on device dm-0-8.
+[  105.997966] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  105.998004] EXT4-fs error (device dm-0) in ext4_setattr:7307: Journal has aborted
+[  105.998048] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  105.998052] EXT4-fs (dm-0): I/O error while writing superblock
+[  105.998053] EXT4-fs (dm-0): Remounting filesystem read-only
+[  105.999467] EXT4-fs (dm-0): I/O error while writing superblock
+[  106.316037] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  106.438166] Aborting journal on device dm-0-8.
+[  106.438178] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  106.438180] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  106.438187] EXT4-fs error (device dm-0): ext4_truncate:5635: inode #98330: comm fsstress: mark_inode_dirty error
+[  106.438191] dm-0: lost file I/O error report for ino 98330 type 5 pos 0x0 len 0x0 error -5
+[  106.438193] EXT4-fs error (device dm-0) in ext4_truncate:5638: IO failure
+[  106.438195] EXT4-fs error (device dm-0): ext4_evict_inode:343: comm fsstress: couldn't truncate inode 98330 (err -5)
+[  106.438199] EXT4-fs error (device dm-0) in ext4_evict_inode:355: IO failure
+[  106.438229] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  106.438242] EXT4-fs (dm-0): I/O error while writing superblock
+[  106.438243] EXT4-fs (dm-0): Remounting filesystem read-only
+[  106.438741] EXT4-fs (dm-0): I/O error while writing superblock
+[  106.603343] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  108.730773] Aborting journal on device dm-0-8.
+[  108.730786] buffer_io_error: 185 callbacks suppressed
+[  108.730788] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  108.730791] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  108.730792] EXT4-fs error (device dm-0) in ext4_delete_entry:2598: IO failure
+[  108.730800] EXT4-fs warning (device dm-0): ext4_rename_delete:3597: inode #132995: comm fsstress: Deleting old file: nlink 3, error=-5
+[  108.730808] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: Journal has aborted
+[  108.730810] EXT4-fs error (device dm-0): ext4_rename:3851: inode #132995: comm fsstress: mark_inode_dirty error
+[  108.730815] EXT4-fs error (device dm-0) in ext4_rename:3901: IO failure
+[  108.730909] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  108.730916] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  108.730918] EXT4-fs (dm-0): I/O error while writing superblock
+[  108.730920] EXT4-fs (dm-0): Remounting filesystem read-only
+[  108.730919] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  108.730939] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  108.730942] EXT4-fs (dm-0): I/O error while writing superblock
+[  108.732783] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  108.732789] EXT4-fs (dm-0): I/O error while writing superblock
+[  108.804963] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  108.828296] Buffer I/O error on dev dm-0, logical block 933320, async page read
+[  109.098099] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  110.312462] Aborting journal on device dm-0-8.
+[  110.312471] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  110.312474] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  110.312476] EXT4-fs error (device dm-0) in __ext4_new_inode:1217: IO failure
+[  110.312491] EXT4-fs error (device dm-0) in ext4_mkdir:2909: IO failure
+[  110.312523] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  110.312529] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  110.312530] EXT4-fs (dm-0): I/O error while writing superblock
+[  110.312532] EXT4-fs (dm-0): Remounting filesystem read-only
+[  110.312857] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  110.312861] EXT4-fs (dm-0): I/O error while writing superblock
+[  110.321434] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  110.550862] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  112.673314] Aborting journal on device dm-0-8.
+[  112.673325] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  112.673326] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  112.673331] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #57477: comm fsstress: mark_inode_dirty error
+[  112.673335] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  112.673357] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  112.673361] EXT4-fs (dm-0): I/O error while writing superblock
+[  112.673362] EXT4-fs (dm-0): Remounting filesystem read-only
+[  112.675853] EXT4-fs (dm-0): I/O error while writing superblock
+[  112.964283] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  114.173886] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 106721 starting block 378087)
+[  114.173895] buffer_io_error: 276 callbacks suppressed
+[  114.173897] Buffer I/O error on device dm-0, logical block 378087
+[  114.173919] Buffer I/O error on device dm-0, logical block 378088
+[  114.173922] Buffer I/O error on device dm-0, logical block 378089
+[  114.173923] Buffer I/O error on device dm-0, logical block 378090
+[  114.173924] Buffer I/O error on device dm-0, logical block 378091
+[  114.173926] Buffer I/O error on device dm-0, logical block 378092
+[  114.173927] Buffer I/O error on device dm-0, logical block 378093
+[  114.173929] Buffer I/O error on device dm-0, logical block 378094
+[  114.173930] Buffer I/O error on device dm-0, logical block 378095
+[  114.173932] Buffer I/O error on device dm-0, logical block 378096
+[  114.173941] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 106711 starting block 382120)
+[  114.173948] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 213604 starting block 859047)
+[  114.173961] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 24744 starting block 870292)
+[  114.173969] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 123098 starting block 480781)
+[  114.174103] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 156258 starting block 1131007)
+[  114.174111] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 921 starting block 378512)
+[  114.174121] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 123118 starting block 477984)
+[  114.174136] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 114896 starting block 611712)
+[  114.174142] buffer_io_error: 4 callbacks suppressed
+[  114.174144] Buffer I/O error on dev dm-0, logical block 1, lost async page write
+[  114.174151] Buffer I/O error on dev dm-0, logical block 652, lost async page write
+[  114.174154] Buffer I/O error on dev dm-0, logical block 655, lost async page write
+[  114.174156] Buffer I/O error on dev dm-0, logical block 661, lost async page write
+[  114.174159] Buffer I/O error on dev dm-0, logical block 670, lost async page write
+[  114.174161] Buffer I/O error on dev dm-0, logical block 727, lost async page write
+[  114.174164] Buffer I/O error on dev dm-0, logical block 728, lost async page write
+[  114.174167] Buffer I/O error on dev dm-0, logical block 729, lost async page write
+[  114.174169] Buffer I/O error on dev dm-0, logical block 730, lost async page write
+[  114.174171] Buffer I/O error on dev dm-0, logical block 2219, lost async page write
+[  114.174218] Aborting journal on device dm-0-8.
+[  114.174235] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  114.174237] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  114.174246] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #213602: comm fsstress: mark_inode_dirty error
+[  114.174250] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  114.174259] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  114.174265] EXT4-fs (dm-0): I/O error while writing superblock
+[  114.174495] EXT4-fs (dm-0): Remounting filesystem read-only
+[  114.174534] EXT4-fs (dm-0): I/O error while writing superblock
+[  114.525894] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  116.129102] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 238202 starting block 217543)
+[  116.129113] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 238202 starting block 271738)
+[  116.129125] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 238202 starting block 280033)
+[  116.129132] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 221796 starting block 870426)
+[  116.129136] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 221796 starting block 1299974)
+[  116.129139] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 197201 starting block 870428)
+[  116.129148] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 246439 starting block 1006911)
+[  116.129155] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 246444 starting block 1006918)
+[  116.129163] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 246475 starting block 1134638)
+[  116.129171] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 139809 starting block 1002499)
+[  116.143489] Aborting journal on device dm-0-8.
+[  116.143496] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  116.144969] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  116.144991] EXT4-fs (dm-0): I/O error while writing superblock
+[  116.144993] EXT4-fs (dm-0): Remounting filesystem read-only
+[  116.391656] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  118.557233] Aborting journal on device dm-0-8.
+[  118.557247] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  118.557249] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  118.557257] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #213676: comm fsstress: mark_inode_dirty error
+[  118.557261] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  118.557267] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  118.557272] EXT4-fs (dm-0): I/O error while writing superblock
+[  118.557274] EXT4-fs (dm-0): Remounting filesystem read-only
+[  118.563227] EXT4-fs (dm-0): I/O error while writing superblock
+[  118.855566] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  120.226161] Aborting journal on device dm-0-8.
+[  120.226173] buffer_io_error: 132 callbacks suppressed
+[  120.226176] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  120.226179] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  120.226182] EXT4-fs error (device dm-0) in ext4_write_begin:1568: IO failure
+[  120.226240] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: Journal has aborted
+[  120.226251] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #82179: comm fsstress: mark_inode_dirty error
+[  120.226256] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: Journal has aborted
+[  120.226329] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  120.226342] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  120.226344] EXT4-fs (dm-0): I/O error while writing superblock
+[  120.226345] EXT4-fs (dm-0): Remounting filesystem read-only
+[  120.227604] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  120.227610] EXT4-fs (dm-0): I/O error while writing superblock
+[  120.314630] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  120.425403] Buffer I/O error on dev dm-0, logical block 642, lost async page write
+[  120.425413] Buffer I/O error on dev dm-0, logical block 643, lost async page write
+[  120.425416] Buffer I/O error on dev dm-0, logical block 645, lost async page write
+[  120.425419] Buffer I/O error on dev dm-0, logical block 649, lost async page write
+[  120.425422] Buffer I/O error on dev dm-0, logical block 653, lost async page write
+[  120.425424] Buffer I/O error on dev dm-0, logical block 661, lost async page write
+[  120.500444] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  122.671145] Aborting journal on device dm-0-8.
+[  122.671152] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  122.671159] EXT4-fs error (device dm-0) in ext4_write_begin:1568: IO failure
+[  122.671172] EXT4-fs (dm-0): I/O error while writing superblock
+[  122.671261] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  122.671267] EXT4-fs (dm-0): I/O error while writing superblock
+[  122.671268] EXT4-fs (dm-0): Remounting filesystem read-only
+[  122.952307] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  125.136093] Aborting journal on device dm-0-8.
+[  125.136100] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  125.136101] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  125.136105] EXT4-fs error (device dm-0): __ext4_ext_dirty:211: inode #1148: comm fsstress: mark_inode_dirty error
+[  125.136111] EXT4-fs error (device dm-0) in ext4_write_begin:1568: IO failure
+[  125.136153] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  125.136158] EXT4-fs (dm-0): I/O error while writing superblock
+[  125.136159] EXT4-fs (dm-0): Remounting filesystem read-only
+[  125.155139] EXT4-fs (dm-0): I/O error while writing superblock
+[  125.406542] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  126.604790] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 16626 starting block 972033)
+[  126.604796] buffer_io_error: 201 callbacks suppressed
+[  126.604810] Buffer I/O error on device dm-0, logical block 972033
+[  126.604838] Buffer I/O error on device dm-0, logical block 972034
+[  126.604841] Buffer I/O error on device dm-0, logical block 972035
+[  126.604842] Buffer I/O error on device dm-0, logical block 972036
+[  126.604844] Buffer I/O error on device dm-0, logical block 972037
+[  126.604846] Buffer I/O error on device dm-0, logical block 972038
+[  126.604847] Buffer I/O error on device dm-0, logical block 972039
+[  126.604849] Buffer I/O error on device dm-0, logical block 972040
+[  126.604850] Buffer I/O error on device dm-0, logical block 972041
+[  126.604853] Buffer I/O error on device dm-0, logical block 972042
+[  126.604910] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 134588 starting block 99856)
+[  126.604915] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 134588 starting block 103255)
+[  126.604920] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 8425 starting block 380730)
+[  126.604923] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 8425 starting block 1148175)
+[  126.604932] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 8425 starting block 120718)
+[  126.604939] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 8425 starting block 381258)
+[  126.604942] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 164611 starting block 253661)
+[  126.604950] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 164611 starting block 1202416)
+[  126.604952] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 164611 starting block 107906)
+[  126.605692] Aborting journal on device dm-0-8.
+[  126.605698] buffer_io_error: 76 callbacks suppressed
+[  126.605699] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  126.605701] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  126.605705] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  126.605712] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  126.605713] EXT4-fs (dm-0): I/O error while writing superblock
+[  126.605714] EXT4-fs (dm-0): Remounting filesystem read-only
+[  126.710563] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  126.829231] Buffer I/O error on dev dm-0, logical block 664, lost async page write
+[  126.829238] Buffer I/O error on dev dm-0, logical block 667, lost async page write
+[  126.829239] Buffer I/O error on dev dm-0, logical block 2220, lost async page write
+[  126.829241] Buffer I/O error on dev dm-0, logical block 2735, lost async page write
+[  126.829243] Buffer I/O error on dev dm-0, logical block 4269, lost async page write
+[  126.829244] Buffer I/O error on dev dm-0, logical block 14833, lost async page write
+[  126.829246] Buffer I/O error on dev dm-0, logical block 14997, lost async page write
+[  126.901192] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  127.993094] Aborting journal on device dm-0-8.
+[  127.993102] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  127.993104] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  127.993111] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #230183: comm fsstress: mark_inode_dirty error
+[  127.993114] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  127.993117] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  127.993122] EXT4-fs (dm-0): I/O error while writing superblock
+[  127.993124] EXT4-fs (dm-0): Remounting filesystem read-only
+[  127.995028] EXT4-fs (dm-0): I/O error while writing superblock
+[  128.235421] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  128.423253] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 106924 starting block 32198)
+[  128.423290] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 106925 starting block 1009575)
+[  128.423328] EXT4-fs error (device dm-0): __ext4_get_inode_loc_noinmem:5958: inode #139518: block 524847: comm fsstress: unable to read itable block
+[  128.423352] Aborting journal on device dm-0-8.
+[  128.423357] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  128.423361] EXT4-fs (dm-0): I/O error while writing superblock
+[  128.423652] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  128.423671] EXT4-fs (dm-0): I/O error while writing superblock
+[  128.423673] EXT4-fs (dm-0): Remounting filesystem read-only
+[  128.584097] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  130.810712] Aborting journal on device dm-0-8.
+[  130.810723] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  130.810781] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  130.810803] EXT4-fs (dm-0): I/O error while writing superblock
+[  130.810805] EXT4-fs (dm-0): Remounting filesystem read-only
+[  131.059134] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  131.270024] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  131.270097] Aborting journal on device dm-0-8.
+[  131.270099] JBD2: previous I/O error detected for journal superblock update for dm-0-8.
+[  131.270113] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  131.270114] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  131.270117] EXT4-fs error (device dm-0): ext4_setattr:7218: inode #131075: comm fsstress: mark_inode_dirty error
+[  131.270120] EXT4-fs error (device dm-0) in ext4_setattr:7219: IO failure
+[  131.270125] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  131.270131] EXT4-fs (dm-0): I/O error while writing superblock
+[  131.270133] EXT4-fs (dm-0): Remounting filesystem read-only
+[  131.294163] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  131.294281] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  131.307089] EXT4-fs (dm-0): I/O error while writing superblock
+[  131.391754] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  132.611291] buffer_io_error: 221 callbacks suppressed
+[  132.611296] Buffer I/O error on dev dm-0, logical block 645, lost async page write
+[  132.611303] Buffer I/O error on dev dm-0, logical block 649, lost async page write
+[  132.611306] Buffer I/O error on dev dm-0, logical block 3758, lost async page write
+[  132.611309] Buffer I/O error on dev dm-0, logical block 5813, lost async page write
+[  132.611313] Buffer I/O error on dev dm-0, logical block 7358, lost async page write
+[  132.611317] Buffer I/O error on dev dm-0, logical block 40120, lost async page write
+[  132.611322] Buffer I/O error on dev dm-0, logical block 43348, lost async page write
+[  132.611326] Buffer I/O error on dev dm-0, logical block 524294, lost async page write
+[  132.611330] Buffer I/O error on dev dm-0, logical block 524302, lost async page write
+[  132.611334] Buffer I/O error on dev dm-0, logical block 524315, lost async page write
+[  132.611420] Aborting journal on device dm-0-8.
+[  132.611425] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  132.611432] EXT4-fs error (device dm-0) in ext4_block_page_mkwrite:7962: IO failure
+[  132.611590] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  132.611616] EXT4-fs (dm-0): I/O error while writing superblock
+[  132.611618] EXT4-fs (dm-0): Remounting filesystem read-only
+[  132.611651] EXT4-fs (dm-0): I/O error while writing superblock
+[  132.859234] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  133.998462] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 246741 starting block 963502)
+[  133.998469] buffer_io_error: 209 callbacks suppressed
+[  133.998470] Buffer I/O error on device dm-0, logical block 963502
+[  133.998479] Buffer I/O error on device dm-0, logical block 963503
+[  133.998481] Buffer I/O error on device dm-0, logical block 963504
+[  133.998483] Buffer I/O error on device dm-0, logical block 963505
+[  133.998485] Buffer I/O error on device dm-0, logical block 963506
+[  133.998487] Buffer I/O error on device dm-0, logical block 963507
+[  133.998489] Buffer I/O error on device dm-0, logical block 963508
+[  133.998490] Buffer I/O error on device dm-0, logical block 963509
+[  133.998492] Buffer I/O error on device dm-0, logical block 963510
+[  133.998494] Buffer I/O error on device dm-0, logical block 963511
+[  133.998497] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 246741 starting block 1105953)
+[  133.998529] Aborting journal on device dm-0-8.
+[  133.998541] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  133.998551] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 73944 starting block 1078744)
+[  133.998558] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 73944 starting block 60918)
+[  133.998565] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 222022 starting block 454195)
+[  133.998574] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 222022 starting block 682816)
+[  133.998577] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 82256 starting block 453814)
+[  133.998580] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 82256 starting block 814720)
+[  133.998587] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 82256 starting block 945182)
+[  133.998595] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 135135 starting block 191378)
+[  133.998846] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  133.998858] EXT4-fs (dm-0): I/O error while writing superblock
+[  133.998860] EXT4-fs (dm-0): Remounting filesystem read-only
+[  134.302490] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  135.409470] Aborting journal on device dm-0-8.
+[  135.409486] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  135.409495] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  135.409507] EXT4-fs (dm-0): I/O error while writing superblock
+[  135.409509] EXT4-fs (dm-0): Remounting filesystem read-only
+[  135.652936] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  137.725074] EXT4-fs error (device dm-0) in ext4_setattr:7307: IO failure
+[  137.725087] Aborting journal on device dm-0-8.
+[  137.725095] buffer_io_error: 56 callbacks suppressed
+[  137.725097] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  137.725097] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  137.725101] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  137.725101] EXT4-fs (dm-0): I/O error while writing superblock
+[  137.725192] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  137.725200] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  137.725203] EXT4-fs (dm-0): I/O error while writing superblock
+[  137.725204] EXT4-fs (dm-0): Remounting filesystem read-only
+[  137.758331] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  137.980219] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  139.159995] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 222162 starting block 686346)
+[  139.160003] buffer_io_error: 122 callbacks suppressed
+[  139.160020] Buffer I/O error on device dm-0, logical block 686346
+[  139.160024] Buffer I/O error on device dm-0, logical block 686347
+[  139.160026] Buffer I/O error on device dm-0, logical block 686348
+[  139.160027] Buffer I/O error on device dm-0, logical block 686349
+[  139.160029] Buffer I/O error on device dm-0, logical block 686350
+[  139.160030] Buffer I/O error on device dm-0, logical block 686351
+[  139.160031] Buffer I/O error on device dm-0, logical block 686352
+[  139.160033] Buffer I/O error on device dm-0, logical block 686353
+[  139.160034] Buffer I/O error on device dm-0, logical block 686354
+[  139.160035] Buffer I/O error on device dm-0, logical block 686355
+[  139.160116] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 222162 starting block 686398)
+[  139.160122] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 181214 starting block 655839)
+[  139.160127] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 230413 starting block 94850)
+[  139.160132] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 230398 starting block 516345)
+[  139.160138] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 230398 starting block 686282)
+[  139.160180] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 197586 starting block 654310)
+[  139.160189] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 197605 starting block 848473)
+[  139.160197] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 197605 starting block 980460)
+[  139.160249] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 238613 starting block 63807)
+[  139.165435] Aborting journal on device dm-0-8.
+[  139.165452] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  139.165456] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  139.165461] EXT4-fs error (device dm-0) in ext4_write_begin:1568: IO failure
+[  139.165537] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  139.165544] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  139.165545] EXT4-fs (dm-0): I/O error while writing superblock
+[  139.165547] EXT4-fs (dm-0): Remounting filesystem read-only
+[  139.172611] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  139.172616] EXT4-fs (dm-0): I/O error while writing superblock
+[  139.174464] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  139.326558] Buffer I/O error on dev dm-0, logical block 641, lost async page write
+[  139.326568] Buffer I/O error on dev dm-0, logical block 644, lost async page write
+[  139.415061] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  141.664054] Aborting journal on device dm-0-8.
+[  141.664068] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  141.664099] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  141.664135] EXT4-fs (dm-0): I/O error while writing superblock
+[  141.664137] EXT4-fs (dm-0): Remounting filesystem read-only
+[  141.933706] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  142.184926] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  142.184929] Aborting journal on device dm-0-8.
+[  142.184933] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  142.184949] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131074: comm fsstress: reading directory lblock 0
+[  142.184988] EXT4-fs (dm-0): I/O error while writing superblock
+[  142.184993] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  142.185003] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  142.185010] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  142.185017] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  142.185028] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  142.185029] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131074: comm fsstress: reading directory lblock 0
+[  142.185036] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  142.185040] EXT4-fs (dm-0): I/O error while writing superblock
+[  142.185040] EXT4-fs error (device dm-0): __ext4_get_inode_loc_noinmem:5958: inode #132100: block 524384: comm fsstress: unable to read itable block
+[  142.185042] EXT4-fs (dm-0): Remounting filesystem read-only
+[  142.185071] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185086] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185129] EXT4-fs (dm-0): I/O error while writing superblock
+[  142.185241] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185264] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185268] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185275] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185354] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185572] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185675] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.185680] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  142.467732] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  143.522503] Aborting journal on device dm-0-8.
+[  143.522513] buffer_io_error: 80 callbacks suppressed
+[  143.522516] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  143.522519] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  143.522521] EXT4-fs error (device dm-0) in ext4_cross_rename:4048: IO failure
+[  143.522582] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  143.522589] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  143.522590] EXT4-fs (dm-0): I/O error while writing superblock
+[  143.522592] EXT4-fs (dm-0): Remounting filesystem read-only
+[  143.523193] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  143.523198] EXT4-fs (dm-0): I/O error while writing superblock
+[  143.541009] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  143.678617] Buffer I/O error on dev dm-0, logical block 2233, lost async page write
+[  143.739528] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  144.800379] Aborting journal on device dm-0-8.
+[  144.800384] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  144.800387] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  144.800414] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  144.800422] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  144.800423] EXT4-fs (dm-0): I/O error while writing superblock
+[  144.800424] EXT4-fs (dm-0): Remounting filesystem read-only
+[  144.829983] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  144.945760] Buffer I/O error on dev dm-0, logical block 643, lost async page write
+[  144.945767] Buffer I/O error on dev dm-0, logical block 648, lost async page write
+[  145.009485] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  147.074796] Aborting journal on device dm-0-8.
+[  147.074809] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  147.074810] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  147.074829] EXT4-fs error (device dm-0): add_dirent_to_buf:2004: inode #136261: comm fsstress: mark_inode_dirty error
+[  147.074834] EXT4-fs error (device dm-0) in add_dirent_to_buf:2008: Journal has aborted
+[  147.074837] EXT4-fs error (device dm-0) in ext4_rename:3901: IO failure
+[  147.074882] EXT4-fs (dm-0): I/O error while writing superblock
+[  147.074928] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  147.074931] EXT4-fs (dm-0): I/O error while writing superblock
+[  147.074930] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  147.074932] EXT4-fs (dm-0): Remounting filesystem read-only
+[  147.074943] EXT4-fs (dm-0): I/O error while writing superblock
+[  147.280097] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  149.426038] Aborting journal on device dm-0-8.
+[  149.426053] buffer_io_error: 20 callbacks suppressed
+[  149.426055] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  149.426059] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  149.426077] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  149.426091] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  149.426093] EXT4-fs (dm-0): I/O error while writing superblock
+[  149.426095] EXT4-fs (dm-0): Remounting filesystem read-only
+[  149.463974] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  149.671387] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  149.794780] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 2, inode_bitmap = 659
+[  149.794800] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 3, inode_bitmap = 660
+[  149.794803] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 4, inode_bitmap = 661
+[  149.794807] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 5, inode_bitmap = 662
+[  149.794810] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 6, inode_bitmap = 663
+[  149.794814] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 7, inode_bitmap = 664
+[  149.794817] EXT4-fs error (device dm-0): ext4_read_inode_bitmap:206: comm fsstress: Cannot read inode bitmap - block_group = 8, inode_bitmap = 665
+[  149.796309] EXT4-fs error (device dm-0): __ext4_get_inode_loc_noinmem:5958: inode #133658: block 524481: comm fsstress: unable to read itable block
+[  149.796375] EXT4-fs error (device dm-0): __ext4_get_inode_loc_noinmem:5958: inode #140239: block 524892: comm fsstress: unable to read itable block
+[  149.796862] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #131075: comm fsstress: reading directory lblock 0
+[  149.801512] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  149.801516] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  149.801517] Aborting journal on device dm-0-8.
+[  149.801518] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  149.801522] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  149.801665] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  149.801668] EXT4-fs (dm-0): I/O error while writing superblock
+[  149.801669] EXT4-fs (dm-0): Remounting filesystem read-only
+[  149.803772] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  149.810305] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810330] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810336] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810363] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810372] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810376] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810393] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810400] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810413] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.810418] EXT4-fs warning (device dm-0): dx_probe:633: inode #131074: lblock 0: comm fsstress: error -EIO reading directory block
+[  149.811169] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  149.811173] EXT4-fs (dm-0): I/O error while writing superblock
+[  149.951133] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  152.112946] Buffer I/O error on dev dm-0, logical block 664, lost async page write
+[  152.112957] Buffer I/O error on dev dm-0, logical block 666, lost async page write
+[  152.114332] Aborting journal on device dm-0-8.
+[  152.114341] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  152.114343] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  152.114349] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #57928: comm fsstress: mark_inode_dirty error
+[  152.114351] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  152.114355] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  152.114358] EXT4-fs (dm-0): I/O error while writing superblock
+[  152.114359] EXT4-fs (dm-0): Remounting filesystem read-only
+[  152.115349] EXT4-fs (dm-0): I/O error while writing superblock
+[  152.421820] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  153.508316] Aborting journal on device dm-0-8.
+[  153.508325] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  153.508368] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  153.508370] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  153.508376] EXT4-fs (dm-0): I/O error while writing superblock
+[  153.508377] EXT4-fs (dm-0): Remounting filesystem read-only
+[  153.508379] EXT4-fs (dm-0): I/O error while writing superblock
+[  153.675867] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  154.768864] Aborting journal on device dm-0-8.
+[  154.768871] buffer_io_error: 209 callbacks suppressed
+[  154.768873] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  154.768875] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  154.768969] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  154.768977] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  154.768978] EXT4-fs (dm-0): I/O error while writing superblock
+[  154.768979] EXT4-fs (dm-0): Remounting filesystem read-only
+[  154.797634] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  155.075827] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  155.165613] Buffer I/O error on dev dm-0, logical block 0, lost async page write
+[  155.165621] Buffer I/O error on dev dm-0, logical block 659, lost async page write
+[  155.165625] Buffer I/O error on dev dm-0, logical block 1719, lost async page write
+[  155.165628] Buffer I/O error on dev dm-0, logical block 8865, lost async page write
+[  155.165632] Buffer I/O error on dev dm-0, logical block 524307, lost async page write
+[  155.165636] Buffer I/O error on dev dm-0, logical block 532512, lost async page write
+[  155.165719] Aborting journal on device dm-0-8.
+[  155.165732] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  155.165735] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  155.165794] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  155.165794] EXT4-fs error (device dm-0): __ext4_get_inode_loc_noinmem:5958: inode #132849: block 524431: comm fsstress: unable to read itable block
+[  155.165802] EXT4-fs (dm-0): previous I/O error to superblock detected
+[  155.165804] EXT4-fs (dm-0): I/O error while writing superblock
+[  155.165805] EXT4-fs (dm-0): Remounting filesystem read-only
+[  155.166580] EXT4-fs (dm-0): I/O error while writing superblock
+[  155.293752] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  156.344594] Aborting journal on device dm-0-8.
+[  156.344604] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  156.344682] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  156.344693] EXT4-fs (dm-0): I/O error while writing superblock
+[  156.344694] EXT4-fs (dm-0): Remounting filesystem read-only
+[  156.472388] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  157.633693] Aborting journal on device dm-0-8.
+[  157.633706] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  157.633798] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  157.633804] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  157.633813] EXT4-fs (dm-0): I/O error while writing superblock
+[  157.633815] EXT4-fs (dm-0): Remounting filesystem read-only
+[  157.634450] EXT4-fs (dm-0): I/O error while writing superblock
+[  157.850984] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  160.080689] Aborting journal on device dm-0-8.
+[  160.080704] buffer_io_error: 68 callbacks suppressed
+[  160.080707] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  160.080710] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  160.081001] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  160.081013] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  160.081015] EXT4-fs (dm-0): I/O error while writing superblock
+[  160.081016] EXT4-fs (dm-0): Remounting filesystem read-only
+[  160.109086] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  160.285499] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  162.673903] Aborting journal on device dm-0-8.
+[  162.673911] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  162.673914] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  162.674050] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  162.674052] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  162.674064] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  162.674067] EXT4-fs (dm-0): I/O error while writing superblock
+[  162.674068] EXT4-fs (dm-0): Remounting filesystem read-only
+[  162.674076] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  162.674078] EXT4-fs (dm-0): I/O error while writing superblock
+[  162.695088] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[  162.866695] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  162.998026] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  162.998054] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998074] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #13: lblock 1: comm fsstress: error -EIO reading directory block
+[  162.998089] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998090] Aborting journal on device dm-0-8.
+[  162.998092] JBD2: previous I/O error detected for journal superblock update for dm-0-8.
+[  162.998097] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998100] Buffer I/O error on dev dm-0, logical block 557056, lost sync page write
+[  162.998102] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  162.998103] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998103] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7590: IO failure
+[  162.998110] EXT4-fs error (device dm-0): ext4_dirty_inode:7815: inode #13: comm fsstress: mark_inode_dirty error
+[  162.998111] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  162.998112] EXT4-fs error (device dm-0) in ext4_dirty_inode:7816: IO failure
+[  162.998117] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[  162.998119] EXT4-fs (dm-0): I/O error while writing superblock
+[  162.998120] EXT4-fs (dm-0): Remounting filesystem read-only
+[  162.998127] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998149] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #13: lblock 1: comm fsstress: error -EIO reading directory block
+[  162.998157] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998163] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998168] EXT4-fs warning (device dm-0): dx_probe:633: inode #131075: lblock 0: comm fsstress: error -EIO reading directory block
+[  162.998298] EXT4-fs (dm-0): I/O error while writing superblock
+[  163.156087] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  163.340835] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  163.340840] Aborting journal on device dm-0-8.
+[  163.340846] JBD2: I/O error when updating journal superblock for dm-0-8.
+[  163.341016] EXT4-fs error (device dm-0): __ext4_get_inode_loc_noinmem:5958: inode #148431: block 525404: comm fsstress: unable to read itable block
+[  163.341109] EXT4-fs error (device dm-0): ext4_journal_check_start:101: comm fsstress: Detected aborted journal
+[  163.341123] EXT4-fs (dm-0): I/O error while writing superblock
+[  163.341125] EXT4-fs (dm-0): Remounting filesystem read-only
+[  163.342519] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 2: comm fsstress: error -EIO reading directory block
+[  163.342583] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 1: comm fsstress: error -EIO reading directory block
+[  163.342662] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 1: comm fsstress: error -EIO reading directory block
+[  163.342736] EXT4-fs (dm-0): I/O error while writing superblock
+[  163.342828] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 2: comm fsstress: error -EIO reading directory block
+[  163.342851] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 2: comm fsstress: error -EIO reading directory block
+[  163.342856] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 1: comm fsstress: error -EIO reading directory block
+[  163.342865] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 1: comm fsstress: error -EIO reading directory block
+[  163.342874] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 1: comm fsstress: error -EIO reading directory block
+[  163.342882] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 2: comm fsstress: error -EIO reading directory block
+[  163.342894] EXT4-fs warning (device dm-0): ext4_dx_find_entry:1576: inode #131073: lblock 2: comm fsstress: error -EIO reading directory block
+[  163.557862] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:53:07] 74s
+generic/483         [11:53:08][  165.613339] run fstests generic/483 at 2026-11-28 11:53:08
+[  165.787498] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  165.787501] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  166.047216] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  169.022038] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:53:12] 4s
+generic/547         [11:53:12][  169.775713] run fstests generic/547 at 2026-11-28 11:53:12
+[  169.943763] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  169.943767] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  170.189519] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  170.591573] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  170.889127] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+ [11:53:13] 1s
+generic/552         [11:53:14][  171.502609] run fstests generic/552 at 2026-11-28 11:53:14
+ [11:53:14] [not run]
+	generic/552 -- ext4 data journaling doesn't support O_DIRECT
+Ran: ext4/307 generic/013 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/039 generic/075 generic/091 generic/092 generic/112 generic/130 generic/263 generic/469 generic/475 generic/483 generic/547 generic/552
+Not run: ext4/307 generic/091 generic/130 generic/263 generic/552
+Passed all 20 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7439         471        7087           0          32        6968
+Swap:              0           0           0
+END TEST: Ext4 4k block w/data=journal Sat Nov 28 11:53:15 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #1 SMP PREEMPT_DYNAMIC Sat Nov 28 00:00:00 UTC 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/dj127/vm-fix3/vtmp --kernel /tmp/ext4-triage/dj127/bzImage-fix --cache unsafe -r 7680 -c ext4/data_journal generic/013 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/039 generic/075 generic/091 generic/092 generic/112 generic/130 generic/263 generic/469 generic/475 generic/483 generic/547 generic/552 ext4/307
+CPUS:      2
+MEM:       7439.99
+
+ext4/data_journal: 20 tests, 5 skipped, 159 seconds
+  ext4/307     Skipped  1s
+  generic/013  Pass     10s
+  generic/029  Pass     2s
+  generic/030  Pass     1s
+  generic/031  Pass     0s
+  generic/032  Pass     15s
+  generic/033  Pass     1s
+  generic/034  Pass     1s
+  generic/039  Pass     1s
+  generic/075  Pass     17s
+  generic/091  Skipped  0s
+  generic/092  Pass     1s
+  generic/112  Pass     16s
+  generic/130  Skipped  0s
+  generic/263  Skipped  1s
+  generic/469  Pass     1s
+  generic/475  Pass     74s
+  generic/483  Pass     4s
+  generic/547  Pass     1s
+  generic/552  Skipped  0s
+Totals: 20 tests, 5 skipped, 0 failures, 0 errors, 147s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/data_journal
+FSTESTSET: generic/013 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/039 generic/075 generic/091 generic/092 generic/112 generic/130 generic/263 generic/469 generic/475 generic/483 generic/547 generic/552 ext4/307
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k
+[  173.472599] reboot: Power down
+[?7h

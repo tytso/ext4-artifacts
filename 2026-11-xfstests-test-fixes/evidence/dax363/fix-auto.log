@@ -1,0 +1,2219 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM...
+c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-full/vtmp --kernel /tmp/ext4-triage/dax363/build/arch/x86/boot/bzImage -c ext4/dax -g auto"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/dax"
+FSTESTSET: "-g auto"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "4"
+MEM: "12971.6"
+               total        used        free      shared  buff/cache   available
+Mem:           12971         550       12507           0         143       12421
+Swap:              0           0           0
+BEGIN TEST dax (851 tests): Ext4 using DAX Sat Nov 28 11:19:58 UTC 2026
+DEVICE: /dev/pmem0
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,dax
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/pmem1
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,dax /dev/pmem1 /vdc
+
+ext4/001            [11:20:04][   13.053166] run fstests ext4/001 at 2026-11-28 11:20:04
+ [11:20:05] 1s
+ext4/003            [11:20:06][   15.549780] run fstests ext4/003 at 2026-11-28 11:20:06
+ [11:20:07] 1s
+ext4/004            [11:20:08][   17.045705] run fstests ext4/004 at 2026-11-28 11:20:08
+ [11:20:09] 1s
+ext4/005            [11:20:10][   19.355880] run fstests ext4/005 at 2026-11-28 11:20:10
+ [11:20:10] 0s
+ext4/020            [11:20:11][   20.484604] run fstests ext4/020 at 2026-11-28 11:20:11
+ [11:20:11] [not run]
+	ext4/020 -- ext4 online defrag not supported with DAX
+ext4/021            [11:20:12][   21.397486] run fstests ext4/021 at 2026-11-28 11:20:12
+ [11:20:22] 10s
+ext4/022            [11:20:23][   32.622855] run fstests ext4/022 at 2026-11-28 11:20:23
+[   34.860095] EXT4-fs warning (device pmem1): ext4_expand_extra_isize_ea:2922: Unable to expand inode 16393. Delete some EAs or run e2fsck.
+ [11:20:26] 3s
+ext4/023            [11:20:27][   36.040722] run fstests ext4/023 at 2026-11-28 11:20:27
+ [11:20:29] 2s
+ext4/024           [expunged]
+ext4/025            [11:20:30][   39.781309] run fstests ext4/025 at 2026-11-28 11:20:30
+[   40.297020] EXT4-fs (pmem1): first meta block group too large: 842150400 (group descriptor block count 1)
+ [11:20:31] 1s
+ext4/026            [11:20:32][   41.147426] run fstests ext4/026 at 2026-11-28 11:20:32
+ [11:20:33] 1s
+ext4/027            [11:20:34][   43.218279] run fstests ext4/027 at 2026-11-28 11:20:34
+ [11:20:34] 0s
+ext4/028            [11:20:35][   44.610087] run fstests ext4/028 at 2026-11-28 11:20:35
+ [11:20:37] 2s
+ext4/029            [11:20:37][   46.789416] run fstests ext4/029 at 2026-11-28 11:20:37
+ [11:20:38] [not run]
+	ext4/029 -- This test requires a valid $SCRATCH_LOGDEV
+ext4/030            [11:20:38][   47.881426] run fstests ext4/030 at 2026-11-28 11:20:38
+ [11:20:39] 1s
+ext4/031            [11:20:40][   49.421794] run fstests ext4/031 at 2026-11-28 11:20:40
+[   49.981046] EXT4-fs (pmem1): Cannot use DAX on a filesystem that may contain inline data
+ [11:20:41] 1s
+ext4/032            [11:20:41][   50.936559] run fstests ext4/032 at 2026-11-28 11:20:41
+[   56.597518] set_capacity_and_notify: 10 callbacks suppressed
+ [11:20:50] 9s
+ext4/033            [11:20:50][   59.843637] run fstests ext4/033 at 2026-11-28 11:20:50
+ [11:20:51] [not run]
+	ext4/033 -- Cannot run tests with fsdax on zero devices.
+ext4/034            [11:20:52][   61.143884] run fstests ext4/034 at 2026-11-28 11:20:52
+[   61.864736] EXT4-fs mount: 76 callbacks suppressed
+ [11:20:52] 0s
+ext4/035            [11:20:53][   62.715654] run fstests ext4/035 at 2026-11-28 11:20:53
+ [11:20:54] [not run]
+	ext4/035 -- mount option "dax" not allowed in this test
+ext4/036            [11:20:54][   63.919381] run fstests ext4/036 at 2026-11-28 11:20:54
+ [11:20:55] 1s
+ext4/037            [11:20:56][   65.240654] run fstests ext4/037 at 2026-11-28 11:20:56
+[   65.615234] EXT4-fs (pmem1): required journal recovery suppressed and not mounted read-only
+ [11:20:56] 0s
+ext4/038            [11:20:57][   66.514635] run fstests ext4/038 at 2026-11-28 11:20:57
+[   66.862271] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 1
+[   66.862277] pmem1: lost filesystem error report for type 5 error -117
+[   66.923137] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 2
+[   66.923144] pmem1: lost filesystem error report for type 5 error -117
+[   66.985300] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 3
+[   66.985306] pmem1: lost filesystem error report for type 5 error -117
+[   67.048123] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 4
+[   67.048128] pmem1: lost filesystem error report for type 5 error -117
+[   67.103116] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 5
+[   67.103122] pmem1: lost filesystem error report for type 5 error -117
+[   67.160062] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 6
+[   67.160068] pmem1: lost filesystem error report for type 5 error -117
+[   67.220385] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 7
+[   67.220392] pmem1: lost filesystem error report for type 5 error -117
+[   67.268708] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 8
+[   67.268712] pmem1: lost filesystem error report for type 5 error -117
+[   67.321574] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 9
+[   67.321580] pmem1: lost filesystem error report for type 5 error -117
+[   67.370428] EXT4-fs error (device pmem1): ext4_orphan_get:1503: comm mount: bad orphan inode 10
+[   67.370433] pmem1: lost filesystem error report for type 5 error -117
+ [11:20:58] 1s
+ext4/039            [11:20:59][   68.435184] run fstests ext4/039 at 2026-11-28 11:20:59
+ [11:20:59] [not run]
+	ext4/039 -- mount option "dax" not allowed in this test
+ext4/042            [11:21:00][   69.531863] run fstests ext4/042 at 2026-11-28 11:21:00
+ [11:21:01] 1s
+ext4/043            [11:21:01][   70.989312] run fstests ext4/043 at 2026-11-28 11:21:01
+ [11:21:02] 1s
+ext4/044            [11:21:03][   72.463074] run fstests ext4/044 at 2026-11-28 11:21:03
+ [11:21:05] 2s
+ext4/045            [11:21:06][   75.786075] run fstests ext4/045 at 2026-11-28 11:21:06
+ [11:21:17] 11s
+ext4/046            [11:21:17][   87.008031] run fstests ext4/046 at 2026-11-28 11:21:17
+[   95.792183] EXT4-fs unmount: 2 callbacks suppressed
+ [11:21:35] 18s
+ext4/047            [11:21:36][  105.483996] run fstests ext4/047 at 2026-11-28 11:21:36
+[  106.110028] EXT4-fs (pmem1): Cannot use DAX on a filesystem that may contain inline data
+ [11:21:37] [not run]
+	ext4/047 -- Kernel doesn't support the ext4 feature(s): inline_data
+ext4/048            [11:21:38][  107.123215] run fstests ext4/048 at 2026-11-28 11:21:38
+ [11:21:42] 4s
+ext4/049            [11:21:43][  112.172762] run fstests ext4/049 at 2026-11-28 11:21:43
+ [11:21:48] 5s
+ext4/050            [11:21:49][  118.804835] run fstests ext4/050 at 2026-11-28 11:21:49
+ [11:21:51] 2s
+ext4/051            [11:21:51][  120.868067] run fstests ext4/051 at 2026-11-28 11:21:51
+[  121.266305] EXT4-fs (pmem1): shut down requested (1)
+[  121.266311] Aborting journal on device pmem1-8.
+[  121.372331] EXT4-fs (pmem1): shut down requested (2)
+[  121.372335] Aborting journal on device pmem1-8.
+ [11:21:52] 1s
+ext4/052            [11:21:53][  122.385015] run fstests ext4/052 at 2026-11-28 11:21:53
+[  123.185380] set_capacity_and_notify: 1 callbacks suppressed
+ [11:22:06] 13s
+ext4/053            [11:22:06][  135.954486] run fstests ext4/053 at 2026-11-28 11:22:06
+[  137.756167] EXT4-fs (pmem1): warning: mounting unchecked fs, running e2fsck is recommended
+[  137.794888] EXT4-fs: Ignoring sb option on remount
+[  137.843889] EXT4-fs: Ignoring sb option on remount
+[  138.677681] EXT4-fs: Ignoring removed oldalloc option
+[  138.705454] EXT4-fs: Ignoring removed oldalloc option
+[  138.769062] EXT4-fs: Ignoring removed orlov option
+[  138.785792] EXT4-fs: Ignoring removed orlov option
+[  139.337490] EXT4-fs: Ignoring removed bh option
+[  139.354107] EXT4-fs: Ignoring removed bh option
+[  139.427155] EXT4-fs: Ignoring removed nobh option
+[  139.475131] EXT4-fs: Ignoring removed nobh option
+[  140.010398] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.058115] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.085156] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.117037] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.147629] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.168069] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.203319] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.231402] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.264947] EXT4-fs: Mount option(s) incompatible with ext3
+[  140.323559] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  140.323563] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  140.392340] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  141.132999] EXT4-fs: journaled quota format not specified
+[  141.160325] EXT4-fs: journaled quota format not specified
+[  141.179380] EXT4-fs: journaled quota format not specified
+[  141.273552] EXT4-fs: journaled quota format not specified
+[  141.299998] EXT4-fs: journaled quota format not specified
+[  141.321766] EXT4-fs: journaled quota format not specified
+[  142.972662] EXT4-fs: Mount option(s) incompatible with ext3
+[  143.009838] EXT4-fs: Mount option(s) incompatible with ext3
+[  143.030358] EXT4-fs: Mount option(s) incompatible with ext3
+[  143.058904] EXT4-fs: Mount option(s) incompatible with ext3
+[  143.086092] EXT4-fs: Mount option(s) incompatible with ext3
+[  143.110062] EXT4-fs: Mount option(s) incompatible with ext3
+[  143.385342] EXT4-fs: Invalid want_extra_isize 512
+[  143.413043] EXT4-fs: Invalid want_extra_isize 512
+[  143.437835] EXT4-fs: Invalid want_extra_isize 512
+[  143.544697] EXT4-fs: Ignoring removed mblk_io_submit option
+[  143.567041] EXT4-fs: Ignoring removed mblk_io_submit option
+[  143.629337] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  143.652906] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  144.944981] EXT4-fs: Mount option(s) incompatible with ext3
+[  144.971143] EXT4-fs: Mount option(s) incompatible with ext3
+[  144.998261] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.028893] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.058377] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.081101] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.108622] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.142174] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.163566] EXT4-fs: Mount option(s) incompatible with ext3
+[  145.190856] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  145.297529] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  146.303419] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  146.326141] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  146.808971] EXT4-fs: Ignoring removed check option
+[  146.827226] EXT4-fs: Ignoring removed check option
+[  146.905108] EXT4-fs: Ignoring removed nocheck option
+[  146.924228] EXT4-fs: Ignoring removed nocheck option
+[  146.988908] EXT4-fs: Ignoring removed reservation option
+[  147.015731] EXT4-fs: Ignoring removed reservation option
+[  147.082067] EXT4-fs: Ignoring removed noreservation option
+[  147.100588] EXT4-fs: Ignoring removed noreservation option
+[  147.165645] EXT4-fs: Ignoring removed journal option
+[  147.185534] EXT4-fs: Ignoring removed journal option
+[  149.022278] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  149.143306] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  149.561669] EXT4-fs: Mount option(s) incompatible with ext3
+[  151.184835] EXT4-fs: old and new quota format mixing
+[  151.209243] EXT4-fs: old and new quota format mixing
+[  151.326791] EXT4-fs: old and new quota format mixing
+[  151.349398] EXT4-fs: old and new quota format mixing
+[  151.864839] EXT4-fs: old and new quota format mixing
+[  151.886029] EXT4-fs: old and new quota format mixing
+[  152.209085] EXT4-fs: user quota file already specified
+[  152.237696] EXT4-fs: user quota file already specified
+[  152.307440] EXT4-fs: group quota file already specified
+[  152.328106] EXT4-fs: group quota file already specified
+[  152.893397] EXT4-fs: old and new quota format mixing
+[  152.917268] EXT4-fs: old and new quota format mixing
+[  152.988477] EXT4-fs: old and new quota format mixing
+[  153.018982] EXT4-fs: old and new quota format mixing
+[  154.342147] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  154.534929] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  154.603674] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  154.645241] EXT4-fs: Cannot change data mode on remount
+[  154.669674] EXT4-fs: Mount option(s) incompatible with ext3
+[  154.724347] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  154.766281] EXT4-fs: Cannot change data mode on remount
+[  154.794693] EXT4-fs: Mount option(s) incompatible with ext3
+[  154.925551] EXT4-fs: Cannot change data mode on remount
+[  154.953706] EXT4-fs: Cannot change data mode on remount
+[  155.083018] EXT4-fs: Cannot change data mode on remount
+[  155.105364] EXT4-fs: Cannot change data mode on remount
+[  155.243761] EXT4-fs: Cannot change data mode on remount
+[  155.269603] EXT4-fs: Cannot change data mode on remount
+[  155.413001] EXT4-fs: Cannot change data mode on remount
+[  155.438118] EXT4-fs: Cannot change data mode on remount
+[  155.467334] operation not supported error, dev loop0, sector 0 op 0x9:(WRITE_ZEROES) flags 0x20800800 phys_seg 0 prio class 2
+[  155.597443] EXT4-fs: error: could not find journal device path
+[  155.627126] EXT4-fs: Cannot specify journal on remount
+[  155.650627] EXT4-fs: Cannot specify journal on remount
+[  155.676502] EXT4-fs (pmem1): failed to open journal device unknown-block(482,64) -ENXIO
+[  155.705773] EXT4-fs: Cannot specify journal on remount
+[  155.727655] EXT4-fs: Cannot specify journal on remount
+[  156.173093] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  156.196194] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  156.224562] EXT4-fs: user quota file already specified
+[  156.253433] EXT4-fs: user quota file already specified
+[  156.282606] EXT4-fs: group quota file already specified
+[  156.312632] EXT4-fs: group quota file already specified
+[  156.339554] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  156.372416] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  156.393730] EXT4-fs: Cannot change quota options when quota turned on
+[  156.421877] EXT4-fs: Cannot change quota options when quota turned on
+[  156.592961] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  156.635505] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  156.658802] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  156.934285] EXT4-fs: Cannot change quota options when quota turned on
+[  156.956917] EXT4-fs: Cannot change quota options when quota turned on
+[  156.982404] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  157.015394] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  157.040471] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  157.065788] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  157.096497] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  157.123056] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.003382] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.036511] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.120248] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.147685] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.207896] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.230965] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  158.437779] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.479015] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.510876] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.548869] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.600903] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.636735] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.690012] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.728398] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.764363] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  158.802101] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  158.827692] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  158.853216] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  160.124042] EXT4-fs (pmem1): warning: mounting unchecked fs, running e2fsck is recommended
+[  160.162060] EXT4-fs: Ignoring sb option on remount
+[  160.228038] EXT4-fs: Ignoring sb option on remount
+[  160.976774] EXT4-fs: Ignoring removed oldalloc option
+[  161.000816] EXT4-fs: Ignoring removed oldalloc option
+[  161.068785] EXT4-fs: Ignoring removed orlov option
+[  161.090353] EXT4-fs: Ignoring removed orlov option
+[  161.614223] EXT4-fs unmount: 360 callbacks suppressed
+[  161.622891] EXT4-fs: Ignoring removed bh option
+[  161.642002] EXT4-fs: Ignoring removed bh option
+[  161.712834] EXT4-fs: Ignoring removed nobh option
+[  161.731841] EXT4-fs: Ignoring removed nobh option
+[  162.704855] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  162.819637] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  163.536966] EXT4-fs: journaled quota format not specified
+[  163.572413] EXT4-fs: journaled quota format not specified
+[  163.593516] EXT4-fs: journaled quota format not specified
+[  163.707187] EXT4-fs: journaled quota format not specified
+[  163.738837] EXT4-fs: journaled quota format not specified
+[  163.760848] EXT4-fs: journaled quota format not specified
+[  166.034934] EXT4-fs: Invalid want_extra_isize 512
+[  166.065730] EXT4-fs: Invalid want_extra_isize 512
+[  166.085717] EXT4-fs: Invalid want_extra_isize 512
+[  166.204802] EXT4-fs: Ignoring removed mblk_io_submit option
+[  166.229503] EXT4-fs: Ignoring removed mblk_io_submit option
+[  166.313848] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  166.336812] EXT4-fs: Ignoring removed nomblk_io_submit option
+[  167.899278] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  168.057530] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  169.164880] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  169.187173] EXT4-fs: Ignoring removed prefetch_block_bitmaps option
+[  169.599775] EXT4-fs: Ignoring removed check option
+[  169.623740] EXT4-fs: Ignoring removed check option
+[  169.692177] EXT4-fs: Ignoring removed nocheck option
+[  169.713798] EXT4-fs: Ignoring removed nocheck option
+[  169.776545] EXT4-fs: Ignoring removed reservation option
+[  169.800508] EXT4-fs: Ignoring removed reservation option
+[  169.869920] EXT4-fs: Ignoring removed noreservation option
+[  169.892110] EXT4-fs: Ignoring removed noreservation option
+[  169.953156] EXT4-fs: Ignoring removed journal option
+[  169.975725] EXT4-fs: Ignoring removed journal option
+[  172.009267] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  172.213220] EXT4-fs (pmem1): mounting with "discard" option, but the device does not support discard
+[  173.351421] EXT4-fs: can't change dax mount option while remounting
+[  173.377908] EXT4-fs: can't change dax mount option while remounting
+[  173.475118] EXT4-fs: can't change dax mount option while remounting
+[  173.497978] EXT4-fs: can't change dax mount option while remounting
+[  173.530018] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  173.623054] EXT4-fs: can't mount with both data=journal and dax
+[  173.646995] EXT4-fs: can't mount with both data=journal and dax
+[  173.680893] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  173.799615] EXT4-fs: can't mount with both data=journal and dax
+[  173.826302] EXT4-fs: can't mount with both data=journal and dax
+[  173.855672] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  173.973831] EXT4-fs: can't change dax mount option while remounting
+[  174.004834] EXT4-fs: can't change dax mount option while remounting
+[  174.039289] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  174.157526] EXT4-fs: can't change dax mount option while remounting
+[  174.186151] EXT4-fs: can't change dax mount option while remounting
+[  175.962433] EXT4-fs: old and new quota format mixing
+[  175.989051] EXT4-fs: old and new quota format mixing
+[  176.117212] EXT4-fs: old and new quota format mixing
+[  176.142082] EXT4-fs: old and new quota format mixing
+[  176.616682] EXT4-fs: old and new quota format mixing
+[  176.640606] EXT4-fs: old and new quota format mixing
+[  176.905992] EXT4-fs: user quota file already specified
+[  176.932098] EXT4-fs: user quota file already specified
+[  177.015084] EXT4-fs: group quota file already specified
+[  177.041400] EXT4-fs: group quota file already specified
+[  177.654668] EXT4-fs: old and new quota format mixing
+[  177.678446] EXT4-fs: old and new quota format mixing
+[  177.762938] EXT4-fs: old and new quota format mixing
+[  177.784583] EXT4-fs: old and new quota format mixing
+[  179.236370] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  179.481911] EXT4-fs: Remounting file system with no journal so ignoring journalled data option
+[  179.545129] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  179.675297] EXT4-fs: Cannot change data mode on remount
+[  179.696591] EXT4-fs: Cannot change data mode on remount
+[  179.730267] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  179.872386] EXT4-fs: Cannot change data mode on remount
+[  179.895355] EXT4-fs: Cannot change data mode on remount
+[  180.074585] EXT4-fs: Cannot change data mode on remount
+[  180.097582] EXT4-fs: Cannot change data mode on remount
+[  180.215233] EXT4-fs: Cannot change data mode on remount
+[  180.236942] EXT4-fs: Cannot change data mode on remount
+[  180.343273] EXT4-fs: Cannot change data mode on remount
+[  180.366947] EXT4-fs: Cannot change data mode on remount
+[  180.473958] EXT4-fs: Cannot change data mode on remount
+[  180.495441] EXT4-fs: Cannot change data mode on remount
+[  180.645257] EXT4-fs: error: could not find journal device path
+[  180.673066] EXT4-fs: Cannot specify journal on remount
+[  180.694301] EXT4-fs: Cannot specify journal on remount
+[  180.718537] EXT4-fs (pmem1): failed to open journal device unknown-block(482,64) -ENXIO
+[  180.751106] EXT4-fs: Cannot specify journal on remount
+[  180.773580] EXT4-fs: Cannot specify journal on remount
+[  181.099404] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.124237] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.150067] EXT4-fs: user quota file already specified
+[  181.174687] EXT4-fs: user quota file already specified
+[  181.199422] EXT4-fs: group quota file already specified
+[  181.223876] EXT4-fs: group quota file already specified
+[  181.248736] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.276055] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.303612] EXT4-fs: Cannot change quota options when quota turned on
+[  181.330502] EXT4-fs: Cannot change quota options when quota turned on
+[  181.435897] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  181.471116] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  181.499593] EXT4-fs: Project quota feature not enabled. Cannot enable project quota enforcement.
+[  181.691408] EXT4-fs: Cannot change quota options when quota turned on
+[  181.716760] EXT4-fs: Cannot change quota options when quota turned on
+[  181.741872] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.767406] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.795011] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.822860] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.846983] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  181.873205] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  182.727487] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  182.750166] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  182.807501] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  182.828629] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  182.876711] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  182.897160] EXT4-fs: Cannot change journaled quota options when quota turned on
+[  183.141502] EXT4-fs (pmem1): Test dummy encryption mode enabled
+[  183.302656] EXT4-fs (pmem1): Test dummy encryption mode enabled
+[  183.428692] EXT4-fs (pmem1): Test dummy encryption mode enabled
+[  183.559448] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  183.588674] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  183.612322] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  183.764975] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  183.789097] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  183.816346] EXT4-fs (pmem1): Test dummy encryption mode enabled
+[  183.941213] EXT4-fs: Can't set or change test_dummy_encryption on remount
+[  183.966831] EXT4-fs: Conflicting test_dummy_encryption options
+[  184.011446] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.039960] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.072224] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.109400] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.147171] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.169608] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.205482] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.236807] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.260620] EXT4-fs: test_dummy_encryption requires encrypt feature
+[  184.295603] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  184.329527] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+[  184.365180] EXT4-fs: Value of option "test_dummy_encryption" is unrecognized
+ [11:22:55] 49s
+ext4/054            [11:22:56][  185.443659] run fstests ext4/054 at 2026-11-28 11:22:56
+ [11:22:56] [not run]
+	ext4/054 -- mount option "dax" not allowed in this test
+ext4/055            [11:22:57][  186.817155] run fstests ext4/055 at 2026-11-28 11:22:57
+ [11:22:58] [not run]
+	ext4/055 -- mount option "dax" not allowed in this test
+ext4/056            [11:22:59][  188.307065] run fstests ext4/056 at 2026-11-28 11:22:59
+[  188.781986] EXT4-fs (pmem1): Online resizing not supported with sparse_super2
+ [11:23:00] 1s
+ext4/057            [11:23:00][  189.850946] run fstests ext4/057 at 2026-11-28 11:23:00
+ [11:23:02] 2s
+ext4/058            [11:23:03][  192.267783] run fstests ext4/058 at 2026-11-28 11:23:03
+[  192.608074] EXT4-fs mount: 312 callbacks suppressed
+ [11:23:04] 1s
+ext4/059            [11:23:05][  194.152847] run fstests ext4/059 at 2026-11-28 11:23:05
+[  194.577277] EXT4-fs error (device pmem1): ext4_resize_begin:71: comm resize2fs: resize_inode disabled but reserved GDT blocks non-zero
+ [11:23:05] 0s
+ext4/060            [11:23:06][  195.600096] run fstests ext4/060 at 2026-11-28 11:23:06
+ [11:23:07] 1s
+ext4/061            [11:23:07][  196.877557] run fstests ext4/061 at 2026-11-28 11:23:07
+ [11:23:08] [not run]
+	ext4/061 -- write atomic not supported by this block device
+ext4/062            [11:23:09][  198.244980] run fstests ext4/062 at 2026-11-28 11:23:09
+ [11:23:09] [not run]
+	ext4/062 -- write atomic not supported by this block device
+ext4/063            [11:23:10][  199.509542] run fstests ext4/063 at 2026-11-28 11:23:10
+ [11:23:10] [not run]
+	ext4/063 -- multi-block atomic writes not supported by this filesystem
+ext4/271            [11:23:11][  200.836344] run fstests ext4/271 at 2026-11-28 11:23:11
+ [11:23:12] 1s
+ext4/301            [11:23:13][  202.487033] run fstests ext4/301 at 2026-11-28 11:23:13
+ [11:23:13] [not run]
+	ext4/301 -- ext4 online defrag not supported with DAX
+ext4/302            [11:23:14][  203.855965] run fstests ext4/302 at 2026-11-28 11:23:14
+ [11:23:15] [not run]
+	ext4/302 -- ext4 online defrag not supported with DAX
+ext4/303            [11:23:16][  205.092867] run fstests ext4/303 at 2026-11-28 11:23:16
+ [11:23:16] [not run]
+	ext4/303 -- ext4 online defrag not supported with DAX
+ext4/304            [11:23:17][  206.430373] run fstests ext4/304 at 2026-11-28 11:23:17
+ [11:23:17] [not run]
+	ext4/304 -- ext4 online defrag not supported with DAX
+ext4/305            [11:23:18][  207.967345] run fstests ext4/305 at 2026-11-28 11:23:18
+ [11:23:20] 2s
+ext4/306            [11:23:21][  210.511945] run fstests ext4/306 at 2026-11-28 11:23:21
+ [11:23:22] 1s
+ext4/307            [11:23:23][  212.803440] run fstests ext4/307 at 2026-11-28 11:23:23
+ [11:23:24] [not run]
+	ext4/307 -- ext4 online defrag not supported with DAX
+ext4/308            [11:23:25][  214.142769] run fstests ext4/308 at 2026-11-28 11:23:25
+ [11:23:25] [not run]
+	ext4/308 -- ext4 online defrag not supported with DAX
+generic/001         [11:23:26][  215.414556] run fstests generic/001 at 2026-11-28 11:23:26
+ [11:23:32] 6s
+generic/002         [11:23:33][  222.630400] run fstests generic/002 at 2026-11-28 11:23:33
+[  223.539937] EXT4-fs unmount: 25 callbacks suppressed
+ [11:23:34] 1s
+generic/003         [11:23:35][  224.415069] run fstests generic/003 at 2026-11-28 11:23:35
+ [11:23:45] 10s
+generic/004         [11:23:46][  235.559878] run fstests generic/004 at 2026-11-28 11:23:46
+ [11:23:47] 1s
+generic/005         [11:23:48][  237.124725] run fstests generic/005 at 2026-11-28 11:23:48
+ [11:23:48] 0s
+generic/006         [11:23:49][  238.728958] run fstests generic/006 at 2026-11-28 11:23:49
+ [11:23:50] 1s
+generic/007         [11:23:51][  240.423591] run fstests generic/007 at 2026-11-28 11:23:51
+ [11:23:52] 1s
+generic/008         [11:23:53][  242.173531] run fstests generic/008 at 2026-11-28 11:23:53
+ [11:23:54] 1s
+generic/009         [11:23:55][  244.363258] run fstests generic/009 at 2026-11-28 11:23:55
+ [11:23:57] 2s
+generic/010         [11:23:58][  247.463183] run fstests generic/010 at 2026-11-28 11:23:58
+ [11:23:58] [not run]
+	generic/010 -- /root/xfstests/src/dbtest not built
+generic/011         [11:23:59][  248.907172] run fstests generic/011 at 2026-11-28 11:23:59
+ [11:24:00] 1s
+generic/012         [11:24:01][  250.779585] run fstests generic/012 at 2026-11-28 11:24:01
+ [11:24:02] 1s
+generic/013         [11:24:03][  252.916119] run fstests generic/013 at 2026-11-28 11:24:03
+ [11:24:06] 3s
+generic/014         [11:24:07][  256.936095] run fstests generic/014 at 2026-11-28 11:24:07
+ [11:24:11] 4s
+generic/015         [11:24:11][  260.942858] run fstests generic/015 at 2026-11-28 11:24:11
+ [11:24:12] 1s
+generic/016         [11:24:13][  262.510392] run fstests generic/016 at 2026-11-28 11:24:13
+ [11:24:14] 1s
+generic/017         [11:24:15][  264.520649] run fstests generic/017 at 2026-11-28 11:24:15
+ [11:24:51] 36s
+generic/018         [11:24:51][  300.979969] run fstests generic/018 at 2026-11-28 11:24:51
+ [11:24:52] [not run]
+	generic/018 -- ext4 online defrag not supported with DAX
+generic/020         [11:24:53][  302.258288] run fstests generic/020 at 2026-11-28 11:24:53
+ [11:24:54] 1s
+generic/021         [11:24:55][  304.694976] run fstests generic/021 at 2026-11-28 11:24:55
+ [11:24:56] 1s
+generic/022         [11:24:58][  307.112911] run fstests generic/022 at 2026-11-28 11:24:58
+ [11:24:59] 1s
+generic/023         [11:25:00][  309.728745] run fstests generic/023 at 2026-11-28 11:25:00
+ [11:25:01] 1s
+generic/024         [11:25:02][  311.857802] run fstests generic/024 at 2026-11-28 11:25:02
+ [11:25:04] 2s
+generic/025         [11:25:05][  314.305066] run fstests generic/025 at 2026-11-28 11:25:05
+ [11:25:06] 1s
+generic/026         [11:25:08][  317.140355] run fstests generic/026 at 2026-11-28 11:25:08
+ [11:25:08] [not run]
+	generic/026 -- ext4 does not define maximum ACL count
+generic/027         [11:25:09][  318.400665] run fstests generic/027 at 2026-11-28 11:25:09
+ [11:26:33] 84s
+generic/028         [11:26:34][  403.868416] run fstests generic/028 at 2026-11-28 11:26:34
+ [11:26:40] 6s
+generic/029         [11:26:41][  410.115218] run fstests generic/029 at 2026-11-28 11:26:41
+ [11:26:41] 0s
+generic/030         [11:26:42][  411.341993] run fstests generic/030 at 2026-11-28 11:26:42
+ [11:26:43] 1s
+generic/031         [11:26:44][  413.069544] run fstests generic/031 at 2026-11-28 11:26:44
+ [11:26:44] 0s
+generic/032         [11:26:45][  414.844044] run fstests generic/032 at 2026-11-28 11:26:45
+ [11:26:58] 13s
+generic/033         [11:26:59][  428.682666] run fstests generic/033 at 2026-11-28 11:26:59
+ [11:27:00] 1s
+generic/034         [11:27:01][  430.965266] run fstests generic/034 at 2026-11-28 11:27:01
+ [11:27:02] [not run]
+	generic/034 -- Cannot run tests with fsdax on flakey devices.
+generic/035         [11:27:03][  432.322104] run fstests generic/035 at 2026-11-28 11:27:03
+ [11:27:03] 0s
+generic/036         [11:27:04][  433.593461] run fstests generic/036 at 2026-11-28 11:27:04
+ [11:27:15] 11s
+generic/037         [11:27:16][  445.756180] run fstests generic/037 at 2026-11-28 11:27:16
+ [11:27:30] 14s
+generic/038         [11:27:31][  460.362294] run fstests generic/038 at 2026-11-28 11:27:31
+ [11:27:31] [not run]
+	generic/038 -- This test requires at least 10GB free on /vdc to run
+generic/039         [11:27:32][  461.846252] run fstests generic/039 at 2026-11-28 11:27:32
+ [11:27:33] [not run]
+	generic/039 -- Cannot run tests with fsdax on flakey devices.
+generic/040         [11:27:34][  463.937843] run fstests generic/040 at 2026-11-28 11:27:34
+ [11:27:35] [not run]
+	generic/040 -- Cannot run tests with fsdax on flakey devices.
+generic/041         [11:27:36][  465.425552] run fstests generic/041 at 2026-11-28 11:27:36
+ [11:27:36] [not run]
+	generic/041 -- Cannot run tests with fsdax on flakey devices.
+generic/042        [expunged]
+generic/043         [11:27:38][  467.578618] run fstests generic/043 at 2026-11-28 11:27:38
+[  468.008458] EXT4-fs (pmem1): shut down requested (1)
+[  468.008464] Aborting journal on device pmem1-8.
+[  481.867058] EXT4-fs (pmem1): shut down requested (2)
+[  481.867073] Aborting journal on device pmem1-8.
+ [11:28:19] 41s
+generic/044        [expunged]
+generic/045        [expunged]
+generic/046        [expunged]
+generic/047         [11:28:24][  513.114073] run fstests generic/047 at 2026-11-28 11:28:24
+[  513.551012] EXT4-fs (pmem1): shut down requested (1)
+[  513.551019] Aborting journal on device pmem1-8.
+[  517.674285] EXT4-fs (pmem1): shut down requested (2)
+[  517.674291] Aborting journal on device pmem1-8.
+ [11:28:54] 30s
+generic/048         [11:28:55][  544.484741] run fstests generic/048 at 2026-11-28 11:28:55
+[  545.033968] EXT4-fs (pmem1): shut down requested (1)
+[  545.033974] Aborting journal on device pmem1-8.
+ [11:28:56] [not run]
+	generic/048 -- This test requires at least 10GB free on /vdc to run
+generic/049         [11:28:57][  546.149343] run fstests generic/049 at 2026-11-28 11:28:57
+[  546.739530] EXT4-fs (pmem1): shut down requested (1)
+[  546.739536] Aborting journal on device pmem1-8.
+[  550.539044] EXT4-fs (pmem1): shut down requested (2)
+[  550.539051] Aborting journal on device pmem1-8.
+ [11:29:26] 29s
+generic/050         [11:29:26][  575.876516] run fstests generic/050 at 2026-11-28 11:29:26
+[  576.313787] EXT4-fs (pmem1): shut down requested (1)
+[  576.313793] Aborting journal on device pmem1-8.
+[  576.550769] EXT4-fs (pmem1): shut down requested (1)
+[  576.551156] Aborting journal on device pmem1-8.
+[  576.607041] EXT4-fs (pmem1): write access unavailable, cannot proceed (try mounting with noload)
+ [11:29:27] 1s
+generic/051         [11:29:28][  577.741233] run fstests generic/051 at 2026-11-28 11:29:28
+[  578.285201] EXT4-fs (pmem1): shut down requested (1)
+[  578.285206] Aborting journal on device pmem1-8.
+[  643.860074] EXT4-fs (pmem1): shut down requested (2)
+[  643.860081] Aborting journal on device pmem1-8.
+ [11:30:42] 74s
+generic/052         [11:30:44][  653.385052] run fstests generic/052 at 2026-11-28 11:30:44
+[  653.883898] EXT4-fs (pmem1): shut down requested (1)
+[  653.883904] Aborting journal on device pmem1-8.
+[  654.026733] EXT4-fs (pmem1): shut down requested (1)
+[  654.026834] Aborting journal on device pmem1-8.
+ [11:30:45] 1s
+generic/053         [11:30:46][  655.033506] run fstests generic/053 at 2026-11-28 11:30:46
+ [11:30:46] 0s
+generic/054         [11:30:48][  657.300860] run fstests generic/054 at 2026-11-28 11:30:48
+[  657.777163] EXT4-fs (pmem1): shut down requested (1)
+[  657.777169] Aborting journal on device pmem1-8.
+[  658.669760] EXT4-fs (pmem1): shut down requested (1)
+[  658.669870] Aborting journal on device pmem1-8.
+[  659.669343] EXT4-fs (pmem1): shut down requested (1)
+[  659.669526] Aborting journal on device pmem1-8.
+[  659.945784] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  659.945788] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  660.684280] EXT4-fs (pmem1): shut down requested (1)
+[  660.684755] Aborting journal on device pmem1-8.
+[  660.749125] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  661.659867] EXT4-fs (pmem1): shut down requested (1)
+[  661.659917] Aborting journal on device pmem1-8.
+[  662.760879] EXT4-fs (pmem1): shut down requested (1)
+[  662.760950] Aborting journal on device pmem1-8.
+[  663.738473] EXT4-fs (pmem1): shut down requested (1)
+[  663.739015] Aborting journal on device pmem1-8.
+[  664.025080] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  664.675870] EXT4-fs (pmem1): shut down requested (1)
+[  664.676583] Aborting journal on device pmem1-8.
+[  664.738175] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  665.697297] EXT4-fs (pmem1): shut down requested (1)
+[  665.697753] Aborting journal on device pmem1-8.
+[  666.643390] EXT4-fs (pmem1): shut down requested (1)
+[  666.643485] Aborting journal on device pmem1-8.
+[  667.676683] EXT4-fs (pmem1): shut down requested (1)
+[  667.677535] Aborting journal on device pmem1-8.
+[  668.029557] EXT4-fs (pmem1): shut down requested (1)
+[  668.029692] Aborting journal on device pmem1-8.
+[  668.399199] EXT4-fs (pmem1): shut down requested (1)
+[  668.399767] Aborting journal on device pmem1-8.
+[  668.720372] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  668.785007] EXT4-fs (pmem1): shut down requested (1)
+[  668.785111] Aborting journal on device pmem1-8.
+[  668.853543] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  669.181314] EXT4-fs (pmem1): shut down requested (1)
+[  669.181562] Aborting journal on device pmem1-8.
+[  669.500859] EXT4-fs (pmem1): shut down requested (1)
+[  669.500978] Aborting journal on device pmem1-8.
+[  669.844433] EXT4-fs (pmem1): shut down requested (1)
+[  669.844652] Aborting journal on device pmem1-8.
+[  670.156775] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  670.195765] EXT4-fs (pmem1): shut down requested (1)
+[  670.195870] Aborting journal on device pmem1-8.
+[  670.255244] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  670.534563] EXT4-fs (pmem1): shut down requested (1)
+[  670.534680] Aborting journal on device pmem1-8.
+[  670.921169] EXT4-fs (pmem1): shut down requested (1)
+[  670.922261] Aborting journal on device pmem1-8.
+[  671.281778] EXT4-fs (pmem1): shut down requested (1)
+[  671.281919] Aborting journal on device pmem1-8.
+ [11:31:02] 14s
+generic/055         [11:31:04][  673.137936] run fstests generic/055 at 2026-11-28 11:31:04
+[  673.550283] EXT4-fs (pmem1): shut down requested (1)
+[  673.550289] Aborting journal on device pmem1-8.
+[  674.217608] EXT4-fs (pmem1): shut down requested (1)
+[  674.226504] Aborting journal on device pmem1-8.
+[  675.127193] EXT4-fs (pmem1): shut down requested (1)
+[  675.136340] Aborting journal on device pmem1-8.
+[  675.531251] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  675.531255] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[  675.966541] EXT4-fs (pmem1): shut down requested (1)
+[  675.976648] Aborting journal on device pmem1-8.
+[  676.078169] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  676.840246] EXT4-fs (pmem1): shut down requested (1)
+[  676.851126] Aborting journal on device pmem1-8.
+[  677.780103] EXT4-fs (pmem1): shut down requested (1)
+[  677.789867] Aborting journal on device pmem1-8.
+[  678.849640] EXT4-fs (pmem1): shut down requested (1)
+[  678.860632] Aborting journal on device pmem1-8.
+[  679.277315] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  679.280485] EXT4-fs mount: 69 callbacks suppressed
+[  679.741157] EXT4-fs (pmem1): shut down requested (1)
+[  679.749633] Aborting journal on device pmem1-8.
+[  679.837217] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  680.737254] EXT4-fs (pmem1): shut down requested (1)
+[  680.746680] Aborting journal on device pmem1-8.
+[  681.854314] EXT4-fs (pmem1): shut down requested (1)
+[  681.865328] Aborting journal on device pmem1-8.
+[  682.659853] EXT4-fs (pmem1): shut down requested (1)
+[  682.670027] Aborting journal on device pmem1-8.
+ [11:31:14] 10s
+generic/056         [11:31:15][  684.242655] run fstests generic/056 at 2026-11-28 11:31:15
+ [11:31:15] [not run]
+	generic/056 -- Cannot run tests with fsdax on flakey devices.
+generic/057         [11:31:16][  685.579738] run fstests generic/057 at 2026-11-28 11:31:16
+ [11:31:17] [not run]
+	generic/057 -- Cannot run tests with fsdax on flakey devices.
+generic/058         [11:31:18][  687.053500] run fstests generic/058 at 2026-11-28 11:31:18
+ [11:31:19] 1s
+generic/059         [11:31:19][  688.997023] run fstests generic/059 at 2026-11-28 11:31:19
+ [11:31:20] [not run]
+	generic/059 -- Cannot run tests with fsdax on flakey devices.
+generic/060         [11:31:21][  690.397768] run fstests generic/060 at 2026-11-28 11:31:21
+ [11:31:22] 1s
+generic/061         [11:31:23][  692.486160] run fstests generic/061 at 2026-11-28 11:31:23
+ [11:31:24] 1s
+generic/062         [11:31:25][  694.506845] run fstests generic/062 at 2026-11-28 11:31:25
+ [11:31:28] 3s
+generic/063         [11:31:29][  698.447042] run fstests generic/063 at 2026-11-28 11:31:29
+ [11:31:30] 1s
+generic/064         [11:31:31][  700.444590] run fstests generic/064 at 2026-11-28 11:31:31
+ [11:31:33] 2s
+generic/065         [11:31:34][  703.361483] run fstests generic/065 at 2026-11-28 11:31:34
+ [11:31:34] [not run]
+	generic/065 -- Cannot run tests with fsdax on flakey devices.
+generic/066         [11:31:35][  704.793547] run fstests generic/066 at 2026-11-28 11:31:35
+ [11:31:36] [not run]
+	generic/066 -- Cannot run tests with fsdax on flakey devices.
+generic/067         [11:31:37][  706.504131] run fstests generic/067 at 2026-11-28 11:31:37
+[  707.072418] EXT4-fs (loop0): unable to read superblock
+[  707.107829] XFS (pmem1): Invalid superblock magic number
+ [11:31:38] 1s
+generic/068         [11:31:39][  708.332755] run fstests generic/068 at 2026-11-28 11:31:39
+ [11:32:22] 43s
+generic/069         [11:32:23][  752.697867] run fstests generic/069 at 2026-11-28 11:32:23
+ [11:32:33] 10s
+generic/070         [11:32:33][  762.978496] run fstests generic/070 at 2026-11-28 11:32:33
+ [11:32:35] 2s
+generic/071         [11:32:36][  765.558195] run fstests generic/071 at 2026-11-28 11:32:36
+ [11:32:37] 1s
+generic/072         [11:32:38][  767.109514] run fstests generic/072 at 2026-11-28 11:32:38
+ [11:33:00] 22s
+generic/073         [11:33:01][  790.720380] run fstests generic/073 at 2026-11-28 11:33:01
+ [11:33:02] [not run]
+	generic/073 -- Cannot run tests with fsdax on flakey devices.
+generic/074         [11:33:02][  791.975527] run fstests generic/074 at 2026-11-28 11:33:02
+ [11:33:26] 24s
+generic/075         [11:33:28][  817.251407] run fstests generic/075 at 2026-11-28 11:33:28
+ [11:33:31] 3s
+generic/076         [11:33:32][  821.377025] run fstests generic/076 at 2026-11-28 11:33:32
+ [11:33:33] 1s
+generic/077         [11:33:34][  823.238215] run fstests generic/077 at 2026-11-28 11:33:34
+ [11:33:40] 6s
+generic/078         [11:33:40][  829.790855] run fstests generic/078 at 2026-11-28 11:33:40
+ [11:33:42] 2s
+generic/079         [11:33:43][  832.180403] run fstests generic/079 at 2026-11-28 11:33:43
+ [11:33:43] 0s
+generic/080         [11:33:45][  834.054606] run fstests generic/080 at 2026-11-28 11:33:45
+ [11:33:47] 2s
+generic/081         [11:33:48][  837.211359] run fstests generic/081 at 2026-11-28 11:33:48
+ [11:33:48] [not run]
+	generic/081 -- Cannot run tests with fsdax on snapshot devices.
+generic/082         [11:33:50][  839.144726] run fstests generic/082 at 2026-11-28 11:33:50
+ [11:33:51] 1s
+generic/083         [11:33:52][  841.502430] run fstests generic/083 at 2026-11-28 11:33:52
+ [11:33:54] 2s
+generic/084         [11:33:54][  843.973174] run fstests generic/084 at 2026-11-28 11:33:54
+ [11:34:00] 6s
+generic/085        [expunged]
+generic/086         [11:34:03][  852.333383] run fstests generic/086 at 2026-11-28 11:34:03
+ [11:34:04] 1s
+generic/087         [11:34:05][  854.871037] run fstests generic/087 at 2026-11-28 11:34:05
+ [11:34:06] 1s
+generic/088         [11:34:07][  856.618022] run fstests generic/088 at 2026-11-28 11:34:07
+ [11:34:08] 1s
+generic/089         [11:34:09][  858.579117] run fstests generic/089 at 2026-11-28 11:34:09
+ [11:34:17] 9s
+generic/090         [11:34:19][  868.055359] run fstests generic/090 at 2026-11-28 11:34:19
+ [11:34:19] [not run]
+	generic/090 -- Cannot run tests with fsdax on flakey devices.
+generic/091         [11:34:20][  869.324683] run fstests generic/091 at 2026-11-28 11:34:20
+ [11:34:22] 2s
+generic/092         [11:34:23][  872.689576] run fstests generic/092 at 2026-11-28 11:34:23
+ [11:34:24] 1s
+generic/093         [11:34:25][  874.505112] run fstests generic/093 at 2026-11-28 11:34:25
+ [11:34:26] 1s
+generic/094         [11:34:27][  876.882935] run fstests generic/094 at 2026-11-28 11:34:27
+ [11:34:29] 2s
+generic/095         [11:34:30][  879.105999] run fstests generic/095 at 2026-11-28 11:34:30
+ [11:34:31] 1s
+generic/096         [11:34:32][  881.821957] run fstests generic/096 at 2026-11-28 11:34:32
+ [11:34:33] 1s
+generic/097         [11:34:34][  883.451496] run fstests generic/097 at 2026-11-28 11:34:34
+ [11:34:35] 1s
+generic/098         [11:34:36][  885.715954] run fstests generic/098 at 2026-11-28 11:34:36
+ [11:34:37] 1s
+generic/099         [11:34:38][  887.506731] run fstests generic/099 at 2026-11-28 11:34:38
+ [11:34:39] 1s
+generic/100         [11:34:40][  889.853906] run fstests generic/100 at 2026-11-28 11:34:40
+ [11:35:16] 36s
+generic/101         [11:35:17][  926.944323] run fstests generic/101 at 2026-11-28 11:35:17
+ [11:35:18] [not run]
+	generic/101 -- Cannot run tests with fsdax on flakey devices.
+generic/102         [11:35:19][  928.605432] run fstests generic/102 at 2026-11-28 11:35:19
+ [11:35:21] 2s
+generic/103         [11:35:23][  932.060557] run fstests generic/103 at 2026-11-28 11:35:23
+ [11:35:24] 1s
+generic/104         [11:35:25][  934.356868] run fstests generic/104 at 2026-11-28 11:35:25
+ [11:35:25] [not run]
+	generic/104 -- Cannot run tests with fsdax on flakey devices.
+generic/105         [11:35:26][  936.017519] run fstests generic/105 at 2026-11-28 11:35:27
+ [11:35:27] 1s
+generic/106         [11:35:28][  937.704889] run fstests generic/106 at 2026-11-28 11:35:28
+ [11:35:29] [not run]
+	generic/106 -- Cannot run tests with fsdax on flakey devices.
+generic/107         [11:35:30][  939.381827] run fstests generic/107 at 2026-11-28 11:35:30
+ [11:35:30] [not run]
+	generic/107 -- Cannot run tests with fsdax on flakey devices.
+generic/108         [11:35:31][  940.766795] run fstests generic/108 at 2026-11-28 11:35:31
+ [11:35:32] [not run]
+	generic/108 -- scsi_debug module not found
+generic/109         [11:35:33][  942.788699] run fstests generic/109 at 2026-11-28 11:35:33
+ [11:35:35] 2s
+generic/112         [11:35:37][  946.220596] run fstests generic/112 at 2026-11-28 11:35:37
+ [11:35:41] 4s
+generic/113         [11:35:42][  951.313895] run fstests generic/113 at 2026-11-28 11:35:42
+ [11:35:44] 2s
+generic/114         [11:35:45][  954.927728] run fstests generic/114 at 2026-11-28 11:35:45
+ [11:35:46] 1s
+generic/117         [11:35:48][  957.254780] run fstests generic/117 at 2026-11-28 11:35:48
+ [11:35:49] 1s
+generic/120         [11:35:51][  960.137042] run fstests generic/120 at 2026-11-28 11:35:51
+ [11:36:06] 15s
+generic/123         [11:36:08][  977.031368] run fstests generic/123 at 2026-11-28 11:36:08
+ [11:36:08] 0s
+generic/124         [11:36:09][  978.731513] run fstests generic/124 at 2026-11-28 11:36:09
+ [11:36:13] 4s
+generic/125         [11:36:13][  982.981476] run fstests generic/125 at 2026-11-28 11:36:13
+ [11:37:15] 62s
+generic/126         [11:37:16][ 1045.640672] run fstests generic/126 at 2026-11-28 11:37:16
+ [11:37:17] 1s
+generic/127         [11:37:18][ 1047.649966] run fstests generic/127 at 2026-11-28 11:37:18
+ [11:37:29] 11s
+generic/128         [11:37:30][ 1059.947988] run fstests generic/128 at 2026-11-28 11:37:30
+ [11:37:31] 1s
+generic/129         [11:37:32][ 1061.502426] run fstests generic/129 at 2026-11-28 11:37:32
+ [11:37:34] 2s
+generic/130         [11:37:35][ 1064.830178] run fstests generic/130 at 2026-11-28 11:37:35
+ [11:37:39] 4s
+generic/131         [11:37:40][ 1069.741857] run fstests generic/131 at 2026-11-28 11:37:40
+ [11:37:42] 2s
+generic/132         [11:37:43][ 1072.394535] run fstests generic/132 at 2026-11-28 11:37:43
+ [11:38:04] 21s
+generic/133         [11:38:05][ 1094.282185] run fstests generic/133 at 2026-11-28 11:38:05
+ [11:38:07] 2s
+generic/135         [11:38:08][ 1097.713697] run fstests generic/135 at 2026-11-28 11:38:08
+ [11:38:09] 1s
+generic/141         [11:38:10][ 1099.194598] run fstests generic/141 at 2026-11-28 11:38:10
+ [11:38:10] 0s
+generic/169         [11:38:11][ 1100.673654] run fstests generic/169 at 2026-11-28 11:38:11
+ [11:38:12] 1s
+generic/177         [11:38:13][ 1102.611497] run fstests generic/177 at 2026-11-28 11:38:13
+ [11:38:14] [not run]
+	generic/177 -- Cannot run tests with fsdax on flakey devices.
+generic/184         [11:38:15][ 1104.064903] run fstests generic/184 at 2026-11-28 11:38:15
+ [11:38:15] 0s
+generic/192         [11:38:16][ 1105.598641] run fstests generic/192 at 2026-11-28 11:38:16
+ [11:38:22] 6s
+generic/193         [11:38:23][ 1112.114534] run fstests generic/193 at 2026-11-28 11:38:23
+ [11:38:24] 1s
+generic/198         [11:38:25][ 1114.693831] run fstests generic/198 at 2026-11-28 11:38:25
+ [11:38:26] 1s
+generic/204         [11:38:27][ 1116.310805] run fstests generic/204 at 2026-11-28 11:38:27
+ [11:40:30] 123s
+generic/207         [11:40:31][ 1240.386239] run fstests generic/207 at 2026-11-28 11:40:31
+ [11:40:32] 1s
+generic/208         [11:40:33][ 1242.219226] run fstests generic/208 at 2026-11-28 11:40:33
+ [11:43:53] 200s
+generic/209         [11:43:55][ 1444.537880] run fstests generic/209 at 2026-11-28 11:43:55
+ [11:44:26] 31s
+generic/210         [11:44:26][ 1475.830312] run fstests generic/210 at 2026-11-28 11:44:26
+ [11:44:27] 1s
+generic/211         [11:44:28][ 1477.115023] run fstests generic/211 at 2026-11-28 11:44:28
+ [11:44:29] 1s
+generic/212         [11:44:30][ 1479.519389] run fstests generic/212 at 2026-11-28 11:44:30
+ [11:44:31] 1s
+generic/213         [11:44:32][ 1481.106247] run fstests generic/213 at 2026-11-28 11:44:32
+ [11:44:32] 0s
+generic/214         [11:44:33][ 1482.477908] run fstests generic/214 at 2026-11-28 11:44:33
+ [11:44:34] 1s
+generic/215         [11:44:34][ 1483.683799] run fstests generic/215 at 2026-11-28 11:44:34
+ [11:44:37] 3s
+generic/219         [11:44:37][ 1486.775708] run fstests generic/219 at 2026-11-28 11:44:37
+ [11:44:38] 1s
+generic/221         [11:44:39][ 1488.298509] run fstests generic/221 at 2026-11-28 11:44:39
+ [11:44:40] 1s
+generic/223        [expunged]
+generic/224         [11:44:41][ 1490.968416] run fstests generic/224 at 2026-11-28 11:44:41
+ [11:44:52] 11s
+generic/225         [11:44:53][ 1502.184373] run fstests generic/225 at 2026-11-28 11:44:53
+ [11:44:54] 1s
+generic/226         [11:44:54][ 1503.732753] run fstests generic/226 at 2026-11-28 11:44:54
+ [11:44:55] 1s
+generic/228         [11:44:56][ 1505.441831] run fstests generic/228 at 2026-11-28 11:44:56
+ [11:44:56] 0s
+generic/230         [11:44:57][ 1506.522994] run fstests generic/230 at 2026-11-28 11:44:57
+ [11:45:10] 13s
+generic/231         [11:45:11][ 1520.033928] run fstests generic/231 at 2026-11-28 11:45:11
+ [11:45:35] 24s
+generic/232         [11:45:36][ 1545.911613] run fstests generic/232 at 2026-11-28 11:45:36
+ [11:45:38] 2s
+generic/233         [11:45:38][ 1547.761842] run fstests generic/233 at 2026-11-28 11:45:38
+ [11:45:39] 1s
+generic/234         [11:45:40][ 1549.567540] run fstests generic/234 at 2026-11-28 11:45:40
+ [11:45:47] 7s
+generic/235         [11:45:48][ 1557.207203] run fstests generic/235 at 2026-11-28 11:45:48
+ [11:45:48] 0s
+generic/236         [11:45:49][ 1558.507423] run fstests generic/236 at 2026-11-28 11:45:49
+ [11:45:50] 1s
+generic/237         [11:45:51][ 1560.632659] run fstests generic/237 at 2026-11-28 11:45:51
+ [11:45:52] 1s
+generic/239         [11:45:52][ 1561.787870] run fstests generic/239 at 2026-11-28 11:45:52
+ [11:46:16] 24s
+generic/240         [11:46:17][ 1586.211135] run fstests generic/240 at 2026-11-28 11:46:17
+ [11:46:17] 0s
+generic/241         [11:46:18][ 1587.371513] run fstests generic/241 at 2026-11-28 11:46:18
+ [11:47:31] 73s
+generic/244         [11:47:32][ 1661.020697] run fstests generic/244 at 2026-11-28 11:47:32
+ [11:47:37] 6s
+generic/245         [11:47:37][ 1666.690635] run fstests generic/245 at 2026-11-28 11:47:37
+ [11:47:38] 1s
+generic/246         [11:47:38][ 1667.785149] run fstests generic/246 at 2026-11-28 11:47:38
+ [11:47:39] 1s
+generic/247         [11:47:39][ 1668.833897] run fstests generic/247 at 2026-11-28 11:47:39
+ [11:47:43] 4s
+generic/248         [11:47:44][ 1673.731992] run fstests generic/248 at 2026-11-28 11:47:44
+ [11:47:45] 1s
+generic/249         [11:47:45][ 1674.862137] run fstests generic/249 at 2026-11-28 11:47:45
+ [11:47:46] 1s
+generic/250         [11:47:46][ 1675.907942] run fstests generic/250 at 2026-11-28 11:47:46
+ [11:47:47] [not run]
+	generic/250 -- Cannot run tests with fsdax on error devices.
+generic/251         [11:47:47][ 1676.905439] run fstests generic/251 at 2026-11-28 11:47:47
+ [11:47:48] [not run]
+	generic/251 -- FITRIM not supported on /vdc
+generic/252         [11:47:49][ 1678.651068] run fstests generic/252 at 2026-11-28 11:47:49
+ [11:47:50] [not run]
+	generic/252 -- Cannot run tests with fsdax on error devices.
+generic/255         [11:47:50][ 1679.969835] run fstests generic/255 at 2026-11-28 11:47:50
+ [11:47:52] 2s
+generic/256         [11:47:52][ 1681.937578] run fstests generic/256 at 2026-11-28 11:47:52
+ [11:48:23] 31s
+generic/257         [11:48:23][ 1712.841410] run fstests generic/257 at 2026-11-28 11:48:23
+ [11:48:24] 1s
+generic/258         [11:48:26][ 1715.138395] run fstests generic/258 at 2026-11-28 11:48:26
+ [11:48:26] 0s
+generic/260         [11:48:27][ 1716.672131] run fstests generic/260 at 2026-11-28 11:48:27
+ [11:48:27] [not run]
+	generic/260 -- FITRIM not supported on /vdc
+generic/263         [11:48:29][ 1718.581069] run fstests generic/263 at 2026-11-28 11:48:29
+ [11:48:30] 1s
+generic/269         [11:48:31][ 1720.150013] run fstests generic/269 at 2026-11-28 11:48:31
+ [11:48:53] 22s
+generic/270         [11:48:53][ 1742.696889] run fstests generic/270 at 2026-11-28 11:48:53
+ [11:49:16] 23s
+generic/273         [11:49:17][ 1766.650781] run fstests generic/273 at 2026-11-28 11:49:17
+ [11:49:21] 4s
+generic/274         [11:49:22][ 1771.031250] run fstests generic/274 at 2026-11-28 11:49:22
+ [11:49:27] 5s
+generic/275         [11:49:28][ 1777.414641] run fstests generic/275 at 2026-11-28 11:49:28
+ [11:49:29] 1s
+generic/277         [11:49:31][ 1780.031115] run fstests generic/277 at 2026-11-28 11:49:31
+ [11:49:32] 1s
+generic/280         [11:49:33][ 1782.985899] run fstests generic/280 at 2026-11-28 11:49:33
+ [11:49:35] 2s
+generic/285         [11:49:37][ 1786.043325] run fstests generic/285 at 2026-11-28 11:49:37
+ [11:49:37] 0s
+generic/286         [11:49:39][ 1788.759273] run fstests generic/286 at 2026-11-28 11:49:39
+ [11:49:40] 1s
+generic/288         [11:49:42][ 1791.625020] run fstests generic/288 at 2026-11-28 11:49:42
+ [11:49:42] [not run]
+	generic/288 -- FITRIM not supported on /vdc
+generic/294         [11:49:45][ 1794.493209] run fstests generic/294 at 2026-11-28 11:49:45
+ [11:49:45] 0s
+generic/299         [11:49:48][ 1797.022926] run fstests generic/299 at 2026-11-28 11:49:48
+ [11:50:39] 51s
+generic/300         [11:50:39][ 1848.760649] run fstests generic/300 at 2026-11-28 11:50:39
+ [11:50:41] 2s
+generic/306         [11:50:42][ 1851.832093] run fstests generic/306 at 2026-11-28 11:50:42
+ [11:50:43] 1s
+generic/307         [11:50:44][ 1853.504162] run fstests generic/307 at 2026-11-28 11:50:44
+ [11:50:46] 2s
+generic/308         [11:50:46][ 1855.693084] run fstests generic/308 at 2026-11-28 11:50:46
+ [11:50:47] 1s
+generic/309         [11:50:47][ 1856.754789] run fstests generic/309 at 2026-11-28 11:50:47
+ [11:50:49] 2s
+generic/310         [11:50:49][ 1858.732755] run fstests generic/310 at 2026-11-28 11:50:49
+ [11:51:58] 69s
+generic/311         [11:51:59][ 1928.278807] run fstests generic/311 at 2026-11-28 11:51:59
+ [11:51:59] [not run]
+	generic/311 -- Cannot run tests with fsdax on flakey devices.
+generic/312         [11:52:00][ 1929.273374] run fstests generic/312 at 2026-11-28 11:52:00
+ [11:52:00] 0s
+generic/313         [11:52:01][ 1930.426180] run fstests generic/313 at 2026-11-28 11:52:01
+ [11:52:05] 4s
+generic/314         [11:52:06][ 1935.487877] run fstests generic/314 at 2026-11-28 11:52:06
+ [11:52:06] 0s
+generic/315         [11:52:07][ 1936.589947] run fstests generic/315 at 2026-11-28 11:52:07
+ [11:52:08] 1s
+generic/316         [11:52:08][ 1937.664257] run fstests generic/316 at 2026-11-28 11:52:08
+ [11:52:09] 1s
+generic/317         [11:52:10][ 1939.229109] run fstests generic/317 at 2026-11-28 11:52:10
+ [11:52:10] 0s
+generic/318         [11:52:11][ 1940.703975] run fstests generic/318 at 2026-11-28 11:52:11
+ [11:52:12] 1s
+generic/319         [11:52:12][ 1941.985085] run fstests generic/319 at 2026-11-28 11:52:12
+ [11:52:13] 1s
+generic/320         [11:52:14][ 1943.045331] run fstests generic/320 at 2026-11-28 11:52:14
+ [11:52:18] 4s
+generic/321         [11:52:20][ 1949.055678] run fstests generic/321 at 2026-11-28 11:52:20
+ [11:52:20] [not run]
+	generic/321 -- Cannot run tests with fsdax on flakey devices.
+generic/322         [11:52:20][ 1949.970490] run fstests generic/322 at 2026-11-28 11:52:20
+ [11:52:21] [not run]
+	generic/322 -- Cannot run tests with fsdax on flakey devices.
+generic/323         [11:52:21][ 1950.940985] run fstests generic/323 at 2026-11-28 11:52:21
+ [11:54:22] 121s
+generic/324         [11:54:24][ 2073.513170] run fstests generic/324 at 2026-11-28 11:54:24
+ [11:54:24] [not run]
+	generic/324 -- ext4 online defrag not supported with DAX
+generic/325         [11:54:26][ 2075.168577] run fstests generic/325 at 2026-11-28 11:54:26
+ [11:54:26] [not run]
+	generic/325 -- Cannot run tests with fsdax on flakey devices.
+generic/335         [11:54:26][ 2075.913353] run fstests generic/335 at 2026-11-28 11:54:26
+ [11:54:27] [not run]
+	generic/335 -- Cannot run tests with fsdax on flakey devices.
+generic/336         [11:54:28][ 2077.171562] run fstests generic/336 at 2026-11-28 11:54:28
+ [11:54:28] [not run]
+	generic/336 -- Cannot run tests with fsdax on flakey devices.
+generic/337         [11:54:30][ 2079.220045] run fstests generic/337 at 2026-11-28 11:54:30
+ [11:54:30] 0s
+generic/338         [11:54:31][ 2080.034790] run fstests generic/338 at 2026-11-28 11:54:31
+ [11:54:31] [not run]
+	generic/338 -- Cannot run tests with fsdax on error devices.
+generic/339         [11:54:32][ 2081.754590] run fstests generic/339 at 2026-11-28 11:54:32
+ [11:54:34] 2s
+generic/340         [11:54:35][ 2084.095500] run fstests generic/340 at 2026-11-28 11:54:35
+ [11:54:35] 0s
+generic/341         [11:54:36][ 2085.974775] run fstests generic/341 at 2026-11-28 11:54:36
+ [11:54:37] [not run]
+	generic/341 -- Cannot run tests with fsdax on flakey devices.
+generic/342         [11:54:37][ 2086.909098] run fstests generic/342 at 2026-11-28 11:54:37
+ [11:54:38] [not run]
+	generic/342 -- Cannot run tests with fsdax on flakey devices.
+generic/343         [11:54:39][ 2088.468280] run fstests generic/343 at 2026-11-28 11:54:39
+ [11:54:39] [not run]
+	generic/343 -- Cannot run tests with fsdax on flakey devices.
+generic/344         [11:54:41][ 2090.786985] run fstests generic/344 at 2026-11-28 11:54:41
+ [11:54:42] 1s
+generic/345         [11:54:44][ 2093.032588] run fstests generic/345 at 2026-11-28 11:54:44
+ [11:54:44] 0s
+generic/346         [11:54:45][ 2094.963623] run fstests generic/346 at 2026-11-28 11:54:45
+ [11:54:46] 1s
+generic/347         [11:54:48][ 2097.084955] run fstests generic/347 at 2026-11-28 11:54:48
+ [11:54:48] [not run]
+	generic/347 -- Cannot run tests with fsdax on thin-pool devices.
+generic/348         [11:54:48][ 2098.002769] run fstests generic/348 at 2026-11-28 11:54:48
+ [11:54:49] [not run]
+	generic/348 -- Cannot run tests with fsdax on flakey devices.
+generic/354         [11:54:50][ 2099.545039] run fstests generic/354 at 2026-11-28 11:54:50
+ [11:54:53] 3s
+generic/355         [11:54:54][ 2103.701410] run fstests generic/355 at 2026-11-28 11:54:54
+ [11:54:55] 1s
+generic/360         [11:54:56][ 2105.639158] run fstests generic/360 at 2026-11-28 11:54:56
+ [11:54:56] 0s
+generic/361         [11:54:57][ 2106.470895] run fstests generic/361 at 2026-11-28 11:54:57
+[ 2107.093671] critical space allocation error, dev loop0, sector 681984 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 2107.093679] critical space allocation error, dev loop0, sector 684544 op 0x1:(WRITE) flags 0x4000 phys_seg 20 prio class 2
+[ 2107.093681] critical space allocation error, dev loop0, sector 687104 op 0x1:(WRITE) flags 0x0 phys_seg 8 prio class 2
+[ 2107.093683] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 85888)
+[ 2107.093688] critical space allocation error, dev loop0, sector 688128 op 0x1:(WRITE) flags 0x4000 phys_seg 20 prio class 2
+[ 2107.093690] critical space allocation error, dev loop0, sector 690688 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 2107.093692] critical space allocation error, dev loop0, sector 693248 op 0x1:(WRITE) flags 0x4000 phys_seg 20 prio class 2
+[ 2107.093694] critical space allocation error, dev loop0, sector 695808 op 0x1:(WRITE) flags 0x4000 phys_seg 20 prio class 2
+[ 2107.093695] critical space allocation error, dev loop0, sector 698368 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 2107.093697] critical space allocation error, dev loop0, sector 700928 op 0x1:(WRITE) flags 0x4000 phys_seg 20 prio class 2
+[ 2107.093698] critical space allocation error, dev loop0, sector 703488 op 0x1:(WRITE) flags 0x0 phys_seg 8 prio class 2
+[ 2107.093700] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 87936)
+[ 2107.093704] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 89984)
+[ 2107.093706] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 92032)
+[ 2107.093708] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 94080)
+[ 2107.093710] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 95808)
+[ 2107.093714] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.093716] Buffer I/O error on device loop0, logical block 83968
+[ 2107.093719] Buffer I/O error on device loop0, logical block 83969
+[ 2107.093720] Buffer I/O error on device loop0, logical block 83970
+[ 2107.093721] Buffer I/O error on device loop0, logical block 83971
+[ 2107.093722] Buffer I/O error on device loop0, logical block 83972
+[ 2107.093723] Buffer I/O error on device loop0, logical block 83973
+[ 2107.093724] Buffer I/O error on device loop0, logical block 83974
+[ 2107.093725] Buffer I/O error on device loop0, logical block 83975
+[ 2107.093726] Buffer I/O error on device loop0, logical block 83976
+[ 2107.093726] Buffer I/O error on device loop0, logical block 83977
+[ 2107.094499] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.095038] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.096249] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.096717] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.097188] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.113495] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 96032)
+[ 2107.113758] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 96160)
+[ 2107.113764] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.113917] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 96384)
+[ 2107.114052] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 16385 starting block 96640)
+[ 2107.115277] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.116521] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -5)
+[ 2107.119253] Buffer I/O error on dev loop0, logical block 135, lost async page write
+[ 2107.119268] Buffer I/O error on dev loop0, logical block 136, lost async page write
+[ 2107.119270] Buffer I/O error on dev loop0, logical block 139, lost async page write
+[ 2107.119284] Buffer I/O error on dev loop0, logical block 1169, lost async page write
+[ 2107.119287] Buffer I/O error on dev loop0, logical block 32907, lost async page write
+[ 2107.267218] Aborting journal on device loop0-8.
+[ 2107.267418] EXT4-fs error (device loop0): ext4_put_super:1379: comm umount: Couldn't clean up the journal
+[ 2107.267423] loop0: lost filesystem error report for type 5 error -5
+ [11:54:58] 1s
+generic/362         [11:54:58][ 2107.785470] run fstests generic/362 at 2026-11-28 11:54:58
+ [11:54:59] 1s
+generic/363         [11:55:00][ 2109.251351] run fstests generic/363 at 2026-11-28 11:55:00
+ [11:55:03] 3s
+generic/364         [11:55:03][ 2112.999403] run fstests generic/364 at 2026-11-28 11:55:03
+ [11:55:14] 11s
+generic/365         [11:55:14][ 2123.950845] run fstests generic/365 at 2026-11-28 11:55:14
+ [11:55:15] 1s
+generic/366         [11:55:15][ 2124.885657] run fstests generic/366 at 2026-11-28 11:55:15
+ [11:55:28] 13s
+generic/368        [expunged]
+generic/369        [expunged]
+generic/371         [11:55:31][ 2140.434873] run fstests generic/371 at 2026-11-28 11:55:31
+ [11:55:40] 9s
+generic/375         [11:55:41][ 2150.466096] run fstests generic/375 at 2026-11-28 11:55:41
+ [11:55:41] 0s
+generic/376         [11:55:42][ 2151.667531] run fstests generic/376 at 2026-11-28 11:55:42
+ [11:55:42] [not run]
+	generic/376 -- Cannot run tests with fsdax on flakey devices.
+generic/377         [11:55:43][ 2152.470744] run fstests generic/377 at 2026-11-28 11:55:43
+ [11:55:43] 0s
+generic/378         [11:55:44][ 2153.280002] run fstests generic/378 at 2026-11-28 11:55:44
+ [11:55:44] 0s
+generic/379         [11:55:46][ 2155.352740] run fstests generic/379 at 2026-11-28 11:55:46
+ [11:55:47] 1s
+generic/380         [11:55:48][ 2157.084068] run fstests generic/380 at 2026-11-28 11:55:48
+ [11:55:51] 3s
+generic/381         [11:55:52][ 2161.630703] run fstests generic/381 at 2026-11-28 11:55:52
+ [11:55:53] 1s
+generic/382         [11:55:53][ 2162.853962] run fstests generic/382 at 2026-11-28 11:55:53
+[ 2163.066588] EXT4-fs mount: 6 callbacks suppressed
+ [11:55:55] 2s
+generic/383         [11:55:55][ 2164.520737] run fstests generic/383 at 2026-11-28 11:55:55
+ [11:55:55] 0s
+generic/384         [11:55:56][ 2165.406050] run fstests generic/384 at 2026-11-28 11:55:56
+ [11:55:56] 0s
+generic/385         [11:55:57][ 2166.399752] run fstests generic/385 at 2026-11-28 11:55:57
+ [11:56:01] 4s
+generic/386         [11:56:02][ 2171.072538] run fstests generic/386 at 2026-11-28 11:56:02
+ [11:56:02] 0s
+generic/388        [expunged]
+generic/389         [11:56:03][ 2172.886259] run fstests generic/389 at 2026-11-28 11:56:03
+ [11:56:04] 1s
+generic/390         [11:56:05][ 2174.413357] run fstests generic/390 at 2026-11-28 11:56:05
+ [11:56:05] 0s
+generic/391         [11:56:07][ 2176.210583] run fstests generic/391 at 2026-11-28 11:56:07
+ [11:56:09] 2s
+generic/392        [expunged]
+generic/393         [11:56:11][ 2180.297880] run fstests generic/393 at 2026-11-28 11:56:11
+ [11:56:11] 0s
+generic/394         [11:56:12][ 2181.609746] run fstests generic/394 at 2026-11-28 11:56:12
+ [11:56:12] 0s
+generic/395        [expunged]
+generic/396        [expunged]
+generic/397        [expunged]
+generic/398        [expunged]
+generic/399        [expunged]
+generic/400         [11:56:16][ 2185.852748] run fstests generic/400 at 2026-11-28 11:56:16
+ [11:56:17] 1s
+generic/401         [11:56:17][ 2186.767715] run fstests generic/401 at 2026-11-28 11:56:17
+ [11:56:18] 1s
+generic/402         [11:56:18][ 2187.820313] run fstests generic/402 at 2026-11-28 11:56:18
+ [11:56:19] 1s
+generic/403         [11:56:19][ 2188.986054] run fstests generic/403 at 2026-11-28 11:56:19
+ [11:56:20] 1s
+generic/404         [11:56:21][ 2190.166500] run fstests generic/404 at 2026-11-28 11:56:21
+[ 2197.087575] EXT4-fs unmount: 25 callbacks suppressed
+ [11:56:28] 7s
+generic/405         [11:56:28][ 2197.576095] run fstests generic/405 at 2026-11-28 11:56:28
+ [11:56:28] [not run]
+	generic/405 -- Cannot run tests with fsdax on thin-pool devices.
+generic/406         [11:56:29][ 2198.310736] run fstests generic/406 at 2026-11-28 11:56:29
+ [11:56:29] 0s
+generic/409         [11:56:30][ 2199.424159] run fstests generic/409 at 2026-11-28 11:56:30
+ [11:56:35] 5s
+generic/410         [11:56:35][ 2204.854461] run fstests generic/410 at 2026-11-28 11:56:35
+ [11:56:47] 12s
+generic/411         [11:56:47][ 2216.973685] run fstests generic/411 at 2026-11-28 11:56:47
+ [11:56:48] 1s
+generic/412         [11:56:49][ 2218.571241] run fstests generic/412 at 2026-11-28 11:56:49
+ [11:56:49] 0s
+generic/413         [11:56:50][ 2219.704264] run fstests generic/413 at 2026-11-28 11:56:50
+ [11:56:52] 2s
+generic/416         [11:56:52][ 2221.721808] run fstests generic/416 at 2026-11-28 11:56:52
+[ 2326.808575] EXT4-fs unmount: 33 callbacks suppressed
+ [11:58:37] 105s
+generic/417         [11:58:39][ 2328.230711] run fstests generic/417 at 2026-11-28 11:58:39
+[ 2328.509414] EXT4-fs (pmem1): shut down requested (1)
+[ 2328.509419] Aborting journal on device pmem1-8.
+[ 2331.540246] EXT4-fs (pmem1): shut down requested (1)
+[ 2331.540468] Aborting journal on device pmem1-8.
+[ 2334.621128] EXT4-fs (pmem1): shut down requested (1)
+[ 2334.621515] Aborting journal on device pmem1-8.
+[ 2337.700169] EXT4-fs (pmem1): shut down requested (1)
+[ 2337.700416] Aborting journal on device pmem1-8.
+ [11:58:48] 9s
+generic/418         [11:58:49][ 2338.497928] run fstests generic/418 at 2026-11-28 11:58:49
+ [11:58:51] 2s
+generic/419        [expunged]
+generic/420         [11:58:53][ 2342.566286] run fstests generic/420 at 2026-11-28 11:58:53
+ [11:58:53] 0s
+generic/421        [expunged]
+generic/422         [11:58:56][ 2345.346105] run fstests generic/422 at 2026-11-28 11:58:56
+ [11:58:56] 0s
+generic/423         [11:58:58][ 2347.252114] run fstests generic/423 at 2026-11-28 11:58:58
+ [11:58:58] 0s
+generic/424         [11:58:59][ 2348.417668] run fstests generic/424 at 2026-11-28 11:58:59
+ [11:58:59] 0s
+generic/425         [11:59:01][ 2350.451824] run fstests generic/425 at 2026-11-28 11:59:01
+ [11:59:02] 1s
+generic/426         [11:59:02][ 2351.962563] run fstests generic/426 at 2026-11-28 11:59:02
+ [11:59:03] 1s
+generic/427         [11:59:04][ 2353.757619] run fstests generic/427 at 2026-11-28 11:59:04
+ [11:59:05] 1s
+generic/428         [11:59:06][ 2355.770293] run fstests generic/428 at 2026-11-28 11:59:06
+ [11:59:07] 1s
+generic/429        [expunged]
+generic/430         [11:59:08][ 2357.914438] run fstests generic/430 at 2026-11-28 11:59:08
+ [11:59:09] 1s
+generic/431         [11:59:09][ 2358.939695] run fstests generic/431 at 2026-11-28 11:59:09
+ [11:59:10] 1s
+generic/432         [11:59:12][ 2361.102457] run fstests generic/432 at 2026-11-28 11:59:12
+ [11:59:12] 0s
+generic/433         [11:59:13][ 2362.250861] run fstests generic/433 at 2026-11-28 11:59:13
+ [11:59:13] 0s
+generic/434         [11:59:14][ 2363.338022] run fstests generic/434 at 2026-11-28 11:59:14
+ [11:59:14] 0s
+generic/435        [expunged]
+generic/436         [11:59:17][ 2366.471615] run fstests generic/436 at 2026-11-28 11:59:17
+ [11:59:17] 0s
+generic/437         [11:59:18][ 2367.711127] run fstests generic/437 at 2026-11-28 11:59:18
+[ 2368.436741] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+[ 2368.468785] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+ [11:59:20] 2s
+generic/438         [11:59:21][ 2370.178639] run fstests generic/438 at 2026-11-28 11:59:21
+ [11:59:21] 0s
+generic/439         [11:59:22][ 2371.496325] run fstests generic/439 at 2026-11-28 11:59:22
+ [11:59:22] 0s
+generic/440        [expunged]
+generic/441         [11:59:25][ 2374.633155] run fstests generic/441 at 2026-11-28 11:59:25
+ [11:59:25] [not run]
+	generic/441 -- Cannot run tests with fsdax on error devices.
+generic/443         [11:59:26][ 2375.816645] run fstests generic/443 at 2026-11-28 11:59:26
+ [11:59:27] 1s
+generic/444         [11:59:28][ 2377.750027] run fstests generic/444 at 2026-11-28 11:59:28
+ [11:59:29] 1s
+generic/445         [11:59:29][ 2378.953935] run fstests generic/445 at 2026-11-28 11:59:29
+ [11:59:30] 1s
+generic/446         [11:59:30][ 2379.788801] run fstests generic/446 at 2026-11-28 11:59:30
+ [11:59:33] 3s
+generic/448         [11:59:34][ 2383.269189] run fstests generic/448 at 2026-11-28 11:59:34
+ [11:59:34] 0s
+generic/449         [11:59:35][ 2384.919751] run fstests generic/449 at 2026-11-28 11:59:35
+ [11:59:39] 4s
+generic/450         [11:59:41][ 2390.403319] run fstests generic/450 at 2026-11-28 11:59:41
+ [11:59:41] 0s
+generic/451         [11:59:42][ 2391.433712] run fstests generic/451 at 2026-11-28 11:59:42
+ [12:00:12] 30s
+generic/452         [12:00:13][ 2422.577721] run fstests generic/452 at 2026-11-28 12:00:13
+ [12:00:13] 0s
+generic/453         [12:00:14][ 2423.917571] run fstests generic/453 at 2026-11-28 12:00:14
+ [12:00:16] 2s
+generic/454         [12:00:17][ 2426.915344] run fstests generic/454 at 2026-11-28 12:00:17
+ [12:00:19] 2s
+generic/455         [12:00:19][ 2428.869894] run fstests generic/455 at 2026-11-28 12:00:19
+ [12:00:20] [not run]
+	generic/455 -- This test requires a valid $LOGWRITES_DEV
+generic/456         [12:00:21][ 2430.029033] run fstests generic/456 at 2026-11-28 12:00:21
+ [12:00:21] [not run]
+	generic/456 -- Cannot run tests with fsdax on flakey devices.
+generic/459         [12:00:23][ 2432.174313] run fstests generic/459 at 2026-11-28 12:00:23
+ [12:00:23] [not run]
+	generic/459 -- Cannot run tests with fsdax on thin-pool devices.
+generic/460         [12:00:24][ 2433.603322] run fstests generic/460 at 2026-11-28 12:00:24
+ [12:00:25] 1s
+generic/461         [12:00:25][ 2434.862614] run fstests generic/461 at 2026-11-28 12:00:25
+[ 2435.114352] EXT4-fs (pmem1): shut down requested (1)
+[ 2435.114356] Aborting journal on device pmem1-8.
+[ 2450.183658] EXT4-fs (pmem1): shut down requested (2)
+[ 2450.183664] Aborting journal on device pmem1-8.
+ [12:00:46] 21s
+generic/462         [12:00:47][ 2456.964451] run fstests generic/462 at 2026-11-28 12:00:47
+ [12:00:48] 1s
+generic/464         [12:00:49][ 2458.131933] run fstests generic/464 at 2026-11-28 12:00:49
+ [12:01:40] 51s
+generic/465         [12:01:41][ 2510.397518] run fstests generic/465 at 2026-11-28 12:01:41
+ [12:01:43] 2s
+generic/466         [12:01:44][ 2513.277519] run fstests generic/466 at 2026-11-28 12:01:44
+[ 2513.525854] EXT4-fs (pmem1): unsupported blocksize for DAX
+[ 2513.525854] 
+[ 2513.525857] EXT4-fs (pmem1): DAX unsupported by block device.
+[ 2513.565677] EXT4-fs (pmem1): unsupported blocksize for DAX
+[ 2513.565677] 
+[ 2513.565680] EXT4-fs (pmem1): DAX unsupported by block device.
+ [12:01:44] 0s
+generic/467         [12:01:45][ 2514.114560] run fstests generic/467 at 2026-11-28 12:01:45
+ [12:01:45] 0s
+generic/468         [12:01:46][ 2515.420315] run fstests generic/468 at 2026-11-28 12:01:46
+[ 2515.683238] EXT4-fs (pmem1): shut down requested (1)
+[ 2515.683242] Aborting journal on device pmem1-8.
+[ 2515.774165] EXT4-fs (pmem1): shut down requested (2)
+[ 2515.774172] Aborting journal on device pmem1-8.
+[ 2515.810914] EXT4-fs (pmem1): shut down requested (2)
+[ 2515.810918] Aborting journal on device pmem1-8.
+[ 2515.848071] EXT4-fs (pmem1): shut down requested (2)
+[ 2515.848075] Aborting journal on device pmem1-8.
+[ 2515.883494] EXT4-fs (pmem1): shut down requested (2)
+[ 2515.883498] Aborting journal on device pmem1-8.
+[ 2515.919441] EXT4-fs (pmem1): shut down requested (2)
+[ 2515.919445] Aborting journal on device pmem1-8.
+[ 2515.962732] EXT4-fs (pmem1): shut down requested (2)
+[ 2515.962738] Aborting journal on device pmem1-8.
+[ 2516.005772] EXT4-fs (pmem1): shut down requested (2)
+[ 2516.005776] Aborting journal on device pmem1-8.
+[ 2516.042079] EXT4-fs (pmem1): shut down requested (2)
+[ 2516.042083] Aborting journal on device pmem1-8.
+[ 2516.079829] EXT4-fs (pmem1): shut down requested (2)
+[ 2516.079835] Aborting journal on device pmem1-8.
+[ 2516.116960] EXT4-fs (pmem1): shut down requested (2)
+[ 2516.116964] Aborting journal on device pmem1-8.
+[ 2516.150082] EXT4-fs (pmem1): shut down requested (2)
+[ 2516.150085] Aborting journal on device pmem1-8.
+[ 2516.184486] EXT4-fs (pmem1): shut down requested (2)
+[ 2516.184490] Aborting journal on device pmem1-8.
+ [12:01:47] 1s
+generic/469         [12:01:47][ 2516.772230] run fstests generic/469 at 2026-11-28 12:01:47
+ [12:01:48] 1s
+generic/470         [12:01:48][ 2517.660914] run fstests generic/470 at 2026-11-28 12:01:48
+ [12:01:48] [not run]
+	generic/470 -- This test requires a valid $LOGWRITES_DEV
+generic/471        [expunged]
+generic/472         [12:01:49][ 2518.997984] run fstests generic/472 at 2026-11-28 12:01:49
+ [12:01:50] [not run]
+	generic/472 -- swapon failed for ext4
+generic/474         [12:01:50][ 2519.836308] run fstests generic/474 at 2026-11-28 12:01:50
+[ 2520.086391] EXT4-fs (pmem1): shut down requested (1)
+[ 2520.086396] Aborting journal on device pmem1-8.
+[ 2520.168633] EXT4-fs (pmem1): shut down requested (2)
+[ 2520.168637] Aborting journal on device pmem1-8.
+ [12:01:51] 1s
+generic/475         [12:01:51][ 2520.752994] run fstests generic/475 at 2026-11-28 12:01:51
+ [12:01:51] [not run]
+	generic/475 -- Cannot run tests with fsdax on error devices.
+generic/476         [12:01:52][ 2521.590850] run fstests generic/476 at 2026-11-28 12:01:52
+ [12:01:55] 3s
+generic/477         [12:01:55][ 2524.715305] run fstests generic/477 at 2026-11-28 12:01:55
+ [12:01:56] 1s
+generic/478         [12:01:56][ 2525.905719] run fstests generic/478 at 2026-11-28 12:01:56
+ [12:02:07] 11s
+generic/479         [12:02:08][ 2537.059791] run fstests generic/479 at 2026-11-28 12:02:08
+ [12:02:08] [not run]
+	generic/479 -- Cannot run tests with fsdax on flakey devices.
+generic/480         [12:02:08][ 2537.814506] run fstests generic/480 at 2026-11-28 12:02:08
+ [12:02:09] [not run]
+	generic/480 -- Cannot run tests with fsdax on flakey devices.
+generic/481         [12:02:09][ 2538.624403] run fstests generic/481 at 2026-11-28 12:02:09
+ [12:02:09] [not run]
+	generic/481 -- Cannot run tests with fsdax on flakey devices.
+generic/482         [12:02:10][ 2539.366921] run fstests generic/482 at 2026-11-28 12:02:10
+ [12:02:10] [not run]
+	generic/482 -- This test requires a valid $LOGWRITES_DEV
+generic/483         [12:02:11][ 2540.249498] run fstests generic/483 at 2026-11-28 12:02:11
+ [12:02:11] [not run]
+	generic/483 -- Cannot run tests with fsdax on flakey devices.
+generic/484         [12:02:12][ 2541.222759] run fstests generic/484 at 2026-11-28 12:02:12
+ [12:02:12] [not run]
+	generic/484 -- Cannot run tests with fsdax on error devices.
+generic/485         [12:02:13][ 2542.238337] run fstests generic/485 at 2026-11-28 12:02:13
+ [12:02:14] 1s
+generic/486         [12:02:14][ 2543.855419] run fstests generic/486 at 2026-11-28 12:02:14
+ [12:02:15] 1s
+generic/487         [12:02:15][ 2544.913062] run fstests generic/487 at 2026-11-28 12:02:15
+ [12:02:16] [not run]
+	generic/487 -- This test requires a valid $SCRATCH_LOGDEV
+generic/488         [12:02:16][ 2545.874659] run fstests generic/488 at 2026-11-28 12:02:16
+ [12:02:17] 1s
+generic/489         [12:02:17][ 2546.977986] run fstests generic/489 at 2026-11-28 12:02:17
+ [12:02:18] [not run]
+	generic/489 -- Cannot run tests with fsdax on flakey devices.
+generic/490         [12:02:18][ 2547.841702] run fstests generic/490 at 2026-11-28 12:02:18
+ [12:02:19] 1s
+generic/491         [12:02:19][ 2548.890754] run fstests generic/491 at 2026-11-28 12:02:19
+ [12:02:20] 1s
+generic/492         [12:02:21][ 2550.067137] run fstests generic/492 at 2026-11-28 12:02:21
+ [12:02:21] 0s
+generic/493         [12:02:22][ 2551.152354] run fstests generic/493 at 2026-11-28 12:02:22
+ [12:02:22] [not run]
+	generic/493 -- swapon failed for ext4
+generic/494         [12:02:23][ 2552.068190] run fstests generic/494 at 2026-11-28 12:02:23
+ [12:02:23] [not run]
+	generic/494 -- swapon failed for ext4
+generic/495         [12:02:23][ 2552.897240] run fstests generic/495 at 2026-11-28 12:02:23
+ [12:02:24] [not run]
+	generic/495 -- swapon failed for ext4
+generic/496         [12:02:24][ 2553.780220] run fstests generic/496 at 2026-11-28 12:02:24
+ [12:02:25] [not run]
+	generic/496 -- swapon failed for ext4
+generic/497         [12:02:25][ 2554.588169] run fstests generic/497 at 2026-11-28 12:02:25
+ [12:02:25] [not run]
+	generic/497 -- swapon failed for ext4
+generic/498         [12:02:26][ 2555.428277] run fstests generic/498 at 2026-11-28 12:02:26
+ [12:02:26] [not run]
+	generic/498 -- Cannot run tests with fsdax on flakey devices.
+generic/499         [12:02:27][ 2556.647783] run fstests generic/499 at 2026-11-28 12:02:27
+ [12:02:28] 1s
+generic/500         [12:02:28][ 2557.769295] run fstests generic/500 at 2026-11-28 12:02:28
+ [12:02:29] [not run]
+	generic/500 -- Cannot run tests with fsdax on thin-pool devices.
+generic/502         [12:02:29][ 2558.626156] run fstests generic/502 at 2026-11-28 12:02:29
+ [12:02:29] [not run]
+	generic/502 -- Cannot run tests with fsdax on flakey devices.
+generic/503         [12:02:30][ 2559.692421] run fstests generic/503 at 2026-11-28 12:02:30
+ [12:02:35] 5s
+generic/504         [12:02:35][ 2564.744403] run fstests generic/504 at 2026-11-28 12:02:35
+ [12:02:36] 1s
+generic/505         [12:02:36][ 2565.788910] run fstests generic/505 at 2026-11-28 12:02:36
+[ 2566.092486] EXT4-fs (pmem1): shut down requested (1)
+[ 2566.092490] Aborting journal on device pmem1-8.
+[ 2566.165475] EXT4-fs (pmem1): shut down requested (2)
+[ 2566.165479] Aborting journal on device pmem1-8.
+[ 2566.219251] EXT4-fs (pmem1): shut down requested (2)
+[ 2566.219256] Aborting journal on device pmem1-8.
+ [12:02:37] 1s
+generic/506         [12:02:37][ 2566.922666] run fstests generic/506 at 2026-11-28 12:02:37
+[ 2567.251070] EXT4-fs (pmem1): shut down requested (1)
+[ 2567.251078] Aborting journal on device pmem1-8.
+[ 2567.386250] EXT4-fs (pmem1): shut down requested (2)
+[ 2567.386255] Aborting journal on device pmem1-8.
+[ 2567.439334] EXT4-fs (pmem1): shut down requested (2)
+[ 2567.439338] Aborting journal on device pmem1-8.
+ [12:02:38] 1s
+generic/507         [12:02:39][ 2568.237680] run fstests generic/507 at 2026-11-28 12:02:39
+[ 2568.568651] EXT4-fs (pmem1): shut down requested (1)
+[ 2568.568736] Aborting journal on device pmem1-8.
+[ 2568.640414] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.640420] Aborting journal on device pmem1-8.
+[ 2568.671844] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.671849] Aborting journal on device pmem1-8.
+[ 2568.720449] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.720456] Aborting journal on device pmem1-8.
+[ 2568.749345] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.749350] Aborting journal on device pmem1-8.
+[ 2568.797019] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.797024] Aborting journal on device pmem1-8.
+[ 2568.824129] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.824133] Aborting journal on device pmem1-8.
+[ 2568.869729] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.869733] Aborting journal on device pmem1-8.
+[ 2568.898613] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.898620] Aborting journal on device pmem1-8.
+[ 2568.959704] EXT4-fs (pmem1): shut down requested (2)
+[ 2568.959711] Aborting journal on device pmem1-8.
+[ 2569.002907] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.002914] Aborting journal on device pmem1-8.
+[ 2569.068055] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.068062] Aborting journal on device pmem1-8.
+[ 2569.106192] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.106199] Aborting journal on device pmem1-8.
+[ 2569.169278] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.169285] Aborting journal on device pmem1-8.
+[ 2569.202439] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.202444] Aborting journal on device pmem1-8.
+[ 2569.257369] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.257376] Aborting journal on device pmem1-8.
+[ 2569.285076] EXT4-fs (pmem1): shut down requested (2)
+[ 2569.285082] Aborting journal on device pmem1-8.
+ [12:02:40] 1s
+generic/508         [12:02:41][ 2570.363829] run fstests generic/508 at 2026-11-28 12:02:41
+[ 2570.701975] EXT4-fs (pmem1): shut down requested (1)
+[ 2570.701979] Aborting journal on device pmem1-8.
+[ 2570.855244] EXT4-fs (pmem1): shut down requested (2)
+[ 2570.855249] Aborting journal on device pmem1-8.
+[ 2570.909762] EXT4-fs (pmem1): shut down requested (2)
+[ 2570.909767] Aborting journal on device pmem1-8.
+ [12:02:42] 1s
+generic/509         [12:02:42][ 2571.467344] run fstests generic/509 at 2026-11-28 12:02:42
+ [12:02:42] [not run]
+	generic/509 -- Cannot run tests with fsdax on flakey devices.
+generic/510         [12:02:43][ 2572.606167] run fstests generic/510 at 2026-11-28 12:02:43
+ [12:02:43] [not run]
+	generic/510 -- Cannot run tests with fsdax on flakey devices.
+generic/511         [12:02:44][ 2573.410643] run fstests generic/511 at 2026-11-28 12:02:44
+ [12:02:45] 1s
+generic/512         [12:02:45][ 2574.767518] run fstests generic/512 at 2026-11-28 12:02:45
+ [12:02:46] [not run]
+	generic/512 -- Cannot run tests with fsdax on flakey devices.
+generic/519         [12:02:46][ 2575.553325] run fstests generic/519 at 2026-11-28 12:02:46
+ [12:02:46] 0s
+generic/520         [12:02:47][ 2576.680357] run fstests generic/520 at 2026-11-28 12:02:47
+ [12:02:47] [not run]
+	generic/520 -- Cannot run tests with fsdax on flakey devices.
+generic/523         [12:02:48][ 2577.483243] run fstests generic/523 at 2026-11-28 12:02:48
+ [12:02:48] 0s
+generic/524         [12:02:49][ 2578.437307] run fstests generic/524 at 2026-11-28 12:02:49
+ [12:02:50] 1s
+generic/525         [12:02:51][ 2580.442457] run fstests generic/525 at 2026-11-28 12:02:51
+[ 2580.667958] EXT4-fs mount: 118 callbacks suppressed
+ [12:02:51] [not run]
+	generic/525 -- filesystem does not support huge file size
+generic/526         [12:02:52][ 2581.477638] run fstests generic/526 at 2026-11-28 12:02:52
+ [12:02:52] [not run]
+	generic/526 -- Cannot run tests with fsdax on flakey devices.
+generic/527         [12:02:53][ 2582.224518] run fstests generic/527 at 2026-11-28 12:02:53
+ [12:02:53] [not run]
+	generic/527 -- Cannot run tests with fsdax on flakey devices.
+generic/528         [12:02:54][ 2583.188760] run fstests generic/528 at 2026-11-28 12:02:54
+ [12:02:54] 0s
+generic/529         [12:02:55][ 2584.139310] run fstests generic/529 at 2026-11-28 12:02:55
+ [12:02:55] 0s
+generic/530         [12:02:56][ 2585.158334] run fstests generic/530 at 2026-11-28 12:02:56
+[ 2585.459222] EXT4-fs (pmem1): shut down requested (1)
+[ 2585.459226] Aborting journal on device pmem1-8.
+[ 2585.766897] EXT4-fs (pmem1): shut down requested (1)
+[ 2585.784055] Aborting journal on device pmem1-8.
+ [12:02:57] 1s
+generic/531         [12:02:57][ 2586.900899] run fstests generic/531 at 2026-11-28 12:02:57
+ [12:03:00] 3s
+generic/532         [12:03:01][ 2590.309003] run fstests generic/532 at 2026-11-28 12:03:01
+ [12:03:01] 0s
+generic/533         [12:03:02][ 2591.401160] run fstests generic/533 at 2026-11-28 12:03:02
+ [12:03:02] 0s
+generic/534         [12:03:03][ 2592.349498] run fstests generic/534 at 2026-11-28 12:03:03
+ [12:03:03] [not run]
+	generic/534 -- Cannot run tests with fsdax on flakey devices.
+generic/535         [12:03:04][ 2593.354714] run fstests generic/535 at 2026-11-28 12:03:04
+ [12:03:04] [not run]
+	generic/535 -- Cannot run tests with fsdax on flakey devices.
+generic/536         [12:03:05][ 2594.097122] run fstests generic/536 at 2026-11-28 12:03:05
+[ 2594.376227] EXT4-fs (pmem1): shut down requested (1)
+[ 2594.376232] Aborting journal on device pmem1-8.
+[ 2594.560108] EXT4-fs (pmem1): shut down requested (1)
+[ 2594.560279] Aborting journal on device pmem1-8.
+ [12:03:05] 0s
+generic/537         [12:03:06][ 2595.247380] run fstests generic/537 at 2026-11-28 12:03:06
+ [12:03:06] [not run]
+	generic/537 -- FSTRIM not supported
+generic/538         [12:03:07][ 2596.457557] run fstests generic/538 at 2026-11-28 12:03:07
+ [12:03:09] 2s
+generic/539         [12:03:09][ 2598.839080] run fstests generic/539 at 2026-11-28 12:03:09
+ [12:03:10] 1s
+generic/545         [12:03:10][ 2599.916478] run fstests generic/545 at 2026-11-28 12:03:10
+ [12:03:11] 1s
+generic/547         [12:03:11][ 2600.787737] run fstests generic/547 at 2026-11-28 12:03:11
+ [12:03:12] [not run]
+	generic/547 -- Cannot run tests with fsdax on flakey devices.
+generic/548        [expunged]
+generic/549        [expunged]
+generic/550        [expunged]
+generic/551         [12:03:14][ 2603.484664] run fstests generic/551 at 2026-11-28 12:03:14
+ [12:03:52] 38s
+generic/552         [12:03:53][ 2642.035387] run fstests generic/552 at 2026-11-28 12:03:53
+ [12:03:53] [not run]
+	generic/552 -- Cannot run tests with fsdax on flakey devices.
+generic/553         [12:03:53][ 2642.830169] run fstests generic/553 at 2026-11-28 12:03:53
+ [12:03:54] 1s
+generic/554         [12:03:54][ 2643.728438] run fstests generic/554 at 2026-11-28 12:03:54
+ [12:03:55] [not run]
+	generic/554 -- swapon failed for ext4
+generic/555         [12:03:55][ 2644.756627] run fstests generic/555 at 2026-11-28 12:03:55
+ [12:03:56] 1s
+generic/556         [12:03:56][ 2645.910932] run fstests generic/556 at 2026-11-28 12:03:56
+ [12:03:58] 2s
+generic/557         [12:03:58][ 2647.934703] run fstests generic/557 at 2026-11-28 12:03:58
+ [12:03:59] [not run]
+	generic/557 -- Cannot run tests with fsdax on flakey devices.
+generic/558         [12:03:59][ 2648.687090] run fstests generic/558 at 2026-11-28 12:03:59
+ [12:04:02] 3s
+generic/559         [12:04:02][ 2652.005813] run fstests generic/559 at 2026-11-28 12:04:02
+ [12:04:03] [not run]
+	generic/559 -- duperemove utility required, skipped this test
+generic/560         [12:04:03][ 2652.808198] run fstests generic/560 at 2026-11-28 12:04:03
+ [12:04:04] [not run]
+	generic/560 -- duperemove utility required, skipped this test
+generic/561         [12:04:04][ 2653.533374] run fstests generic/561 at 2026-11-28 12:04:04
+ [12:04:04] [not run]
+	generic/561 -- duperemove utility required, skipped this test
+generic/563         [12:04:05][ 2654.246372] run fstests generic/563 at 2026-11-28 12:04:05
+ [12:04:06] 1s
+generic/564         [12:04:06][ 2655.966959] run fstests generic/564 at 2026-11-28 12:04:06
+ [12:04:07] 1s
+generic/565         [12:04:08][ 2657.210162] run fstests generic/565 at 2026-11-28 12:04:08
+ [12:04:08] [not run]
+	generic/565 -- ext4 does not support cross-device copy_file_range
+generic/566         [12:04:09][ 2658.116288] run fstests generic/566 at 2026-11-28 12:04:09
+ [12:04:09] 0s
+generic/567         [12:04:10][ 2659.116734] run fstests generic/567 at 2026-11-28 12:04:10
+ [12:04:10] 0s
+generic/568         [12:04:11][ 2660.090113] run fstests generic/568 at 2026-11-28 12:04:11
+ [12:04:11] 0s
+generic/569         [12:04:11][ 2660.960103] run fstests generic/569 at 2026-11-28 12:04:11
+ [12:04:12] [not run]
+	generic/569 -- swapon failed for ext4
+generic/570         [12:04:12][ 2661.915885] run fstests generic/570 at 2026-11-28 12:04:12
+ [12:04:13] 1s
+generic/571         [12:04:13][ 2663.014565] run fstests generic/571 at 2026-11-28 12:04:14
+ [12:04:20] 7s
+generic/572         [12:04:21][ 2670.148753] run fstests generic/572 at 2026-11-28 12:04:21
+ [12:04:21] [not run]
+	generic/572 -- ext4 verity isn't usable by default with these mkfs options
+generic/573         [12:04:21][ 2670.922992] run fstests generic/573 at 2026-11-28 12:04:21
+ [12:04:22] [not run]
+	generic/573 -- ext4 verity isn't usable by default with these mkfs options
+generic/574         [12:04:22][ 2671.957313] run fstests generic/574 at 2026-11-28 12:04:22
+[ 2672.262932] EXT4-fs mount: 3 callbacks suppressed
+ [12:04:23] [not run]
+	generic/574 -- ext4 verity isn't usable by default with these mkfs options
+generic/575         [12:04:23][ 2672.745203] run fstests generic/575 at 2026-11-28 12:04:23
+ [12:04:24] [not run]
+	generic/575 -- ext4 verity isn't usable by default with these mkfs options
+generic/576        [expunged]
+generic/577         [12:04:25][ 2674.450729] run fstests generic/577 at 2026-11-28 12:04:25
+ [12:04:25] [not run]
+	generic/577 -- ext4 verity isn't usable by default with these mkfs options
+generic/579         [12:04:26][ 2675.315130] run fstests generic/579 at 2026-11-28 12:04:26
+ [12:04:26] [not run]
+	generic/579 -- ext4 verity isn't usable by default with these mkfs options
+generic/580        [expunged]
+generic/581        [expunged]
+generic/582        [expunged]
+generic/583        [expunged]
+generic/584        [expunged]
+generic/585         [12:04:30][ 2679.059001] run fstests generic/585 at 2026-11-28 12:04:30
+ [12:04:30] 0s
+generic/586         [12:04:31][ 2680.268596] run fstests generic/586 at 2026-11-28 12:04:31
+ [12:04:35] 4s
+generic/587         [12:04:35][ 2684.966901] run fstests generic/587 at 2026-11-28 12:04:35
+ [12:04:37] 2s
+generic/589         [12:04:37][ 2686.906949] run fstests generic/589 at 2026-11-28 12:04:37
+ [12:04:43] 6s
+generic/590         [12:04:43][ 2692.902592] run fstests generic/590 at 2026-11-28 12:04:43
+ [12:04:45] 2s
+generic/591         [12:04:45][ 2694.979378] run fstests generic/591 at 2026-11-28 12:04:45
+ [12:04:46] 1s
+generic/592        [expunged]
+generic/593        [expunged]
+generic/594         [12:04:48][ 2697.181915] run fstests generic/594 at 2026-11-28 12:04:48
+ [12:04:48] 0s
+generic/595        [expunged]
+generic/596         [12:04:49][ 2698.788904] run fstests generic/596 at 2026-11-28 12:04:49
+ [12:04:49] [not run]
+	generic/596 -- accton utility required, skipped this test
+generic/597         [12:04:50][ 2699.474143] run fstests generic/597 at 2026-11-28 12:04:50
+ [12:04:50] 0s
+generic/598         [12:04:51][ 2700.593840] run fstests generic/598 at 2026-11-28 12:04:51
+ [12:04:52] 1s
+generic/599         [12:04:52][ 2701.740124] run fstests generic/599 at 2026-11-28 12:04:52
+[ 2702.021544] EXT4-fs (pmem1): shut down requested (1)
+[ 2702.021550] Aborting journal on device pmem1-8.
+[ 2702.098698] EXT4-fs (pmem1): shut down requested (2)
+[ 2702.098704] Aborting journal on device pmem1-8.
+ [12:04:53] 1s
+generic/600         [12:04:53][ 2702.924436] run fstests generic/600 at 2026-11-28 12:04:53
+[ 2703.121263] EXT4-fs mount: 21 callbacks suppressed
+ [12:04:57] 4s
+generic/601         [12:04:57][ 2706.833267] run fstests generic/601 at 2026-11-28 12:04:57
+ [12:05:01] 4s
+generic/602        [expunged]
+generic/603         [12:05:02][ 2711.339238] run fstests generic/603 at 2026-11-28 12:05:02
+ [12:05:51] 49s
+generic/604         [12:05:51][ 2760.780185] run fstests generic/604 at 2026-11-28 12:05:51
+ [12:05:53] 2s
+generic/605         [12:05:53][ 2762.920587] run fstests generic/605 at 2026-11-28 12:05:53
+ [12:05:56] 3s
+generic/606         [12:05:56][ 2765.818666] run fstests generic/606 at 2026-11-28 12:05:56
+ [12:05:57] 1s
+generic/607         [12:05:58][ 2767.023683] run fstests generic/607 at 2026-11-28 12:05:58
+ [12:05:59] 1s
+generic/608         [12:05:59][ 2768.846502] run fstests generic/608 at 2026-11-28 12:05:59
+ [12:06:00] 1s
+generic/609         [12:06:01][ 2770.126286] run fstests generic/609 at 2026-11-28 12:06:01
+ [12:06:01] 0s
+generic/610         [12:06:02][ 2771.062291] run fstests generic/610 at 2026-11-28 12:06:02
+ [12:06:02] 0s
+generic/611         [12:06:03][ 2772.468150] run fstests generic/611 at 2026-11-28 12:06:03
+ [12:06:03] 0s
+generic/613        [expunged]
+generic/614         [12:06:04][ 2774.004521] run fstests generic/614 at 2026-11-28 12:06:04
+ [12:06:05] [not run]
+	generic/614 -- test requires delayed allocation buffered writes
+generic/615         [12:06:05][ 2774.961816] run fstests generic/615 at 2026-11-28 12:06:05
+ [12:06:16] 11s
+generic/616         [12:06:17][ 2786.482662] run fstests generic/616 at 2026-11-28 12:06:17
+ [12:06:17] [not run]
+	generic/616 -- kernel does not support IO_URING
+generic/617         [12:06:18][ 2787.276547] run fstests generic/617 at 2026-11-28 12:06:18
+ [12:06:18] [not run]
+	generic/617 -- kernel does not support IO_URING
+generic/618         [12:06:19][ 2788.087345] run fstests generic/618 at 2026-11-28 12:06:19
+ [12:06:19] 0s
+generic/619         [12:06:20][ 2789.060125] run fstests generic/619 at 2026-11-28 12:06:20
+[ 2790.269372] EXT4-fs unmount: 30 callbacks suppressed
+ [12:06:24] 4s
+generic/620         [12:06:24][ 2793.791983] run fstests generic/620 at 2026-11-28 12:06:24
+ [12:06:25] [not run]
+	generic/620 -- Cannot run tests with fsdax on zero devices.
+generic/621        [expunged]
+generic/622         [12:06:26][ 2795.116490] run fstests generic/622 at 2026-11-28 12:06:26
+[ 2795.399508] EXT4-fs (pmem1): shut down requested (1)
+[ 2795.399512] Aborting journal on device pmem1-8.
+[ 2797.674782] EXT4-fs (pmem1): shut down requested (1)
+[ 2797.674939] Aborting journal on device pmem1-8.
+[ 2797.840810] EXT4-fs (pmem1): shut down requested (1)
+[ 2797.840817] Aborting journal on device pmem1-8.
+[ 2797.999153] EXT4-fs (pmem1): shut down requested (1)
+[ 2797.999157] Aborting journal on device pmem1-8.
+[ 2798.159418] EXT4-fs (pmem1): shut down requested (1)
+[ 2798.159424] Aborting journal on device pmem1-8.
+[ 2800.321520] EXT4-fs (pmem1): shut down requested (1)
+[ 2800.321702] Aborting journal on device pmem1-8.
+[ 2802.472618] EXT4-fs (pmem1): shut down requested (1)
+[ 2802.472811] Aborting journal on device pmem1-8.
+[ 2804.631924] EXT4-fs (pmem1): shut down requested (1)
+[ 2804.632125] Aborting journal on device pmem1-8.
+[ 2804.788153] EXT4-fs (pmem1): shut down requested (1)
+[ 2804.788158] Aborting journal on device pmem1-8.
+[ 2804.942898] EXT4-fs (pmem1): shut down requested (1)
+[ 2804.942904] Aborting journal on device pmem1-8.
+[ 2805.112826] EXT4-fs (pmem1): shut down requested (1)
+[ 2805.112875] Aborting journal on device pmem1-8.
+[ 2807.277253] EXT4-fs (pmem1): shut down requested (1)
+[ 2807.277466] Aborting journal on device pmem1-8.
+[ 2809.438416] EXT4-fs (pmem1): shut down requested (1)
+[ 2809.438571] Aborting journal on device pmem1-8.
+[ 2811.595845] EXT4-fs (pmem1): shut down requested (1)
+[ 2811.596027] Aborting journal on device pmem1-8.
+[ 2811.744262] EXT4-fs (pmem1): shut down requested (1)
+[ 2811.744270] Aborting journal on device pmem1-8.
+[ 2811.898536] EXT4-fs (pmem1): shut down requested (1)
+[ 2811.898543] Aborting journal on device pmem1-8.
+[ 2812.048540] EXT4-fs (pmem1): shut down requested (1)
+[ 2812.048545] Aborting journal on device pmem1-8.
+[ 2814.196463] EXT4-fs (pmem1): shut down requested (1)
+[ 2814.196594] Aborting journal on device pmem1-8.
+[ 2816.348435] EXT4-fs (pmem1): shut down requested (1)
+[ 2816.348713] Aborting journal on device pmem1-8.
+ [12:06:47] 21s
+generic/623         [12:06:48][ 2817.184605] run fstests generic/623 at 2026-11-28 12:06:48
+[ 2817.405682] EXT4-fs (pmem0): shut down requested (2)
+[ 2817.405686] Aborting journal on device pmem0-8.
+[ 2817.474830] EXT4-fs (pmem1): shut down requested (1)
+[ 2817.474835] Aborting journal on device pmem1-8.
+[ 2817.523784] EXT4-fs (pmem1): shut down requested (2)
+[ 2817.523789] Aborting journal on device pmem1-8.
+ [12:06:48] 0s
+generic/624         [12:06:49][ 2818.355260] run fstests generic/624 at 2026-11-28 12:06:49
+ [12:06:49] [not run]
+	generic/624 -- ext4 verity isn't usable by default with these mkfs options
+generic/625         [12:06:50][ 2819.163012] run fstests generic/625 at 2026-11-28 12:06:50
+ [12:06:50] [not run]
+	generic/625 -- ext4 verity isn't usable by default with these mkfs options
+generic/626         [12:06:51][ 2820.297313] run fstests generic/626 at 2026-11-28 12:06:51
+[ 2820.545352] EXT4-fs mount: 61 callbacks suppressed
+ [12:06:53] 2s
+generic/627         [12:06:54][ 2823.465493] run fstests generic/627 at 2026-11-28 12:06:54
+ [12:06:58] 4s
+generic/629         [12:06:58][ 2828.002608] run fstests generic/629 at 2026-11-28 12:06:58
+ [12:06:59] [not run]
+	generic/629 -- Cannot run tests with fsdax on error devices.
+generic/631         [12:06:59][ 2829.000499] run fstests generic/631 at 2026-11-28 12:06:59
+ [12:07:30] 31s
+generic/632         [12:07:30][ 2859.923743] run fstests generic/632 at 2026-11-28 12:07:30
+ [12:07:31] 1s
+generic/633         [12:07:32][ 2861.385390] run fstests generic/633 at 2026-11-28 12:07:32
+[ 2861.657822] process 'vfstest' launched '/dev/fd/4/file1' with NULL argv: empty string added
+ [12:07:32] 0s
+generic/634         [12:07:37][ 2866.683522] run fstests generic/634 at 2026-11-28 12:07:37
+ [12:07:38] 1s
+generic/635         [12:07:39][ 2868.100659] run fstests generic/635 at 2026-11-28 12:07:39
+[ 2868.411194] EXT4-fs (pmem1): shut down requested (1)
+[ 2868.411198] Aborting journal on device pmem1-8.
+[ 2868.539924] EXT4-fs (pmem1): shut down requested (1)
+[ 2868.540073] Aborting journal on device pmem1-8.
+ [12:07:39] 0s
+generic/636         [12:07:44][ 2873.510367] run fstests generic/636 at 2026-11-28 12:07:44
+ [12:07:44] [not run]
+	generic/636 -- swapon failed for ext4
+generic/637         [12:07:47][ 2876.167453] run fstests generic/637 at 2026-11-28 12:07:47
+ [12:07:47] 0s
+generic/638         [12:07:50][ 2879.488073] run fstests generic/638 at 2026-11-28 12:07:50
+ [12:07:50] 0s
+generic/639         [12:07:53][ 2882.739828] run fstests generic/639 at 2026-11-28 12:07:53
+ [12:07:54] 1s
+generic/640         [12:07:58][ 2887.807296] run fstests generic/640 at 2026-11-28 12:07:58
+ [12:07:59] [not run]
+	generic/640 -- Cannot run tests with fsdax on flakey devices.
+generic/641         [12:07:59][ 2888.605898] run fstests generic/641 at 2026-11-28 12:07:59
+ [12:07:59] [not run]
+	generic/641 -- swapon failed for ext4
+generic/642         [12:08:01][ 2890.718332] run fstests generic/642 at 2026-11-28 12:08:01
+ [12:08:04] 4s
+generic/643         [12:08:05][ 2894.587418] run fstests generic/643 at 2026-11-28 12:08:05
+ [12:08:05] [not run]
+	generic/643 -- swapon failed for ext4
+generic/644         [12:08:06][ 2895.563108] run fstests generic/644 at 2026-11-28 12:08:06
+ [12:08:06] 0s
+generic/645         [12:08:07][ 2896.562135] run fstests generic/645 at 2026-11-28 12:08:07
+ [12:08:08] 1s
+generic/646         [12:08:09][ 2898.705641] run fstests generic/646 at 2026-11-28 12:08:09
+[ 2899.049941] EXT4-fs (pmem1): shut down requested (1)
+[ 2899.049946] Aborting journal on device pmem1-8.
+[ 2899.140162] EXT4-fs (pmem1): shut down requested (1)
+[ 2899.140431] Aborting journal on device pmem1-8.
+ [12:08:10] 1s
+generic/647         [12:08:10][ 2899.996219] run fstests generic/647 at 2026-11-28 12:08:10
+ [12:08:11] 1s
+generic/648         [12:08:12][ 2901.299984] run fstests generic/648 at 2026-11-28 12:08:12
+ [12:08:12] [not run]
+	generic/648 -- Reflink not supported by scratch filesystem type: ext4
+generic/650         [12:08:13][ 2902.388702] run fstests generic/650 at 2026-11-28 12:08:13
+ [12:08:53] 40s
+generic/656         [12:08:54][ 2943.460431] run fstests generic/656 at 2026-11-28 12:08:54
+ [12:08:55] 1s
+generic/676         [12:08:55][ 2944.607403] run fstests generic/676 at 2026-11-28 12:08:55
+ [12:08:58] 3s
+generic/677         [12:08:59][ 2948.025073] run fstests generic/677 at 2026-11-28 12:08:59
+ [12:08:59] [not run]
+	generic/677 -- Cannot run tests with fsdax on flakey devices.
+generic/678         [12:09:00][ 2949.031631] run fstests generic/678 at 2026-11-28 12:09:00
+ [12:09:00] [not run]
+	generic/678 -- kernel does not support IO_URING
+generic/679         [12:09:00][ 2949.905577] run fstests generic/679 at 2026-11-28 12:09:00
+ [12:09:03] 3s
+generic/680         [12:09:03][ 2952.832833] run fstests generic/680 at 2026-11-28 12:09:03
+ [12:09:04] 1s
+generic/681         [12:09:04][ 2953.816293] run fstests generic/681 at 2026-11-28 12:09:04
+ [12:09:05] 1s
+generic/682         [12:09:05][ 2954.996051] run fstests generic/682 at 2026-11-28 12:09:05
+ [12:09:06] 1s
+generic/688         [12:09:07][ 2956.349053] run fstests generic/688 at 2026-11-28 12:09:07
+ [12:09:07] 0s
+generic/689         [12:09:08][ 2957.794438] run fstests generic/689 at 2026-11-28 12:09:08
+ [12:09:09] 1s
+generic/690         [12:09:09][ 2958.950795] run fstests generic/690 at 2026-11-28 12:09:09
+ [12:09:10] [not run]
+	generic/690 -- Cannot run tests with fsdax on flakey devices.
+generic/691         [12:09:11][ 2960.096251] run fstests generic/691 at 2026-11-28 12:09:11
+ [12:09:16] 5s
+generic/692         [12:09:17][ 2966.587162] run fstests generic/692 at 2026-11-28 12:09:17
+ [12:09:17] [not run]
+	generic/692 -- ext4 verity isn't usable by default with these mkfs options
+generic/693        [expunged]
+generic/694         [12:09:19][ 2968.211188] run fstests generic/694 at 2026-11-28 12:09:19
+ [12:09:19] [not run]
+	generic/694 -- This test requires at least 4GB free on /vdd to run
+generic/695         [12:09:19][ 2968.983558] run fstests generic/695 at 2026-11-28 12:09:19
+ [12:09:20] [not run]
+	generic/695 -- Cannot run tests with fsdax on flakey devices.
+generic/696         [12:09:20][ 2969.828512] run fstests generic/696 at 2026-11-28 12:09:20
+ [12:09:21] 1s
+generic/697         [12:09:21][ 2970.879187] run fstests generic/697 at 2026-11-28 12:09:21
+ [12:09:22] 1s
+generic/698         [12:09:23][ 2972.080719] run fstests generic/698 at 2026-11-28 12:09:23
+ [12:09:23] 0s
+generic/699         [12:09:24][ 2973.315377] run fstests generic/699 at 2026-11-28 12:09:24
+ [12:09:24] 0s
+generic/700         [12:09:25][ 2974.386760] run fstests generic/700 at 2026-11-28 12:09:25
+ [12:09:25] [not run]
+	generic/700 -- Require selinux to be enabled
+generic/701         [12:09:26][ 2975.326626] run fstests generic/701 at 2026-11-28 12:09:26
+ [12:09:26] [not run]
+	generic/701 -- This test requires at least 5GB free on /vdd to run
+generic/703         [12:09:27][ 2976.059963] run fstests generic/703 at 2026-11-28 12:09:27
+ [12:09:27] [not run]
+	generic/703 -- kernel does not support IO_URING
+generic/704         [12:09:27][ 2976.906642] run fstests generic/704 at 2026-11-28 12:09:27
+ [12:09:28] [not run]
+	generic/704 -- scsi_debug module not found
+generic/705         [12:09:28][ 2977.633938] run fstests generic/705 at 2026-11-28 12:09:28
+[ 2977.895356] EXT4-fs (pmem1): shut down requested (1)
+[ 2977.895360] Aborting journal on device pmem1-8.
+[ 3005.088296] EXT4-fs (pmem1): shut down requested (2)
+[ 3005.088301] Aborting journal on device pmem1-8.
+ [12:10:33] 65s
+generic/706         [12:10:33][ 3042.593942] run fstests generic/706 at 2026-11-28 12:10:33
+ [12:10:33] 0s
+generic/707         [12:10:34][ 3043.475644] run fstests generic/707 at 2026-11-28 12:10:34
+ [12:12:30] 116s
+generic/708         [12:12:30][ 3159.744697] run fstests generic/708 at 2026-11-28 12:12:30
+ [12:12:31] 1s
+generic/709         [12:12:31][ 3160.638855] run fstests generic/709 at 2026-11-28 12:12:31
+ [12:12:31] [not run]
+	generic/709 -- xfs_io exchangerange  not supported on ext4
+generic/710         [12:12:32][ 3161.421419] run fstests generic/710 at 2026-11-28 12:12:32
+ [12:12:32] [not run]
+	generic/710 -- xfs_io exchangerange  not supported on ext4
+generic/711         [12:12:33][ 3162.170604] run fstests generic/711 at 2026-11-28 12:12:33
+ [12:12:33] [not run]
+	generic/711 -- xfs_io swapext  not supported on ext4
+generic/712         [12:12:33][ 3162.937315] run fstests generic/712 at 2026-11-28 12:12:33
+ [12:12:34] [not run]
+	generic/712 -- xfs_io exchangerange  not supported on ext4
+generic/713         [12:12:34][ 3163.683393] run fstests generic/713 at 2026-11-28 12:12:34
+ [12:12:34] [not run]
+	generic/713 -- xfs_io exchangerange  -s 64k -l 64k not supported on ext4
+generic/714         [12:12:35][ 3164.421084] run fstests generic/714 at 2026-11-28 12:12:35
+ [12:12:35] [not run]
+	generic/714 -- xfs_io exchangerange  not supported on ext4
+generic/715         [12:12:36][ 3165.156129] run fstests generic/715 at 2026-11-28 12:12:36
+ [12:12:36] [not run]
+	generic/715 -- xfs_io exchangerange  -s 64k -l 64k not supported on ext4
+generic/716         [12:12:36][ 3165.897438] run fstests generic/716 at 2026-11-28 12:12:36
+ [12:12:37] [not run]
+	generic/716 -- xfs_io exchangerange  not supported on ext4
+generic/717         [12:12:37][ 3166.663102] run fstests generic/717 at 2026-11-28 12:12:37
+ [12:12:37] [not run]
+	generic/717 -- xfs_io exchangerange  not supported on ext4
+generic/718         [12:12:38][ 3167.423278] run fstests generic/718 at 2026-11-28 12:12:38
+ [12:12:38] [not run]
+	generic/718 -- xfs_io exchangerange  not supported on ext4
+generic/719         [12:12:39][ 3168.152599] run fstests generic/719 at 2026-11-28 12:12:39
+ [12:12:39] [not run]
+	generic/719 -- xfs_io exchangerange  not supported on ext4
+generic/720         [12:12:39][ 3168.881270] run fstests generic/720 at 2026-11-28 12:12:39
+ [12:12:40] [not run]
+	generic/720 -- xfs_io exchangerange  not supported on ext4
+generic/721         [12:12:40][ 3169.648771] run fstests generic/721 at 2026-11-28 12:12:40
+ [12:12:40] [not run]
+	generic/721 -- xfs_io startupdate  not supported on ext4
+generic/722         [12:12:41][ 3170.426197] run fstests generic/722 at 2026-11-28 12:12:41
+ [12:12:41] [not run]
+	generic/722 -- xfs_io exchangerange  not supported on ext4
+generic/723         [12:12:42][ 3171.244172] run fstests generic/723 at 2026-11-28 12:12:42
+ [12:12:42] [not run]
+	generic/723 -- xfs_io exchangerange  not supported on ext4
+generic/724         [12:12:43][ 3172.022120] run fstests generic/724 at 2026-11-28 12:12:43
+ [12:12:43] [not run]
+	generic/724 -- xfs_io exchangerange  not supported on ext4
+generic/725         [12:12:43][ 3172.809125] run fstests generic/725 at 2026-11-28 12:12:43
+ [12:12:44] [not run]
+	generic/725 -- xfs_io exchangerange  not supported on ext4
+generic/726         [12:12:44][ 3173.599944] run fstests generic/726 at 2026-11-28 12:12:44
+ [12:12:44] [not run]
+	generic/726 -- xfs_io exchangerange  not supported on ext4
+generic/727         [12:12:45][ 3174.394305] run fstests generic/727 at 2026-11-28 12:12:45
+ [12:12:45] [not run]
+	generic/727 -- xfs_io exchangerange  not supported on ext4
+generic/728         [12:12:46][ 3175.216096] run fstests generic/728 at 2026-11-28 12:12:46
+ [12:12:50] 4s
+generic/729         [12:12:51][ 3180.077562] run fstests generic/729 at 2026-11-28 12:12:51
+ [12:12:51] 0s
+generic/730         [12:12:51][ 3180.896003] run fstests generic/730 at 2026-11-28 12:12:51
+ [12:12:52] [not run]
+	generic/730 -- scsi_debug module not found
+generic/731         [12:12:52][ 3181.649247] run fstests generic/731 at 2026-11-28 12:12:52
+ [12:12:52] [not run]
+	generic/731 -- scsi_debug module not found
+generic/732         [12:12:53][ 3182.418907] run fstests generic/732 at 2026-11-28 12:12:53
+ [12:12:53] 0s
+generic/735         [12:12:54][ 3183.395091] run fstests generic/735 at 2026-11-28 12:12:54
+ [12:12:54] 0s
+generic/736         [12:12:55][ 3184.452507] run fstests generic/736 at 2026-11-28 12:12:55
+ [12:12:56] 1s
+generic/737         [12:12:56][ 3185.771812] run fstests generic/737 at 2026-11-28 12:12:56
+[ 3186.066142] EXT4-fs (pmem1): shut down requested (1)
+[ 3186.066146] Aborting journal on device pmem1-8.
+[ 3186.220960] EXT4-fs (pmem1): shut down requested (2)
+[ 3186.220967] Aborting journal on device pmem1-8.
+[ 3186.278243] EXT4-fs (pmem1): shut down requested (2)
+[ 3186.278250] Aborting journal on device pmem1-8.
+[ 3186.371271] EXT4-fs (pmem1): shut down requested (2)
+[ 3186.371276] Aborting journal on device pmem1-8.
+ [12:12:57] 1s
+generic/738         [12:12:57][ 3187.001124] run fstests generic/738 at 2026-11-28 12:12:57
+ [12:13:14] 17s
+generic/739        [expunged]
+generic/740         [12:13:15][ 3204.599457] run fstests generic/740 at 2026-11-28 12:13:15
+ [12:13:15] [not run]
+	generic/740 -- not suitable for this filesystem type: ext4
+generic/741         [12:13:16][ 3205.361990] run fstests generic/741 at 2026-11-28 12:13:16
+ [12:13:16] [not run]
+	generic/741 -- Cannot run tests with fsdax on flakey devices.
+generic/742         [12:13:17][ 3206.209976] run fstests generic/742 at 2026-11-28 12:13:17
+ [12:13:17] 0s
+generic/743         [12:13:18][ 3207.207359] run fstests generic/743 at 2026-11-28 12:13:18
+ [12:13:18] [not run]
+	generic/743 -- Cannot run tests with fsdax on error devices.
+generic/745         [12:13:19][ 3208.044498] run fstests generic/745 at 2026-11-28 12:13:19
+ [12:13:19] [not run]
+	generic/745 -- Cannot run tests with fsdax on flakey devices.
+generic/746         [12:13:19][ 3208.804191] run fstests generic/746 at 2026-11-28 12:13:19
+ [12:13:31] 12s
+generic/747         [12:13:31][ 3220.663637] run fstests generic/747 at 2026-11-28 12:13:31
+ [12:13:35] 4s
+generic/748         [12:13:35][ 3225.016504] run fstests generic/748 at 2026-11-28 12:13:36
+ [12:14:12] 37s
+generic/749         [12:14:12][ 3261.869864] run fstests generic/749 at 2026-11-28 12:14:12
+ [12:14:14] 2s
+generic/750         [12:14:14][ 3264.010725] run fstests generic/750 at 2026-11-28 12:14:14
+ [12:14:22] 8s
+generic/751         [12:14:23][ 3272.236684] run fstests generic/751 at 2026-11-28 12:14:23
+ [12:14:24] 1s
+generic/752         [12:14:25][ 3274.443215] run fstests generic/752 at 2026-11-28 12:14:25
+ [12:14:25] [not run]
+	generic/752 -- xfs_io exchangerange  not supported on ext4
+generic/753         [12:14:26][ 3275.209886] run fstests generic/753 at 2026-11-28 12:14:26
+ [12:14:26] [not run]
+	generic/753 -- Cannot run tests with fsdax on error devices.
+generic/754         [12:14:27][ 3276.018131] run fstests generic/754 at 2026-11-28 12:14:27
+ [12:14:27] 1s
+generic/755         [12:14:28][ 3277.433958] run fstests generic/755 at 2026-11-28 12:14:28
+ [12:14:30] 2s
+generic/756         [12:14:31][ 3280.291694] run fstests generic/756 at 2026-11-28 12:14:31
+ [12:14:32] 1s
+generic/757         [12:14:32][ 3281.674616] run fstests generic/757 at 2026-11-28 12:14:32
+ [12:14:33] [not run]
+	generic/757 -- This test requires a valid $LOGWRITES_DEV
+generic/758         [12:14:33][ 3282.623482] run fstests generic/758 at 2026-11-28 12:14:33
+ [12:14:34] 1s
+generic/759         [12:14:34][ 3283.571766] run fstests generic/759 at 2026-11-28 12:14:34
+ [12:14:35] 1s
+generic/760         [12:14:36][ 3285.357784] run fstests generic/760 at 2026-11-28 12:14:36
+ [12:14:37] 1s
+generic/761         [12:14:37][ 3286.832895] run fstests generic/761 at 2026-11-28 12:14:37
+ [12:14:39] 2s
+generic/762         [12:14:39][ 3288.920006] run fstests generic/762 at 2026-11-28 12:14:39
+ [12:14:40] 1s
+generic/763         [12:14:41][ 3290.308366] run fstests generic/763 at 2026-11-28 12:14:41
+ [12:14:41] 0s
+generic/764         [12:14:42][ 3291.216096] run fstests generic/764 at 2026-11-28 12:14:42
+ [12:14:42] [not run]
+	generic/764 -- Cannot run tests with fsdax on flakey devices.
+generic/765         [12:14:43][ 3292.199826] run fstests generic/765 at 2026-11-28 12:14:43
+ [12:14:43] [not run]
+	generic/765 -- write atomic not supported by this block device
+generic/766         [12:14:43][ 3292.893042] run fstests generic/766 at 2026-11-28 12:14:43
+[ 3293.185152] EXT4-fs mount: 33 callbacks suppressed
+[ 3293.188259] EXT4-fs (pmem1): shut down requested (1)
+[ 3293.188263] Aborting journal on device pmem1-8.
+ [12:14:44] [not run]
+	generic/766 -- This test requires a valid $SCRATCH_LOGDEV
+generic/767         [12:14:44][ 3293.720420] run fstests generic/767 at 2026-11-28 12:14:44
+ [12:14:45] [not run]
+	generic/767 -- scsi_debug module not found
+generic/768         [12:14:45][ 3294.516067] run fstests generic/768 at 2026-11-28 12:14:45
+ [12:14:45] [not run]
+	generic/768 -- xfs_io pwrite doesn't support -A
+generic/769         [12:14:46][ 3295.341271] run fstests generic/769 at 2026-11-28 12:14:46
+ [12:14:46] [not run]
+	generic/769 -- xfs_io pwrite doesn't support -A
+generic/770         [12:14:47][ 3296.180843] run fstests generic/770 at 2026-11-28 12:14:47
+ [12:14:47] [not run]
+	generic/770 -- xfs_io pwrite doesn't support -A
+generic/771         [12:14:48][ 3297.026025] run fstests generic/771 at 2026-11-28 12:14:48
+ [12:14:48] [not run]
+	generic/771 -- Cannot run tests with fsdax on flakey devices.
+generic/772         [12:14:48][ 3297.867775] run fstests generic/772 at 2026-11-28 12:14:48
+ [12:14:49] [not run]
+	generic/772 -- /root/xfstests/src/file_attr not built
+generic/773         [12:14:49][ 3298.617135] run fstests generic/773 at 2026-11-28 12:14:49
+ [12:14:49] [not run]
+	generic/773 -- write atomic not supported by this block device
+generic/774         [12:14:50][ 3299.346600] run fstests generic/774 at 2026-11-28 12:14:50
+ [12:14:50] [not run]
+	generic/774 -- multi-block atomic writes not supported by this filesystem
+generic/775         [12:14:51][ 3300.299046] run fstests generic/775 at 2026-11-28 12:14:51
+ [12:14:51] [not run]
+	generic/775 -- multi-block atomic writes not supported by this filesystem
+generic/776         [12:14:52][ 3301.100567] run fstests generic/776 at 2026-11-28 12:14:52
+ [12:14:52] [not run]
+	generic/776 -- write atomic not supported by this block device
+generic/777         [12:14:52][ 3301.839818] run fstests generic/777 at 2026-11-28 12:14:52
+ [12:14:53] 1s
+generic/778         [12:14:53][ 3302.970803] run fstests generic/778 at 2026-11-28 12:14:53
+ [12:14:54] [not run]
+	generic/778 -- multi-block atomic writes not supported by this filesystem
+generic/779         [12:14:54][ 3303.781793] run fstests generic/779 at 2026-11-28 12:14:54
+ [12:14:55] [not run]
+	generic/779 -- Cannot run tests with fsdax on flakey devices.
+generic/781         [12:14:55][ 3304.601097] run fstests generic/781 at 2026-11-28 12:14:55
+ [12:14:55] [not run]
+	generic/781 -- scratch device too small, 9437184 < 16777216
+generic/782         [12:14:56][ 3305.711543] run fstests generic/782 at 2026-11-28 12:14:56
+ [12:14:56] [not run]
+	generic/782 -- Cannot run tests with fsdax on flakey devices.
+generic/783         [12:14:57][ 3306.492746] run fstests generic/783 at 2026-11-28 12:14:57
+[ 3306.847711] overlayfs: failed lookup in lower (ovl-lower/casefold, name='subdir', err=-116): parent wrong casefold
+[ 3306.847718] overlayfs: failed lookup in lower (ovl-lower/casefold, name='subdir', err=-116): parent wrong casefold
+[ 3306.876495] overlayfs: failed lookup in lower (/ovl-lower, name='casefold', err=-66): child wrong casefold
+[ 3306.934065] overlayfs: failed lookup in lower (/ovl-lower, name='dir', err=-116): parent wrong casefold
+[ 3306.934079] overlayfs: failed lookup in lower (/ovl-lower, name='dir', err=-116): parent wrong casefold
+[ 3306.960588] overlayfs: failed lookup in lower (/ovl-lower, name='casefold', err=-66): child wrong casefold
+[ 3307.053653] overlayfs: strict encoding not supported
+[ 3307.088761] overlayfs: all layers must have the same encoding
+ [12:14:58] 1s
+generic/784         [12:14:58][ 3307.743956] run fstests generic/784 at 2026-11-28 12:14:58
+ [12:14:59] [not run]
+	generic/784 -- Cannot run tests with fsdax on flakey devices.
+generic/785         [12:14:59][ 3308.522427] run fstests generic/785 at 2026-11-28 12:14:59
+ [12:14:59] [not run]
+	generic/785 -- Cannot run tests with fsdax on flakey devices.
+generic/786         [12:15:00][ 3309.239064] run fstests generic/786 at 2026-11-28 12:15:00
+ [12:15:01] 1s
+generic/787        [expunged]
+generic/788         [12:15:02][ 3311.554200] run fstests generic/788 at 2026-11-28 12:15:02
+ [12:15:02] [not run]
+	generic/788 -- ext4 verity isn't usable by default with these mkfs options
+generic/789         [12:15:03][ 3312.337325] run fstests generic/789 at 2026-11-28 12:15:03
+ [12:15:03] [not run]
+	generic/789 -- Cannot run tests with fsdax on flakey devices.
+generic/790         [12:15:04][ 3313.135014] run fstests generic/790 at 2026-11-28 12:15:04
+ [12:15:04] [not run]
+	generic/790 -- Cannot run tests with fsdax on flakey devices.
+generic/791         [12:15:04][ 3313.884322] run fstests generic/791 at 2026-11-28 12:15:04
+ [12:15:05] [not run]
+	generic/791 -- Cannot run tests with fsdax on error devices.
+generic/792         [12:15:05][ 3314.650483] run fstests generic/792 at 2026-11-28 12:15:05
+ [12:15:05] [not run]
+	generic/792 -- Cannot run tests with fsdax on flakey devices.
+generic/793         [12:15:06][ 3315.519730] run fstests generic/793 at 2026-11-28 12:15:06
+ [12:15:06] [not run]
+	generic/793 -- scratch device too small, 9437184 < 16777216
+generic/794         [12:15:07][ 3316.226227] run fstests generic/794 at 2026-11-28 12:15:07
+[ 3316.475861] EXT4-fs (pmem1): shut down requested (1)
+[ 3316.475865] Aborting journal on device pmem1-8.
+[ 3316.709628] EXT4-fs (pmem1): shut down requested (1)
+[ 3316.709850] Aborting journal on device pmem1-8.
+[ 3316.790963] EXT4-fs (pmem1): shut down requested (1)
+[ 3316.791082] Aborting journal on device pmem1-8.
+[ 3316.867106] EXT4-fs (pmem1): shut down requested (1)
+[ 3316.867270] Aborting journal on device pmem1-8.
+ [12:15:07] 0s
+generic/795         [12:15:08][ 3317.473371] run fstests generic/795 at 2026-11-28 12:15:08
+ [12:16:57] 109s
+generic/796         [12:16:58][ 3427.217646] run fstests generic/796 at 2026-11-28 12:16:58
+ [12:16:58] 0s
+generic/797         [12:16:59][ 3428.213194] run fstests generic/797 at 2026-11-28 12:16:59
+ [12:16:59] 0s
+generic/798         [12:17:00][ 3429.146267] run fstests generic/798 at 2026-11-28 12:17:00
+ [12:17:00] [not run]
+	generic/798 -- mount option "dax" not allowed in this test
+generic/799         [12:17:00][ 3429.892578] run fstests generic/799 at 2026-11-28 12:17:00
+ [12:17:01] 1s
+generic/800         [12:17:01][ 3430.939527] run fstests generic/800 at 2026-11-28 12:17:01
+ [12:17:17] 16s
+generic/801         [12:17:18][ 3447.104557] run fstests generic/801 at 2026-11-28 12:17:18
+ [12:17:18] [not run]
+	generic/801 -- xfs_io fwzero  failed (old kernel/wrong fs?)
+generic/802         [12:17:18][ 3448.010778] run fstests generic/802 at 2026-11-28 12:17:18
+ [12:17:19] [not run]
+	generic/802 -- Reflink not supported by scratch filesystem type: ext4
+generic/803         [12:17:19][ 3448.802196] run fstests generic/803 at 2026-11-28 12:17:19
+ [12:17:20] [not run]
+	generic/803 -- scsi_debug module not found
+generic/804         [12:17:20][ 3449.571097] run fstests generic/804 at 2026-11-28 12:17:20
+ [12:17:20] [not run]
+	generic/804 -- scsi_debug module not found
+generic/805         [12:17:21][ 3450.349654] run fstests generic/805 at 2026-11-28 12:17:21
+ [12:17:22] 1s
+generic/810         [12:17:22][ 3451.898062] run fstests generic/810 at 2026-11-28 12:17:22
+ [12:17:23] [not run]
+	generic/810 -- kernel does not support IO_URING
+Ran: ext4/001 ext4/003 ext4/004 ext4/005 ext4/020 ext4/021 ext4/022 ext4/023 ext4/025 ext4/026 ext4/027 ext4/028 ext4/029 ext4/030 ext4/031 ext4/032 ext4/033 ext4/034 ext4/035 ext4/036 ext4/037 ext4/038 ext4/039 ext4/042 ext4/043 ext4/044 ext4/045 ext4/046 ext4/047 ext4/048 ext4/049 ext4/050 ext4/051 ext4/052 ext4/053 ext4/054 ext4/055 ext4/056 ext4/057 ext4/058 ext4/059 ext4/060 ext4/061 ext4/062 ext4/063 ext4/271 ext4/301 ext4/302 ext4/303 ext4/304 ext4/305 ext4/306 ext4/307 ext4/308 generic/001 generic/002 generic/003 generic/004 generic/005 generic/006 generic/007 generic/008 generic/009 generic/010 generic/011 generic/012 generic/013 generic/014 generic/015 generic/016 generic/017 generic/018 generic/020 generic/021 generic/022 generic/023 generic/024 generic/025 generic/026 generic/027 generic/028 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/035 generic/036 generic/037 generic/038 generic/039 generic/040 generic/041 generic/043 generic/047 generic/048 generic/049 generic/050 generic/051 generic/052 generic/053 generic/054 generic/055 generic/056 generic/057 generic/058 generic/059 generic/060 generic/061 generic/062 generic/063 generic/064 generic/065 generic/066 generic/067 generic/068 generic/069 generic/070 generic/071 generic/072 generic/073 generic/074 generic/075 generic/076 generic/077 generic/078 generic/079 generic/080 generic/081 generic/082 generic/083 generic/084 generic/086 generic/087 generic/088 generic/089 generic/090 generic/091 generic/092 generic/093 generic/094 generic/095 generic/096 generic/097 generic/098 generic/099 generic/100 generic/101 generic/102 generic/103 generic/104 generic/105 generic/106 generic/107 generic/108 generic/109 generic/112 generic/113 generic/114 generic/117 generic/120 generic/123 generic/124 generic/125 generic/126 generic/127 generic/128 generic/129 generic/130 generic/131 generic/132 generic/133 generic/135 generic/141 generic/169 generic/177 generic/184 generic/192 generic/193 generic/198 generic/204 generic/207 generic/208 generic/209 generic/210 generic/211 generic/212 generic/213 generic/214 generic/215 generic/219 generic/221 generic/224 generic/225 generic/226 generic/228 generic/230 generic/231 generic/232 generic/233 generic/234 generic/235 generic/236 generic/237 generic/239 generic/240 generic/241 generic/244 generic/245 generic/246 generic/247 generic/248 generic/249 generic/250 generic/251 generic/252 generic/255 generic/256 generic/257 generic/258 generic/260 generic/263 generic/269 generic/270 generic/273 generic/274 generic/275 generic/277 generic/280 generic/285 generic/286 generic/288 generic/294 generic/299 generic/300 generic/306 generic/307 generic/308 generic/309 generic/310 generic/311 generic/312 generic/313 generic/314 generic/315 generic/316 generic/317 generic/318 generic/319 generic/320 generic/321 generic/322 generic/323 generic/324 generic/325 generic/335 generic/336 generic/337 generic/338 generic/339 generic/340 generic/341 generic/342 generic/343 generic/344 generic/345 generic/346 generic/347 generic/348 generic/354 generic/355 generic/360 generic/361 generic/362 generic/363 generic/364 generic/365 generic/366 generic/371 generic/375 generic/376 generic/377 generic/378 generic/379 generic/380 generic/381 generic/382 generic/383 generic/384 generic/385 generic/386 generic/389 generic/390 generic/391 generic/393 generic/394 generic/400 generic/401 generic/402 generic/403 generic/404 generic/405 generic/406 generic/409 generic/410 generic/411 generic/412 generic/413 generic/416 generic/417 generic/418 generic/420 generic/422 generic/423 generic/424 generic/425 generic/426 generic/427 generic/428 generic/430 generic/431 generic/432 generic/433 generic/434 generic/436 generic/437 generic/438 generic/439 generic/441 generic/443 generic/444 generic/445 generic/446 generic/448 generic/449 generic/450 generic/451 generic/452 generic/453 generic/454 generic/455 generic/456 generic/459 generic/460 generic/461 generic/462 generic/464 generic/465 generic/466 generic/467 generic/468 generic/469 generic/470 generic/472 generic/474 generic/475 generic/476 generic/477 generic/478 generic/479 generic/480 generic/481 generic/482 generic/483 generic/484 generic/485 generic/486 generic/487 generic/488 generic/489 generic/490 generic/491 generic/492 generic/493 generic/494 generic/495 generic/496 generic/497 generic/498 generic/499 generic/500 generic/502 generic/503 generic/504 generic/505 generic/506 generic/507 generic/508 generic/509 generic/510 generic/511 generic/512 generic/519 generic/520 generic/523 generic/524 generic/525 generic/526 generic/527 generic/528 generic/529 generic/530 generic/531 generic/532 generic/533 generic/534 generic/535 generic/536 generic/537 generic/538 generic/539 generic/545 generic/547 generic/551 generic/552 generic/553 generic/554 generic/555 generic/556 generic/557 generic/558 generic/559 generic/560 generic/561 generic/563 generic/564 generic/565 generic/566 generic/567 generic/568 generic/569 generic/570 generic/571 generic/572 generic/573 generic/574 generic/575 generic/577 generic/579 generic/585 generic/586 generic/587 generic/589 generic/590 generic/591 generic/594 generic/596 generic/597 generic/598 generic/599 generic/600 generic/601 generic/603 generic/604 generic/605 generic/606 generic/607 generic/608 generic/609 generic/610 generic/611 generic/614 generic/615 generic/616 generic/617 generic/618 generic/619 generic/620 generic/622 generic/623 generic/624 generic/625 generic/626 generic/627 generic/629 generic/631 generic/632 generic/633 generic/634 generic/635 generic/636 generic/637 generic/638 generic/639 generic/640 generic/641 generic/642 generic/643 generic/644 generic/645 generic/646 generic/647 generic/648 generic/650 generic/656 generic/676 generic/677 generic/678 generic/679 generic/680 generic/681 generic/682 generic/688 generic/689 generic/690 generic/691 generic/692 generic/694 generic/695 generic/696 generic/697 generic/698 generic/699 generic/700 generic/701 generic/703 generic/704 generic/705 generic/706 generic/707 generic/708 generic/709 generic/710 generic/711 generic/712 generic/713 generic/714 generic/715 generic/716 generic/717 generic/718 generic/719 generic/720 generic/721 generic/722 generic/723 generic/724 generic/725 generic/726 generic/727 generic/728 generic/729 generic/730 generic/731 generic/732 generic/735 generic/736 generic/737 generic/738 generic/740 generic/741 generic/742 generic/743 generic/745 generic/746 generic/747 generic/748 generic/749 generic/750 generic/751 generic/752 generic/753 generic/754 generic/755 generic/756 generic/757 generic/758 generic/759 generic/760 generic/761 generic/762 generic/763 generic/764 generic/765 generic/766 generic/767 generic/768 generic/769 generic/770 generic/771 generic/772 generic/773 generic/774 generic/775 generic/776 generic/777 generic/778 generic/779 generic/781 generic/782 generic/783 generic/784 generic/785 generic/786 generic/788 generic/789 generic/790 generic/791 generic/792 generic/793 generic/794 generic/795 generic/796 generic/797 generic/798 generic/799 generic/800 generic/801 generic/802 generic/803 generic/804 generic/805 generic/810
+Not run: ext4/020 ext4/029 ext4/033 ext4/035 ext4/039 ext4/047 ext4/054 ext4/055 ext4/061 ext4/062 ext4/063 ext4/301 ext4/302 ext4/303 ext4/304 ext4/307 ext4/308 generic/010 generic/018 generic/026 generic/034 generic/038 generic/039 generic/040 generic/041 generic/048 generic/056 generic/057 generic/059 generic/065 generic/066 generic/073 generic/081 generic/090 generic/101 generic/104 generic/106 generic/107 generic/108 generic/177 generic/250 generic/251 generic/252 generic/260 generic/288 generic/311 generic/321 generic/322 generic/324 generic/325 generic/335 generic/336 generic/338 generic/341 generic/342 generic/343 generic/347 generic/348 generic/376 generic/405 generic/441 generic/455 generic/456 generic/459 generic/470 generic/472 generic/475 generic/479 generic/480 generic/481 generic/482 generic/483 generic/484 generic/487 generic/489 generic/493 generic/494 generic/495 generic/496 generic/497 generic/498 generic/500 generic/502 generic/509 generic/510 generic/512 generic/520 generic/525 generic/526 generic/527 generic/534 generic/535 generic/537 generic/547 generic/552 generic/554 generic/557 generic/559 generic/560 generic/561 generic/565 generic/569 generic/572 generic/573 generic/574 generic/575 generic/577 generic/579 generic/596 generic/614 generic/616 generic/617 generic/620 generic/624 generic/625 generic/629 generic/636 generic/640 generic/641 generic/643 generic/648 generic/677 generic/678 generic/690 generic/692 generic/694 generic/695 generic/700 generic/701 generic/703 generic/704 generic/709 generic/710 generic/711 generic/712 generic/713 generic/714 generic/715 generic/716 generic/717 generic/718 generic/719 generic/720 generic/721 generic/722 generic/723 generic/724 generic/725 generic/726 generic/727 generic/730 generic/731 generic/740 generic/741 generic/743 generic/745 generic/752 generic/753 generic/757 generic/764 generic/765 generic/766 generic/767 generic/768 generic/769 generic/770 generic/771 generic/772 generic/773 generic/774 generic/775 generic/776 generic/778 generic/779 generic/781 generic/782 generic/784 generic/785 generic/788 generic/789 generic/790 generic/791 generic/792 generic/793 generic/798 generic/801 generic/802 generic/803 generic/804 generic/810
+Passed all 614 tests
+Xunit report: /results/ext4/results-dax/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:           12971         598       12508          26          68       12372
+Swap:              0           0           0
+END TEST: Ext4 using DAX Sat Nov 28 12:17:24 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:35 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/dax363/vm-dax363-full/vtmp --kernel /tmp/ext4-triage/dax363/build/arch/x86/boot/bzImage -c ext4/dax -g auto
+CPUS:      4
+MEM:       12971.6
+
+ext4/dax: 614 tests, 190 skipped, 3440 seconds
+Totals: 614 tests, 190 skipped, 0 failures, 0 errors, 2930s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/dax
+FSTESTSET: -g auto
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k
+[ 3453.709132] reboot: Power down
+[ 3453.712591] blk_print_req_error: 73 callbacks suppressed
+[ 3453.715409] I/O error, dev vda, sector 2991048 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+rm: cannot remove '/tmp/log.202611280619': No such file or directory
+[?7h

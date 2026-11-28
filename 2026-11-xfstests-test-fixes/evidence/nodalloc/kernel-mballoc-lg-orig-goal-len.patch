@@ -1,0 +1,71 @@
+Subject: [PATCH] ext4: keep locality group goal length in CR_GOAL_LEN_SLOW
+
+For small files ext4_mb_normalize_group_request() raises the goal length
+of an allocation request to s_mb_group_prealloc, so that the allocation
+creates a locality group preallocation which the following small
+allocations on that CPU are served from.
+
+Commit 7e170922f06b ("ext4: Add allocation criteria 1.5 (CR1_5)") added
+ac_orig_goal_len so that the goal length, which CR_BEST_AVAIL_LEN trims,
+can be restored before the scan falls back to CR_GOAL_LEN_SLOW.
+ext4_mb_normalize_request() stores the normalized length there for inode
+preallocations, but it returns early for locality group requests, so for
+those ac_orig_goal_len keeps the value that ext4_mb_initialize_context()
+gave it, which is the length the caller asked for.  When a locality group
+request reaches CR_GOAL_LEN_SLOW, its goal length is therefore cut from
+s_mb_group_prealloc down to the original request: the allocator takes
+just the requested blocks from the first free extent it finds and no
+locality group preallocation is created.
+
+This is easy to hit.  Right after mount no buddy is initialized, and the
+cheaper criteria skip every uninitialized group that is neither the
+first group of a flex_bg nor BLOCK_UNINIT.  So without flex_bg and
+uninit_bg, or whenever there is no linear scan (mb_max_linear_groups is
+0 on non-rotational devices) and the goal group is not such a group,
+the first data allocation after mount always ends up in
+CR_GOAL_LEN_SLOW.  With nodelalloc the first block of the first small
+file written after mount is then placed away from the rest of the file:
+
+  # mkfs.ext4 -O ^flex_bg /dev/vdc
+  # mount -o nodelalloc /dev/vdc /mnt
+  # echo 0 > /sys/fs/ext4/vdc/mb_max_linear_groups
+  # xfs_io -f -c "pwrite 0 16k" -c fsync /mnt/a
+  # umount /mnt; debugfs -R "stat /a" /dev/vdc
+  (0):1481, (1-3):1536-1538
+
+  ext4_mballoc_alloc: orig 0/16384/1@0 goal 0/16384/1@0
+                      result 0/1481/1@0 cr CR_GOAL_LEN_SLOW
+  ext4_mb_new_group_pa: pstart 1536 len 512 lstart 1536
+  ext4_mballoc_alloc: orig 0/1482/1@1 goal 0/1482/512@1
+                      result 0/1536/512@1 cr CR_POWER2_ALIGNED
+
+This is what makes xfstests generic/791 fail with "could not format a
+long enough extent on an empty fs??" on file systems that are mounted
+with nodelalloc and made without flex_bg.
+
+Record the normalized goal length for locality group requests too.  With
+that the first allocation creates the preallocation:
+
+  (0-3):1481-1484
+
+  ext4_mb_new_group_pa: pstart 1481 len 512 lstart 1481
+  ext4_mballoc_alloc: orig 0/10240/1@0 goal 0/10240/512@0
+                      result 0/1481/512@0 cr CR_GOAL_LEN_SLOW
+
+Fixes: 7e170922f06b ("ext4: Add allocation criteria 1.5 (CR1_5)")
+---
+ fs/ext4/mballoc.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+index 81a4f45906d3..a80f53bfa625 100644
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -4322,6 +4322,7 @@ static void ext4_mb_normalize_group_request(struct ext4_allocation_context *ac)
+ 
+ 	BUG_ON(lg == NULL);
+ 	ac->ac_g_ex.fe_len = EXT4_SB(sb)->s_mb_group_prealloc;
++	ac->ac_orig_goal_len = ac->ac_g_ex.fe_len;
+ 	mb_debug(sb, "goal %u blocks for locality group\n", ac->ac_g_ex.fe_len);
+ }
+ 

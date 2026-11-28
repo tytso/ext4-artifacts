@@ -1,0 +1,56 @@
+spawn /tmp/ext4-triage/runvm.sh sh4 /tmp/ext4-triage/bzImage -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   15.846930] EXT4-fs (vdc): mounted filesystem df61f021-b4b7-4b59-a156-6943dc7acda0 r/w with ordered data mode. Quota mode: none.
+[   21.413152] EXT4-fs (vdc): unmounting filesystem df61f021-b4b7-4b59-a156-6943dc7acda0.
+Powering off.
+[   21.461367] ACPI: PM: Preparing to enter system sleep state S5
+[   21.465575] reboot: Power down
+[   21.470469] I/O error, dev vda, sector 2898936 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.475091] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362367)
+[   21.481377] Buffer I/O error on device vda, logical block 362367
+[   21.484230] I/O error, dev vda, sector 2898432 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.490158] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362304)
+[   21.499970] Buffer I/O error on device vda, logical block 362304
+[   21.503100] I/O error, dev vda, sector 2898368 op 0x1:(WRITE) flags 0x800 phys_seg 6 prio class 2
+[   21.507051] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362296)
+[   21.512544] Buffer I/O error on device vda, logical block 362296
+[   21.515568] Buffer I/O error on device vda, logical block 362297
+[   21.518740] Buffer I/O error on device vda, logical block 362298
+[   21.522476] Buffer I/O error on device vda, logical block 362299
+[   21.527421] Buffer I/O error on device vda, logical block 362300
+[   21.531418] Buffer I/O error on device vda, logical block 362301
+[   21.535625] I/O error, dev vda, sector 2898296 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.540874] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362287)
+[   21.549205] Buffer I/O error on device vda, logical block 362287
+[   21.552380] I/O error, dev vda, sector 2898016 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.556955] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362252)
+[   21.562009] Buffer I/O error on device vda, logical block 362252
+[   21.565138] I/O error, dev vda, sector 2897912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.570600] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362239)
+[   21.576784] I/O error, dev vda, sector 2897872 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.580742] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362234)
+[   21.586062] I/O error, dev vda, sector 2897576 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.591195] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362197)
+[   21.597258] I/O error, dev vda, sector 2897424 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.601200] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362178)
+[   21.606794] I/O error, dev vda, sector 2897384 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   21.611289] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362173)
+[?7h

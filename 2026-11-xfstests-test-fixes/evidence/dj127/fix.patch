@@ -1,0 +1,20 @@
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..4fe61e2ead39 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4869,6 +4869,15 @@ static int ext4_block_journalled_zero_range(struct inode *inode, loff_t from,
+ 	err = ext4_dirty_journalled_data(handle, bh);
+ 	if (err)
+ 		goto out;
++	/*
++	 * The zeroed block is journalled data of the transaction this handle
++	 * belongs to.  Record it so that ext4_writepages() and fsync commit
++	 * that transaction: otherwise the block cannot be checkpointed and a
++	 * caller that drops the page cache after filemap_write_and_wait()
++	 * (e.g. collapse range or insert range) discards the journalled
++	 * buffer and exposes the stale on-disk block.
++	 */
++	ext4_update_inode_fsync_trans(handle, inode, 1);
+ 
+ 	if (did_zero)
+ 		*did_zero = true;

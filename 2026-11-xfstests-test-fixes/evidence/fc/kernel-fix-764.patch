@@ -1,0 +1,132 @@
+Subject: [PATCH] ext4: fix fast commit replay of inodes with no links
+
+If a file is fsynced after its last link has been removed, or if an
+O_TMPFILE file is fsynced, and the fsync is done with a fast commit, the
+fast commit contains an EXT4_FC_TAG_INODE whose on-disk inode has
+i_links_count == 0.  The file system cannot be mounted after a crash:
+
+  JBD2: journal recovery failed
+  EXT4-fs (vdc): error loading journal
+  mount: /mnt: fsconfig() failed: Structure needs cleaning.
+
+ext4_fc_replay_inode() copies the logged inode into the inode table,
+marks the inode as in use in the inode bitmap, and then calls ext4_iget()
+on it, "which SHOULD succeed".  It does not, because __ext4_iget() returns
+-ESTALE for an inode with no links unless orphan processing is running,
+and the replay then fails with -EFSCORRUPTED.  This does not need an
+fsync of the unlinked file itself; a fast commit triggered by an fsync of
+any other file logs every inode that was modified in the transaction.
+
+Such an inode was an orphan when the fast commit was written, and it must
+not exist after the replay:
+
+ - If its last link was removed in the transaction that the fast commit
+   belongs to, the EXT4_FC_TAG_UNLINK which precedes the inode tag has
+   already been replayed, and the final iput() in ext4_fc_replay_unlink()
+   has deleted the inode.
+ - If the link was removed in an earlier transaction, or if the inode was
+   created by O_TMPFILE in an earlier transaction, the inode is on the
+   orphan list in the journal, and ext4_orphan_cleanup() deletes it after
+   the journal has been replayed.
+ - If the inode was created in the same transaction, it has never been
+   written to the inode table.
+
+In all three cases there is nothing to replay, and replaying the tag
+would at best resurrect a deleted inode with a zero link count in the
+inode bitmap.  So skip inode tags with a zero link count.
+
+In the third case, a file that is created and unlinked in the same
+transaction while it is kept open, the fast commit also contains an
+EXT4_FC_TAG_CREAT for the inode.  ext4_fc_replay_create() marks the inode
+as in use and then fails with -EINVAL because ext4_iget() fails.  Look up
+the inode first, and skip the tag if the inode has no links.
+
+Reproducer (also xfstests generic/764 with -O fast_commit):
+
+  mkfs.ext4 -O fast_commit /dev/vdc; mount /dev/vdc /mnt
+  create and open /mnt/f; sync; unlink /mnt/f; fsync the open fd
+  cut the power (e.g. dm-flakey drop_writes), mount again
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+---
+ fs/ext4/fast_commit.c | 38 ++++++++++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
+
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f..a5f9389bcb01 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -14,6 +14,7 @@
+ 
+ #include <linux/lockdep.h>
+ #include <linux/wait_bit.h>
++#include <linux/unaligned.h>
+ #include <kunit/static_stub.h>
+ /*
+  * Ext4 Fast Commits
+@@ -1958,6 +1959,24 @@ static int ext4_fc_replay_inode(struct super_block *sb,
+ 	ino = le32_to_cpu(fc_inode.fc_ino);
+ 	trace_ext4_fc_replay(sb, tag, ino, 0, 0);
+ 
++	raw_fc_inode = (struct ext4_inode *)
++		(val + offsetof(struct ext4_fc_inode, fc_raw_inode));
++
++	/*
++	 * An inode that was fsynced after its last link had been removed, or
++	 * an O_TMPFILE inode, is logged with a zero link count.  It was an
++	 * orphan when the fast commit was written, and it must not exist
++	 * after a crash.  If its last link was removed in this transaction,
++	 * the unlink tag has already been replayed, and that has deleted the
++	 * inode.  If it was removed in an earlier transaction, the inode is
++	 * on the orphan list and orphan cleanup will delete it.  And if the
++	 * inode was created in this transaction, it has never been written
++	 * to the inode table.  So there is nothing to replay; in particular
++	 * the inode must not be marked as in use again.
++	 */
++	if (!get_unaligned(&raw_fc_inode->i_links_count))
++		return 0;
++
+ 	inode = ext4_iget(sb, ino, EXT4_IGET_NORMAL);
+ 	if (!IS_ERR(inode)) {
+ 		ret = ext4_ext_clear_bb(inode);
+@@ -1972,8 +1991,6 @@ static int ext4_fc_replay_inode(struct super_block *sb,
+ 	if (ret)
+ 		goto out;
+ 
+-	raw_fc_inode = (struct ext4_inode *)
+-		(val + offsetof(struct ext4_fc_inode, fc_raw_inode));
+ 	ret = ext4_get_fc_inode_loc(sb, ino, &iloc);
+ 	if (ret)
+ 		goto out;
+@@ -2066,19 +2083,24 @@ static int ext4_fc_replay_create(struct super_block *sb,
+ 	trace_ext4_fc_replay(sb, EXT4_FC_TAG_CREAT, darg.ino,
+ 			darg.parent_ino, darg.dname_len);
+ 
+-	/* This takes care of update group descriptor and other metadata */
+-	ret = ext4_mark_inode_used(sb, darg.ino);
+-	if (ret)
+-		goto out;
+-
+ 	inode = ext4_iget(sb, darg.ino, EXT4_IGET_NORMAL);
+ 	if (IS_ERR(inode)) {
+ 		ext4_debug("inode %d not found.", darg.ino);
++		/*
++		 * -ESTALE means that the inode had no links left when it was
++		 * logged, so ext4_fc_replay_inode() did not create it and
++		 * there is nothing to link.
++		 */
++		ret = PTR_ERR(inode) == -ESTALE ? 0 : -EINVAL;
+ 		inode = NULL;
+-		ret = -EINVAL;
+ 		goto out;
+ 	}
+ 
++	/* This takes care of update group descriptor and other metadata */
++	ret = ext4_mark_inode_used(sb, darg.ino);
++	if (ret)
++		goto out;
++
+ 	if (S_ISDIR(inode->i_mode)) {
+ 		/*
+ 		 * If we are creating a directory, we need to make sure that the

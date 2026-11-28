@@ -1,0 +1,1709 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/nodalloc/vm-nodalloc-q2/vtmp --kernel /tmp/ext4-triage/nodalloc/build/arch/x86/boot/bzImage -r 7680 -c ext4/ext3conv -g quick"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/ext3conv"
+FSTESTSET: "-g quick"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7439.99"
+               total        used        free      shared  buff/cache   available
+Mem:            7439         302        7201           0         142        7137
+Swap:              0           0           0
+BEGIN TEST ext3conv (686 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:36:54 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -O ^flex_bg
+EXT_MOUNT_OPTIONS: -o block_validity,nodelalloc
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026
+MKFS_OPTIONS  -- -F -q -O ^flex_bg /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,nodelalloc /dev/vdc /vdc
+
+ext4/001            [11:37:00][   17.128946] run fstests ext4/001 at 2026-11-28 11:37:00
+ [11:37:03] 3s
+ext4/003            [11:37:04][   20.482431] run fstests ext4/003 at 2026-11-28 11:37:04
+ [11:37:05] 1s
+ext4/005            [11:37:06][   22.618240] run fstests ext4/005 at 2026-11-28 11:37:06
+ [11:37:07] 1s
+ext4/020            [11:37:08][   24.825110] run fstests ext4/020 at 2026-11-28 11:37:08
+ [11:37:10] 2s
+ext4/021            [11:37:11][   27.269703] run fstests ext4/021 at 2026-11-28 11:37:11
+ [11:37:23] 12s
+ext4/022            [11:37:24][   40.474904] run fstests ext4/022 at 2026-11-28 11:37:24
+[   44.154650] EXT4-fs warning (device vdc): ext4_expand_extra_isize_ea:2922: Unable to expand inode 16393. Delete some EAs or run e2fsck.
+ [11:37:28] 4s
+ext4/023            [11:37:29][   45.901428] run fstests ext4/023 at 2026-11-28 11:37:29
+ [11:37:33] 4s
+ext4/024            [11:37:34][   50.623788] run fstests ext4/024 at 2026-11-28 11:37:34
+[   51.988311] xfs_io (pid 17853) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [11:37:37] 3s
+ext4/025            [11:37:37][   53.935701] run fstests ext4/025 at 2026-11-28 11:37:37
+[   54.739305] EXT4-fs (vdc): first meta block group too large: 842150400 (group descriptor block count 1)
+ [11:37:38] 1s
+ext4/026            [11:37:39][   55.814301] run fstests ext4/026 at 2026-11-28 11:37:39
+ [11:37:42] 3s
+ext4/027            [11:37:43][   59.244644] run fstests ext4/027 at 2026-11-28 11:37:43
+ [11:37:44] 2s
+ext4/028            [11:37:45][   61.678577] run fstests ext4/028 at 2026-11-28 11:37:45
+ [11:37:50] 5s
+ext4/029            [11:37:50][   66.980753] run fstests ext4/029 at 2026-11-28 11:37:50
+ [11:37:51] [not run]
+	ext4/029 -- This test requires a valid $SCRATCH_LOGDEV
+ext4/030           [expunged]
+ext4/031           [expunged]
+ext4/032            [11:37:54][   70.384474] run fstests ext4/032 at 2026-11-28 11:37:54
+ [11:38:23] 29s
+ext4/034            [11:38:24][  100.616647] run fstests ext4/034 at 2026-11-28 11:38:24
+[  101.309612] EXT4-fs mount: 5 callbacks suppressed
+ [11:38:26] 2s
+ext4/035            [11:38:27][  103.490463] run fstests ext4/035 at 2026-11-28 11:38:27
+ [11:38:28] 1s
+ext4/036            [11:38:29][  105.993366] run fstests ext4/036 at 2026-11-28 11:38:29
+ [11:38:31] 2s
+ext4/037            [11:38:32][  108.706032] run fstests ext4/037 at 2026-11-28 11:38:32
+[  110.105038] EXT4-fs (vdc): required journal recovery suppressed and not mounted read-only
+ [11:38:33] 1s
+ext4/038            [11:38:35][  111.570370] run fstests ext4/038 at 2026-11-28 11:38:35
+[  112.831122] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 1
+[  112.831131] vdc: lost filesystem error report for type 5 error -117
+[  112.974913] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 2
+[  112.974921] vdc: lost filesystem error report for type 5 error -117
+[  113.099334] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 3
+[  113.099343] vdc: lost filesystem error report for type 5 error -117
+[  113.216781] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 4
+[  113.216789] vdc: lost filesystem error report for type 5 error -117
+[  113.360235] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 5
+[  113.360244] vdc: lost filesystem error report for type 5 error -117
+[  113.488492] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 6
+[  113.488501] vdc: lost filesystem error report for type 5 error -117
+[  113.585537] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 7
+[  113.585546] vdc: lost filesystem error report for type 5 error -117
+[  113.692579] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 8
+[  113.692586] vdc: lost filesystem error report for type 5 error -117
+[  113.795820] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 9
+[  113.795827] vdc: lost filesystem error report for type 5 error -117
+[  113.902121] EXT4-fs error (device vdc): ext4_orphan_get:1503: comm mount: bad orphan inode 10
+[  113.902129] vdc: lost filesystem error report for type 5 error -117
+ [11:38:37] 2s
+ext4/042            [11:38:38][  114.807168] run fstests ext4/042 at 2026-11-28 11:38:38
+ [11:38:39] 1s
+ext4/043            [11:38:40][  116.943911] run fstests ext4/043 at 2026-11-28 11:38:40
+ [11:38:42] 2s
+ext4/044           [expunged]
+ext4/046            [11:38:43][  119.766569] run fstests ext4/046 at 2026-11-28 11:38:43
+ [11:38:44] [not run]
+	ext4/046 -- scratch device too small, 5242880 < 6291456
+ext4/047           [expunged]
+ext4/048            [11:38:45][  121.972581] run fstests ext4/048 at 2026-11-28 11:38:45
+ [11:38:50] 5s
+ext4/049            [11:38:51][  127.614563] run fstests ext4/049 at 2026-11-28 11:38:51
+[  133.621093] EXT4-fs unmount: 6 callbacks suppressed
+ [11:38:57] 6s
+ext4/050            [11:38:58][  134.693529] run fstests ext4/050 at 2026-11-28 11:38:58
+ [11:39:00] 2s
+ext4/051            [11:39:01][  137.829472] run fstests ext4/051 at 2026-11-28 11:39:01
+[  138.711366] EXT4-fs (vdc): shut down requested (1)
+[  138.711373] Aborting journal on device vdc-8.
+[  139.260760] EXT4-fs (vdc): shut down requested (2)
+[  139.260765] Aborting journal on device vdc-8.
+ [11:39:03] 2s
+ext4/052            [11:39:04][  140.514742] run fstests ext4/052 at 2026-11-28 11:39:04
+ [11:39:17] 13s
+ext4/054            [11:39:18][  154.437587] run fstests ext4/054 at 2026-11-28 11:39:18
+[  159.000084] EXT4-fs error (device vdc): ext4_ext_search_right:1637: inode #13: comm xfs_io: pblk 16515 bad header/extent: invalid extent entries - magic f30a, entries 15, max 84(84), depth 0(0)
+ [11:39:23] 5s
+ext4/056            [11:39:24][  160.457659] run fstests ext4/056 at 2026-11-28 11:39:24
+[  161.264768] EXT4-fs (vdc): Online resizing not supported with sparse_super2
+ [11:39:25] 1s
+ext4/058            [11:39:26][  162.357056] run fstests ext4/058 at 2026-11-28 11:39:26
+ [11:39:28] 2s
+ext4/059            [11:39:29][  165.722386] run fstests ext4/059 at 2026-11-28 11:39:29
+[  166.700744] EXT4-fs error (device vdc): ext4_resize_begin:71: comm resize2fs: resize_inode disabled but reserved GDT blocks non-zero
+ [11:39:30] 1s
+ext4/060            [11:39:31][  167.886824] run fstests ext4/060 at 2026-11-28 11:39:31
+ [11:39:32] [not run]
+	ext4/060 -- scratch device size too small, 5242880 < 9437184
+ext4/271            [11:39:32][  168.997103] run fstests ext4/271 at 2026-11-28 11:39:32
+ [11:39:34] 2s
+ext4/306            [11:39:34][  171.015640] run fstests ext4/306 at 2026-11-28 11:39:34
+ [11:39:37] 3s
+ext4/308            [11:39:38][  174.776527] run fstests ext4/308 at 2026-11-28 11:39:38
+ [11:39:46] 8s
+generic/001         [11:39:47][  183.638235] run fstests generic/001 at 2026-11-28 11:39:47
+ [11:39:53] 6s
+generic/002         [11:39:53][  190.152534] run fstests generic/002 at 2026-11-28 11:39:53
+ [11:39:55] 2s
+generic/003         [11:39:56][  192.666517] run fstests generic/003 at 2026-11-28 11:39:56
+ [11:40:09] 13s
+generic/004         [11:40:10][  206.543615] run fstests generic/004 at 2026-11-28 11:40:10
+ [11:40:12] 2s
+generic/005         [11:40:12][  209.233488] run fstests generic/005 at 2026-11-28 11:40:12
+ [11:40:14] 2s
+generic/006         [11:40:15][  211.828041] run fstests generic/006 at 2026-11-28 11:40:15
+ [11:40:17] 2s
+generic/007         [11:40:18][  214.248278] run fstests generic/007 at 2026-11-28 11:40:18
+ [11:40:19] 1s
+generic/008         [11:40:19][  215.954198] run fstests generic/008 at 2026-11-28 11:40:19
+ [11:40:21] 2s
+generic/009         [11:40:21][  217.979034] run fstests generic/009 at 2026-11-28 11:40:21
+ [11:40:24] 3s
+generic/011         [11:40:25][  221.786232] run fstests generic/011 at 2026-11-28 11:40:25
+ [11:40:26] 1s
+generic/012         [11:40:27][  223.508687] run fstests generic/012 at 2026-11-28 11:40:27
+ [11:40:29] 2s
+generic/013         [11:40:29][  226.179406] run fstests generic/013 at 2026-11-28 11:40:29
+ [11:40:38] 9s
+generic/014         [11:40:38][  235.098202] run fstests generic/014 at 2026-11-28 11:40:38
+ [11:40:40] 2s
+generic/015         [11:40:41][  237.475715] run fstests generic/015 at 2026-11-28 11:40:41
+ [11:40:42] 1s
+generic/016         [11:40:43][  239.918931] run fstests generic/016 at 2026-11-28 11:40:43
+ [11:40:45] 2s
+generic/018         [11:40:46][  242.753636] run fstests generic/018 at 2026-11-28 11:40:46
+ [11:40:50] 4s
+generic/020         [11:40:51][  247.759200] run fstests generic/020 at 2026-11-28 11:40:51
+ [11:40:53] 2s
+generic/021         [11:40:54][  250.389263] run fstests generic/021 at 2026-11-28 11:40:54
+ [11:40:56] 2s
+generic/022         [11:40:57][  253.747644] run fstests generic/022 at 2026-11-28 11:40:57
+ [11:40:59] 2s
+generic/023         [11:41:00][  256.455314] run fstests generic/023 at 2026-11-28 11:41:00
+ [11:41:02] 2s
+generic/024         [11:41:02][  259.196482] run fstests generic/024 at 2026-11-28 11:41:02
+ [11:41:04] 2s
+generic/025         [11:41:05][  261.537856] run fstests generic/025 at 2026-11-28 11:41:05
+ [11:41:07] 2s
+generic/026         [11:41:08][  264.317570] run fstests generic/026 at 2026-11-28 11:41:08
+ [11:41:08] [not run]
+	generic/026 -- ext4 does not define maximum ACL count
+generic/028         [11:41:09][  265.486143] run fstests generic/028 at 2026-11-28 11:41:09
+ [11:41:15] 6s
+generic/029         [11:41:16][  272.341018] run fstests generic/029 at 2026-11-28 11:41:16
+ [11:41:19] 3s
+generic/030         [11:41:19][  276.112926] run fstests generic/030 at 2026-11-28 11:41:19
+ [11:41:23] 4s
+generic/031         [11:41:24][  280.591648] run fstests generic/031 at 2026-11-28 11:41:24
+ [11:41:26] 2s
+generic/032         [11:41:27][  283.487317] run fstests generic/032 at 2026-11-28 11:41:27
+ [11:41:46] 19s
+generic/033         [11:41:47][  303.792849] run fstests generic/033 at 2026-11-28 11:41:47
+ [11:41:49] 2s
+generic/034         [11:41:50][  306.450455] run fstests generic/034 at 2026-11-28 11:41:50
+ [11:41:51] 1s
+generic/035         [11:41:52][  308.986166] run fstests generic/035 at 2026-11-28 11:41:52
+ [11:41:53] 1s
+generic/037         [11:41:54][  310.905051] run fstests generic/037 at 2026-11-28 11:41:54
+ [11:42:07] 13s
+generic/039         [11:42:08][  324.564954] run fstests generic/039 at 2026-11-28 11:42:08
+ [11:42:10] 2s
+generic/040         [11:42:10][  327.071226] run fstests generic/040 at 2026-11-28 11:42:10
+ [11:42:22] 12s
+generic/041         [11:42:23][  339.587069] run fstests generic/041 at 2026-11-28 11:42:23
+ [11:42:38] 15s
+generic/042        [expunged]
+generic/050         [11:42:40][  356.498919] run fstests generic/050 at 2026-11-28 11:42:40
+[  357.274656] EXT4-fs (vdc): shut down requested (1)
+[  357.274660] Aborting journal on device vdc-8.
+[  358.045668] EXT4-fs (vdc): shut down requested (1)
+[  358.056901] Aborting journal on device vdc-8.
+[  358.106600] EXT4-fs (vdc): write access unavailable, cannot proceed (try mounting with noload)
+ [11:42:42] 2s
+generic/052         [11:42:43][  359.356248] run fstests generic/052 at 2026-11-28 11:42:43
+[  360.147772] EXT4-fs (vdc): shut down requested (1)
+[  360.147777] Aborting journal on device vdc-8.
+[  360.414724] EXT4-fs (vdc): shut down requested (1)
+[  360.425090] Aborting journal on device vdc-8.
+ [11:42:44] 1s
+generic/053         [11:42:45][  361.565058] run fstests generic/053 at 2026-11-28 11:42:45
+ [11:42:47] 2s
+generic/056         [11:42:47][  364.207329] run fstests generic/056 at 2026-11-28 11:42:47
+ [11:42:49] 2s
+generic/057         [11:42:50][  366.318138] run fstests generic/057 at 2026-11-28 11:42:50
+ [11:42:51] 1s
+generic/058         [11:42:52][  368.810168] run fstests generic/058 at 2026-11-28 11:42:52
+ [11:42:54] 2s
+generic/059         [11:42:54][  371.079220] run fstests generic/059 at 2026-11-28 11:42:54
+ [11:42:57] 3s
+generic/060         [11:42:58][  374.616997] run fstests generic/060 at 2026-11-28 11:42:58
+ [11:42:59] 2s
+generic/061         [11:43:00][  376.885860] run fstests generic/061 at 2026-11-28 11:43:00
+ [11:43:02] 2s
+generic/062         [11:43:02][  379.226260] run fstests generic/062 at 2026-11-28 11:43:02
+ [11:43:06] 4s
+generic/063         [11:43:06][  383.115942] run fstests generic/063 at 2026-11-28 11:43:06
+ [11:43:08] 2s
+generic/064         [11:43:09][  385.435102] run fstests generic/064 at 2026-11-28 11:43:09
+ [11:43:11] 2s
+generic/065         [11:43:12][  388.831855] run fstests generic/065 at 2026-11-28 11:43:12
+ [11:43:14] 2s
+generic/066         [11:43:15][  391.401722] run fstests generic/066 at 2026-11-28 11:43:15
+ [11:43:17] 2s
+generic/067         [11:43:17][  394.150874] run fstests generic/067 at 2026-11-28 11:43:17
+[  395.125884] EXT4-fs (loop0): unable to read superblock
+[  395.162249] XFS (vdc): Invalid superblock magic number
+ [11:43:20] 3s
+generic/069         [11:43:20][  397.230024] run fstests generic/069 at 2026-11-28 11:43:20
+ [11:43:27] 7s
+generic/070         [11:43:28][  404.269683] run fstests generic/070 at 2026-11-28 11:43:28
+ [11:43:31] 3s
+generic/071         [11:43:31][  408.086382] run fstests generic/071 at 2026-11-28 11:43:31
+ [11:43:33] 2s
+generic/073         [11:43:33][  410.050154] run fstests generic/073 at 2026-11-28 11:43:33
+ [11:43:35] 2s
+generic/075         [11:43:36][  412.435332] run fstests generic/075 at 2026-11-28 11:43:36
+ [11:44:04] 28s
+generic/076         [11:44:04][  441.108446] run fstests generic/076 at 2026-11-28 11:44:04
+ [11:44:11] 7s
+generic/078         [11:44:12][  448.324855] run fstests generic/078 at 2026-11-28 11:44:12
+ [11:44:14] 2s
+generic/079         [11:44:14][  451.148337] run fstests generic/079 at 2026-11-28 11:44:14
+ [11:44:15] 1s
+generic/080         [11:44:16][  452.929155] run fstests generic/080 at 2026-11-28 11:44:16
+ [11:44:21] 5s
+generic/081         [11:44:21][  458.209137] run fstests generic/081 at 2026-11-28 11:44:21
+[  459.357634] device-mapper: snapshots: Invalidating snapshot: Unable to allocate exception.
+[  459.359868] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 23552)
+[  459.359873] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  459.359875] Buffer I/O error on device dm-3, logical block 22529
+[  459.359877] Buffer I/O error on device dm-3, logical block 22530
+[  459.359877] Buffer I/O error on device dm-3, logical block 22531
+[  459.359878] Buffer I/O error on device dm-3, logical block 22532
+[  459.359880] Buffer I/O error on device dm-3, logical block 22533
+[  459.359880] Buffer I/O error on device dm-3, logical block 22534
+[  459.359881] Buffer I/O error on device dm-3, logical block 22535
+[  459.359881] Buffer I/O error on device dm-3, logical block 22536
+[  459.359882] Buffer I/O error on device dm-3, logical block 22537
+[  459.359882] Buffer I/O error on device dm-3, logical block 22538
+[  459.362019] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 19468)
+[  459.362878] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 20480)
+[  459.363098] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  459.364962] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 21504)
+[  459.365044] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 22528)
+[  459.367070] EXT4-fs (dm-3): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[  459.380505] Buffer I/O error on dev dm-3, logical block 115203, lost sync page write
+[  459.380510] JBD2: I/O error when updating journal superblock for dm-3-8.
+[  459.380512] Aborting journal on device dm-3-8.
+[  459.380514] Buffer I/O error on dev dm-3, logical block 115203, lost sync page write
+[  459.380515] JBD2: I/O error when updating journal superblock for dm-3-8.
+[  459.383946] Buffer I/O error on dev dm-3, logical block 1, lost sync page write
+[  459.383949] EXT4-fs (dm-3): I/O error while writing superblock
+ [11:44:24] 3s
+generic/082         [11:44:25][  461.743810] run fstests generic/082 at 2026-11-28 11:44:25
+ [11:44:26] 1s
+generic/084         [11:44:27][  463.907651] run fstests generic/084 at 2026-11-28 11:44:27
+ [11:44:33] 6s
+generic/086         [11:44:34][  470.718191] run fstests generic/086 at 2026-11-28 11:44:34
+ [11:44:35] 1s
+generic/087         [11:44:36][  472.451269] run fstests generic/087 at 2026-11-28 11:44:36
+ [11:44:37] 1s
+generic/088         [11:44:37][  473.957933] run fstests generic/088 at 2026-11-28 11:44:37
+ [11:44:38] 1s
+generic/090         [11:44:39][  475.260366] run fstests generic/090 at 2026-11-28 11:44:39
+ [11:44:40] 1s
+generic/091         [11:44:40][  477.084985] run fstests generic/091 at 2026-11-28 11:44:40
+ [11:45:03] 23s
+generic/092         [11:45:04][  500.660316] run fstests generic/092 at 2026-11-28 11:45:04
+ [11:45:05] 1s
+generic/094         [11:45:06][  502.359072] run fstests generic/094 at 2026-11-28 11:45:06
+ [11:45:27] 21s
+generic/095         [11:45:28][  524.665094] run fstests generic/095 at 2026-11-28 11:45:28
+[  525.567096] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.567100] File: /vdc/file1 PID: 42 Comm: kworker/1:1
+[  525.568361] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.568363] File: /vdc/file1 PID: 12 Comm: kworker/0:1
+[  525.579949] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.579954] File: /vdc/file2 PID: 139302 Comm: fio
+[  525.606327] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.606332] File: /vdc/file2 PID: 139266 Comm: fio
+[  525.606794] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.606796] File: /vdc/file2 PID: 139294 Comm: fio
+[  525.607463] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.607465] File: /vdc/file2 PID: 139264 Comm: fio
+[  525.607483] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.607484] File: /vdc/file2 PID: 139263 Comm: fio
+[  525.785697] Page cache invalidation failure on direct I/O.  Possible data corruption due to collision with buffered I/O!
+[  525.785702] File: /vdc/file2 PID: 139300 Comm: fio
+ [11:45:32] 4s
+generic/096         [11:45:32][  529.163770] run fstests generic/096 at 2026-11-28 11:45:32
+ [11:45:33] 1s
+generic/097         [11:45:34][  530.503175] run fstests generic/097 at 2026-11-28 11:45:34
+ [11:45:35] 1s
+generic/098         [11:45:36][  533.073499] run fstests generic/098 at 2026-11-28 11:45:36
+ [11:45:38] 2s
+generic/099         [11:45:38][  534.954232] run fstests generic/099 at 2026-11-28 11:45:38
+ [11:45:40] 2s
+generic/101         [11:45:40][  536.869891] run fstests generic/101 at 2026-11-28 11:45:40
+ [11:45:42] 2s
+generic/103         [11:45:43][  539.407571] run fstests generic/103 at 2026-11-28 11:45:43
+ [11:45:45] 2s
+generic/104         [11:45:45][  541.991852] run fstests generic/104 at 2026-11-28 11:45:45
+ [11:45:47] 2s
+generic/105         [11:45:48][  544.538352] run fstests generic/105 at 2026-11-28 11:45:48
+ [11:45:49] 1s
+generic/106         [11:45:50][  546.497234] run fstests generic/106 at 2026-11-28 11:45:50
+ [11:45:51] 1s
+generic/107         [11:45:52][  548.554562] run fstests generic/107 at 2026-11-28 11:45:52
+ [11:45:53] 1s
+generic/108         [11:45:54][  550.677310] run fstests generic/108 at 2026-11-28 11:45:54
+ [11:45:55] [not run]
+	generic/108 -- scsi_debug module not found
+generic/112         [11:45:55][  552.194062] run fstests generic/112 at 2026-11-28 11:45:55
+ [11:46:12] 17s
+generic/113         [11:46:13][  569.672095] run fstests generic/113 at 2026-11-28 11:46:13
+ [11:46:19] 6s
+generic/114         [11:46:20][  576.719314] run fstests generic/114 at 2026-11-28 11:46:20
+ [11:46:43] 23s
+generic/117         [11:46:44][  600.591747] run fstests generic/117 at 2026-11-28 11:46:44
+ [11:46:51] 7s
+generic/120         [11:46:51][  607.823974] run fstests generic/120 at 2026-11-28 11:46:51
+ [11:47:07] 16s
+generic/123         [11:47:08][  624.479398] run fstests generic/123 at 2026-11-28 11:47:08
+ [11:47:09] 1s
+generic/124         [11:47:09][  626.140264] run fstests generic/124 at 2026-11-28 11:47:09
+ [11:47:13] 4s
+generic/126         [11:47:13][  630.048913] run fstests generic/126 at 2026-11-28 11:47:13
+ [11:47:14] 1s
+generic/128         [11:47:15][  631.682355] run fstests generic/128 at 2026-11-28 11:47:15
+ [11:47:16] 1s
+generic/129         [11:47:16][  633.231717] run fstests generic/129 at 2026-11-28 11:47:16
+ [11:47:21] 5s
+generic/130         [11:47:21][  638.138185] run fstests generic/130 at 2026-11-28 11:47:21
+ [11:47:34] 13s
+generic/131         [11:47:35][  651.835699] run fstests generic/131 at 2026-11-28 11:47:35
+ [11:47:37] 2s
+generic/135         [11:47:38][  654.506572] run fstests generic/135 at 2026-11-28 11:47:38
+ [11:47:39] 1s
+generic/141         [11:47:40][  656.699457] run fstests generic/141 at 2026-11-28 11:47:40
+ [11:47:44] 4s
+generic/169         [11:47:45][  662.044838] run fstests generic/169 at 2026-11-28 11:47:45
+ [11:47:49] 4s
+generic/177         [11:47:49][  666.045116] run fstests generic/177 at 2026-11-28 11:47:49
+ [11:47:53] 4s
+generic/184         [11:47:53][  669.824105] run fstests generic/184 at 2026-11-28 11:47:53
+ [11:47:55] 2s
+generic/193         [11:47:56][  672.458932] run fstests generic/193 at 2026-11-28 11:47:56
+ [11:47:57] 1s
+generic/198         [11:47:58][  674.683661] run fstests generic/198 at 2026-11-28 11:47:58
+ [11:47:59] 1s
+generic/207         [11:48:01][  677.244504] run fstests generic/207 at 2026-11-28 11:48:01
+ [11:48:16] 16s
+generic/210         [11:48:17][  694.120754] run fstests generic/210 at 2026-11-28 11:48:17
+ [11:48:18] 1s
+generic/211         [11:48:19][  696.140274] run fstests generic/211 at 2026-11-28 11:48:19
+ [11:48:24] 5s
+generic/212         [11:48:26][  702.318824] run fstests generic/212 at 2026-11-28 11:48:26
+ [11:48:27] 1s
+generic/213         [11:48:29][  705.761861] run fstests generic/213 at 2026-11-28 11:48:29
+ [11:48:31] 2s
+generic/214         [11:48:33][  709.676556] run fstests generic/214 at 2026-11-28 11:48:33
+ [11:48:35] 2s
+generic/215         [11:48:36][  712.749956] run fstests generic/215 at 2026-11-28 11:48:36
+ [11:48:40] 4s
+generic/219         [11:48:40][  717.044686] run fstests generic/219 at 2026-11-28 11:48:40
+ [11:48:44] 4s
+generic/221         [11:48:45][  722.195534] run fstests generic/221 at 2026-11-28 11:48:45
+ [11:48:48] 3s
+generic/223        [expunged]
+generic/225         [11:48:49][  725.802940] run fstests generic/225 at 2026-11-28 11:48:49
+ [11:51:32] 163s
+generic/228         [11:51:33][  889.625515] run fstests generic/228 at 2026-11-28 11:51:33
+ [11:51:34] 1s
+generic/230         [11:51:35][  891.843379] run fstests generic/230 at 2026-11-28 11:51:35
+ [11:51:51] 16s
+generic/235         [11:51:52][  908.447574] run fstests generic/235 at 2026-11-28 11:51:52
+ [11:51:53] 1s
+generic/236         [11:51:54][  910.426880] run fstests generic/236 at 2026-11-28 11:51:54
+ [11:51:56] 2s
+generic/237         [11:51:57][  913.387443] run fstests generic/237 at 2026-11-28 11:51:57
+ [11:51:58] 1s
+generic/240         [11:51:59][  915.463803] run fstests generic/240 at 2026-11-28 11:51:59
+ [11:52:00] 1s
+generic/244         [11:52:01][  917.451000] run fstests generic/244 at 2026-11-28 11:52:01
+ [11:52:07] 6s
+generic/245         [11:52:07][  924.013979] run fstests generic/245 at 2026-11-28 11:52:07
+ [11:52:08] 1s
+generic/246         [11:52:09][  925.444763] run fstests generic/246 at 2026-11-28 11:52:09
+ [11:52:09] 0s
+generic/247         [11:52:10][  926.614998] run fstests generic/247 at 2026-11-28 11:52:10
+ [11:52:16] 6s
+generic/248         [11:52:16][  933.111070] run fstests generic/248 at 2026-11-28 11:52:16
+ [11:52:18] 2s
+generic/249         [11:52:19][  935.445163] run fstests generic/249 at 2026-11-28 11:52:19
+ [11:52:20] 1s
+generic/250         [11:52:21][  937.679276] run fstests generic/250 at 2026-11-28 11:52:21
+[  941.406334] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+ [11:52:25] 4s
+generic/252         [11:52:27][  944.069172] run fstests generic/252 at 2026-11-28 11:52:27
+[  947.250258] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+ [11:52:33] 6s
+generic/255         [11:52:33][  950.017561] run fstests generic/255 at 2026-11-28 11:52:33
+ [11:52:39] 6s
+generic/256         [11:52:40][  957.053761] run fstests generic/256 at 2026-11-28 11:52:40
+ [11:53:13] 33s
+generic/257         [11:53:14][  990.835180] run fstests generic/257 at 2026-11-28 11:53:14
+ [11:53:15] 1s
+generic/258         [11:53:16][  992.766699] run fstests generic/258 at 2026-11-28 11:53:16
+ [11:53:17] 1s
+generic/260         [11:53:19][  995.276391] run fstests generic/260 at 2026-11-28 11:53:19
+ [11:53:23] 4s
+generic/263         [11:53:24][ 1000.695908] run fstests generic/263 at 2026-11-28 11:53:24
+ [11:54:19] 55s
+generic/277         [11:54:19][ 1056.210051] run fstests generic/277 at 2026-11-28 11:54:19
+ [11:54:22] 3s
+generic/286         [11:54:24][ 1060.698769] run fstests generic/286 at 2026-11-28 11:54:24
+ [11:54:26] 2s
+generic/288         [11:54:26][ 1063.097004] run fstests generic/288 at 2026-11-28 11:54:26
+ [11:54:28] 2s
+generic/294         [11:54:30][ 1066.402907] run fstests generic/294 at 2026-11-28 11:54:30
+ [11:54:32] 2s
+generic/306         [11:54:35][ 1071.266670] run fstests generic/306 at 2026-11-28 11:54:35
+ [11:54:37] 2s
+generic/307         [11:54:39][ 1075.648072] run fstests generic/307 at 2026-11-28 11:54:39
+ [11:54:42] 3s
+generic/308         [11:54:43][ 1080.216400] run fstests generic/308 at 2026-11-28 11:54:43
+ [11:54:46] 3s
+generic/309         [11:54:46][ 1082.854670] run fstests generic/309 at 2026-11-28 11:54:46
+ [11:54:48] 2s
+generic/312         [11:54:48][ 1085.188481] run fstests generic/312 at 2026-11-28 11:54:48
+ [11:54:50] 2s
+generic/313         [11:54:51][ 1087.265649] run fstests generic/313 at 2026-11-28 11:54:51
+ [11:54:57] 6s
+generic/314         [11:54:57][ 1093.835797] run fstests generic/314 at 2026-11-28 11:54:57
+ [11:54:58] 1s
+generic/315         [11:54:59][ 1095.594922] run fstests generic/315 at 2026-11-28 11:54:59
+ [11:55:01] 2s
+generic/316         [11:55:03][ 1099.262989] run fstests generic/316 at 2026-11-28 11:55:03
+ [11:55:05] 2s
+generic/317         [11:55:05][ 1101.990348] run fstests generic/317 at 2026-11-28 11:55:05
+ [11:55:07] 2s
+generic/318         [11:55:07][ 1103.874572] run fstests generic/318 at 2026-11-28 11:55:07
+ [11:55:08] 1s
+generic/319         [11:55:09][ 1105.447391] run fstests generic/319 at 2026-11-28 11:55:09
+ [11:55:10] 1s
+generic/321         [11:55:11][ 1107.544840] run fstests generic/321 at 2026-11-28 11:55:11
+ [11:55:15] 4s
+generic/322         [11:55:16][ 1112.467064] run fstests generic/322 at 2026-11-28 11:55:16
+ [11:55:20] 4s
+generic/324         [11:55:21][ 1117.316101] run fstests generic/324 at 2026-11-28 11:55:21
+ [11:55:36] 15s
+generic/325         [11:55:37][ 1133.482643] run fstests generic/325 at 2026-11-28 11:55:37
+ [11:55:38] 1s
+generic/335         [11:55:39][ 1135.816915] run fstests generic/335 at 2026-11-28 11:55:39
+ [11:55:41] 2s
+generic/336         [11:55:42][ 1138.832951] run fstests generic/336 at 2026-11-28 11:55:42
+ [11:55:44] 2s
+generic/337         [11:55:44][ 1141.098241] run fstests generic/337 at 2026-11-28 11:55:44
+ [11:55:47] 3s
+generic/338         [11:55:48][ 1144.268888] run fstests generic/338 at 2026-11-28 11:55:48
+[ 1145.176357] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[ 1145.247988] EXT4-fs warning (device dm-0): htree_dirblock_to_tree:893: inode #2: lblock 0: comm ls: error -EIO reading directory block
+[ 1145.248002] EXT4-fs error (device dm-0): ext4_get_inode_loc:5966: inode #2: block 643: comm ls: unable to read itable block
+[ 1145.248009] EXT4-fs error (device dm-0) in ext4_reserve_inode_write:7581: IO failure
+[ 1145.248010] EXT4-fs error (device dm-0): ext4_dirty_inode:7806: inode #2: comm ls: mark_inode_dirty error
+[ 1145.259626] EXT4-fs error (device dm-0): __ext4_find_entry:1463: inode #2: comm xfs_io: reading directory lblock 0
+[ 1145.594516] Buffer I/O error on dev dm-0, logical block 623106, lost sync page write
+[ 1145.594521] JBD2: I/O error when updating journal superblock for dm-0-8.
+[ 1145.594522] Aborting journal on device dm-0-8.
+[ 1145.594523] Buffer I/O error on dev dm-0, logical block 623106, lost sync page write
+[ 1145.594524] JBD2: I/O error when updating journal superblock for dm-0-8.
+[ 1145.598084] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[ 1145.598087] EXT4-fs (dm-0): I/O error while writing superblock
+ [11:55:49] 1s
+generic/341         [11:55:50][ 1146.381821] run fstests generic/341 at 2026-11-28 11:55:50
+ [11:55:52] 2s
+generic/342         [11:55:52][ 1148.901627] run fstests generic/342 at 2026-11-28 11:55:52
+ [11:55:55] 3s
+generic/343         [11:55:55][ 1152.050044] run fstests generic/343 at 2026-11-28 11:55:55
+ [11:55:58] 3s
+generic/346         [11:55:59][ 1156.074878] run fstests generic/346 at 2026-11-28 11:55:59
+ [11:56:02] 3s
+generic/347         [11:56:02][ 1159.207508] run fstests generic/347 at 2026-11-28 11:56:02
+[ 1178.969047] device-mapper: thin: 251:2: reached low water mark for data device: sending event.
+[ 1242.418802] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 429 starting block 121216)
+[ 1242.418819] buffer_io_error: 5110 callbacks suppressed
+[ 1242.418820] Buffer I/O error on device dm-3, logical block 121088
+[ 1242.418856] Buffer I/O error on device dm-3, logical block 121089
+[ 1242.418858] Buffer I/O error on device dm-3, logical block 121090
+[ 1242.418860] Buffer I/O error on device dm-3, logical block 121091
+[ 1242.418861] Buffer I/O error on device dm-3, logical block 121092
+[ 1242.418863] Buffer I/O error on device dm-3, logical block 121093
+[ 1242.418864] Buffer I/O error on device dm-3, logical block 121094
+[ 1242.418865] Buffer I/O error on device dm-3, logical block 121095
+[ 1242.418867] Buffer I/O error on device dm-3, logical block 121096
+[ 1242.418868] Buffer I/O error on device dm-3, logical block 121097
+[ 1242.426963] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 430 starting block 56192)
+[ 1242.432083] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 431 starting block 121472)
+[ 1242.434967] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 432 starting block 56448)
+[ 1242.438173] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 433 starting block 121728)
+[ 1242.442451] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 434 starting block 56704)
+[ 1242.445988] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 435 starting block 121984)
+[ 1242.449379] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 436 starting block 56960)
+[ 1242.452665] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 437 starting block 122240)
+[ 1242.456185] EXT4-fs warning (device dm-3): ext4_end_bio:366: I/O error 3 writing to inode 438 starting block 57216)
+[ 1243.242719] device-mapper: thin: 251:2: reached low water mark for data device: sending event.
+ [11:57:28] 86s
+generic/348         [11:57:28][ 1244.732826] run fstests generic/348 at 2026-11-28 11:57:28
+ [11:57:30] 2s
+generic/355         [11:57:31][ 1247.263537] run fstests generic/355 at 2026-11-28 11:57:31
+ [11:57:32] 1s
+generic/360         [11:57:32][ 1249.090061] run fstests generic/360 at 2026-11-28 11:57:32
+ [11:57:33] 1s
+generic/361         [11:57:34][ 1250.324925] run fstests generic/361 at 2026-11-28 11:57:34
+[ 1251.739479] critical space allocation error, dev loop0, sector 1566720 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.739493] critical space allocation error, dev loop0, sector 1569280 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740004] critical space allocation error, dev loop0, sector 1571840 op 0x1:(WRITE) flags 0x0 phys_seg 8 prio class 2
+[ 1251.740011] critical space allocation error, dev loop0, sector 1589248 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740013] critical space allocation error, dev loop0, sector 1591808 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740015] critical space allocation error, dev loop0, sector 1594368 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740017] critical space allocation error, dev loop0, sector 1596928 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740018] critical space allocation error, dev loop0, sector 1599488 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740020] critical space allocation error, dev loop0, sector 1602048 op 0x1:(WRITE) flags 0x4000 phys_seg 21 prio class 2
+[ 1251.740670] critical space allocation error, dev loop0, sector 1604608 op 0x1:(WRITE) flags 0x0 phys_seg 8 prio class 2
+[ 1251.740674] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 200576)
+[ 1251.740688] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.740694] buffer_io_error: 21494 callbacks suppressed
+[ 1251.740695] Buffer I/O error on device loop0, logical block 198656
+[ 1251.740698] Buffer I/O error on device loop0, logical block 198657
+[ 1251.740700] Buffer I/O error on device loop0, logical block 198658
+[ 1251.740701] Buffer I/O error on device loop0, logical block 198659
+[ 1251.740702] Buffer I/O error on device loop0, logical block 198660
+[ 1251.740703] Buffer I/O error on device loop0, logical block 198661
+[ 1251.740704] Buffer I/O error on device loop0, logical block 198662
+[ 1251.740705] Buffer I/O error on device loop0, logical block 198663
+[ 1251.740706] Buffer I/O error on device loop0, logical block 198664
+[ 1251.740707] Buffer I/O error on device loop0, logical block 198665
+[ 1251.742014] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 202624)
+[ 1251.742618] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.744122] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 204672)
+[ 1251.744134] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.745234] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 206720)
+[ 1251.745275] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 208448)
+[ 1251.745322] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.745948] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.786154] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 208864)
+[ 1251.786161] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 210816)
+[ 1251.786163] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 212864)
+[ 1251.786165] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 214912)
+[ 1251.786167] EXT4-fs warning (device loop0): ext4_end_bio:366: I/O error 3 writing to inode 13 starting block 216960)
+[ 1251.786187] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.786284] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.786736] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.787233] EXT4-fs (loop0): failed to convert unwritten extents to written extents -- potential data loss!  (inode 13, error -5)
+[ 1251.940397] Buffer I/O error on dev loop0, logical block 723, lost async page write
+[ 1251.940407] Buffer I/O error on dev loop0, logical block 65536, lost async page write
+[ 1251.940410] Buffer I/O error on dev loop0, logical block 196608, lost async page write
+[ 1252.114538] Aborting journal on device loop0-8.
+[ 1252.120583] EXT4-fs error (device loop0): ext4_put_super:1379: comm umount: Couldn't clean up the journal
+[ 1252.120603] loop0: lost filesystem error report for type 5 error -5
+ [11:57:36] 2s
+generic/362         [11:57:37][ 1253.242015] run fstests generic/362 at 2026-11-28 11:57:37
+ [11:57:37] 1s
+generic/364         [11:57:38][ 1254.751899] run fstests generic/364 at 2026-11-28 11:57:38
+ [11:57:49] 11s
+generic/366         [11:57:50][ 1266.742056] run fstests generic/366 at 2026-11-28 11:57:50
+ [11:59:26] 96s
+generic/367         [11:59:28][ 1364.932195] run fstests generic/367 at 2026-11-28 11:59:28
+ [11:59:30] [not run]
+	generic/367 -- this test requires extsize support on the filesystem
+generic/368         [11:59:30][ 1367.122813] run fstests generic/368 at 2026-11-28 11:59:30
+[ 1368.571478] xfs_io (pid 236544) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [11:59:33] [not run]
+	generic/368 -- /dev/vdc doesn't support hardware-wrapped inline encryption keys
+generic/369         [11:59:34][ 1370.415103] run fstests generic/369 at 2026-11-28 11:59:34
+[ 1372.188503] xfs_io (pid 237465) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 1373.375711] xfs_io (pid 237587) is setting an IV_INO_LBLK_32 encryption policy.  This should only be used if there are certain hardware limitations.
+ [11:59:37] [not run]
+	generic/369 -- /dev/vdc doesn't support hardware-wrapped inline encryption keys
+generic/371         [11:59:37][ 1374.179506] run fstests generic/371 at 2026-11-28 11:59:37
+ [12:00:18]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:00:18.094452956 +0000
+    @@ -1,2 +1,8 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+generic/371         [12:00:18][ 1414.912342] run fstests generic/371 at 2026-11-28 12:00:18
+ [12:00:58]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:00:58.164940984 +0000
+    @@ -1,2 +1,4 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+generic/371         [12:00:58][ 1455.045637] run fstests generic/371 at 2026-11-28 12:00:58
+ [12:01:34]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:01:34.076654746 +0000
+    @@ -1,2 +1,6 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+generic/371         [12:01:34][ 1490.915075] run fstests generic/371 at 2026-11-28 12:01:34
+ [12:01:53]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:01:53.128134608 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+generic/371         [12:01:53][ 1509.835596] run fstests generic/371 at 2026-11-28 12:01:53
+ [12:02:11]- output mismatch (see /results/ext4/results-ext3conv/generic/371.out.bad)
+    --- tests/generic/371.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-ext3conv/generic/371.out.bad	2026-11-28 12:02:11.458268548 +0000
+    @@ -1,2 +1,3 @@
+     QA output created by 371
+     Silence is golden
+    +pwrite: No space left on device
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/371.out /results/ext4/results-ext3conv/generic/371.out.bad'  to see the entire diff)
+generic/371 aggregate results across 5 runs: fail=5 (100.0%)
+generic/375         [12:02:12][ 1528.404702] run fstests generic/375 at 2026-11-28 12:02:12
+ [12:02:13] 1s
+generic/376         [12:02:13][ 1529.976254] run fstests generic/376 at 2026-11-28 12:02:13
+ [12:02:14] 1s
+generic/377         [12:02:15][ 1531.602914] run fstests generic/377 at 2026-11-28 12:02:15
+ [12:02:16] 1s
+generic/378         [12:02:16][ 1533.155845] run fstests generic/378 at 2026-11-28 12:02:16
+ [12:02:17] 1s
+generic/379         [12:02:18][ 1534.533161] run fstests generic/379 at 2026-11-28 12:02:18
+ [12:02:20] 2s
+generic/380         [12:02:20][ 1537.125275] run fstests generic/380 at 2026-11-28 12:02:20
+ [12:02:25] 5s
+generic/381         [12:02:26][ 1542.576816] run fstests generic/381 at 2026-11-28 12:02:26
+ [12:02:28] 2s
+generic/382         [12:02:28][ 1545.041474] run fstests generic/382 at 2026-11-28 12:02:28
+ [12:02:32] 4s
+generic/383         [12:02:32][ 1548.925293] run fstests generic/383 at 2026-11-28 12:02:32
+ [12:02:34] 2s
+generic/384         [12:02:35][ 1551.260848] run fstests generic/384 at 2026-11-28 12:02:35
+ [12:02:37] 2s
+generic/385         [12:02:37][ 1554.103487] run fstests generic/385 at 2026-11-28 12:02:37
+[ 1558.614187] EXT4-fs unmount: 6 callbacks suppressed
+ [12:02:42] 5s
+generic/386         [12:02:42][ 1559.209880] run fstests generic/386 at 2026-11-28 12:02:42
+ [12:02:44] 2s
+generic/389         [12:02:45][ 1561.247638] run fstests generic/389 at 2026-11-28 12:02:45
+ [12:02:45] 0s
+generic/391         [12:02:46][ 1562.642828] run fstests generic/391 at 2026-11-28 12:02:46
+ [12:02:49] 3s
+generic/392        [expunged]
+generic/393         [12:02:50][ 1566.983655] run fstests generic/393 at 2026-11-28 12:02:50
+ [12:02:53] 3s
+generic/394         [12:02:54][ 1570.645088] run fstests generic/394 at 2026-11-28 12:02:54
+ [12:02:55] 1s
+generic/395         [12:02:56][ 1572.341162] run fstests generic/395 at 2026-11-28 12:02:56
+[ 1573.071135] xfs_io (pid 264070) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:02:58] 2s
+generic/396         [12:02:58][ 1574.996878] run fstests generic/396 at 2026-11-28 12:02:58
+[ 1576.198352] xfs_io (pid 265015) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 1576.600751] fscrypt (vdc, inode 32769): Unsupported encryption modes (contents 255, filenames 4)
+[ 1576.603941] fscrypt (vdc, inode 32769): Unsupported encryption modes (contents 1, filenames 255)
+[ 1576.609804] fscrypt (vdc, inode 32769): Unsupported encryption flags (0xff)
+[ 1576.618440] fscrypt (vdc, inode 32769): Unsupported encryption modes (contents 4, filenames 4)
+[ 1576.625981] fscrypt (vdc, inode 32769): Unsupported encryption modes (contents 4, filenames 1)
+[ 1576.631665] fscrypt (vdc, inode 32769): Unsupported encryption modes (contents 1, filenames 1)
+ [12:03:00] 2s
+generic/397         [12:03:01][ 1577.895289] run fstests generic/397 at 2026-11-28 12:03:01
+[ 1579.603782] xfs_io (pid 265863) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:03:05] 4s
+generic/398         [12:03:06][ 1582.481082] run fstests generic/398 at 2026-11-28 12:03:06
+[ 1583.220689] xfs_io (pid 266863) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:03:08] 2s
+generic/400         [12:03:09][ 1585.379930] run fstests generic/400 at 2026-11-28 12:03:09
+ [12:03:11] 2s
+generic/401         [12:03:11][ 1587.844691] run fstests generic/401 at 2026-11-28 12:03:11
+[ 1588.737099] EXT4-fs mount: 11 callbacks suppressed
+ [12:03:13] 2s
+generic/402         [12:03:13][ 1589.771291] run fstests generic/402 at 2026-11-28 12:03:13
+ [12:03:15] 2s
+generic/403         [12:03:15][ 1591.914392] run fstests generic/403 at 2026-11-28 12:03:15
+ [12:03:17] 2s
+generic/404         [12:03:18][ 1594.591385] run fstests generic/404 at 2026-11-28 12:03:18
+ [12:03:37] 19s
+generic/406         [12:03:38][ 1614.591167] run fstests generic/406 at 2026-11-28 12:03:38
+ [12:03:39] 1s
+generic/409         [12:03:40][ 1616.585820] run fstests generic/409 at 2026-11-28 12:03:40
+ [12:03:52] 12s
+generic/410         [12:03:53][ 1629.806158] run fstests generic/410 at 2026-11-28 12:03:53
+ [12:04:23] 30s
+generic/411         [12:04:23][ 1659.760618] run fstests generic/411 at 2026-11-28 12:04:23
+ [12:04:25] 2s
+generic/412         [12:04:26][ 1662.494784] run fstests generic/412 at 2026-11-28 12:04:26
+ [12:04:27] 1s
+generic/413        [expunged]
+generic/417         [12:04:29][ 1665.478442] run fstests generic/417 at 2026-11-28 12:04:29
+[ 1666.339640] EXT4-fs (vdc): shut down requested (1)
+[ 1666.339645] Aborting journal on device vdc-8.
+[ 1669.567350] EXT4-fs (vdc): shut down requested (1)
+[ 1669.876553] Aborting journal on device vdc-8.
+[ 1673.494688] EXT4-fs (vdc): shut down requested (1)
+[ 1673.518963] Aborting journal on device vdc-8.
+[ 1677.292181] EXT4-fs (vdc): shut down requested (1)
+[ 1677.588159] Aborting journal on device vdc-8.
+ [12:04:41] 12s
+generic/419         [12:04:42][ 1678.597770] run fstests generic/419 at 2026-11-28 12:04:42
+[ 1679.397110] xfs_io (pid 286528) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:04:44] 2s
+generic/420         [12:04:45][ 1681.523641] run fstests generic/420 at 2026-11-28 12:04:45
+ [12:04:46] 1s
+generic/421         [12:04:46][ 1683.047668] run fstests generic/421 at 2026-11-28 12:04:46
+[ 1683.831574] xfs_io (pid 288159) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:04:49] 3s
+generic/422         [12:04:50][ 1686.398079] run fstests generic/422 at 2026-11-28 12:04:50
+ [12:04:52] 2s
+generic/423         [12:04:53][ 1689.552447] run fstests generic/423 at 2026-11-28 12:04:53
+ [12:04:54] 1s
+generic/424         [12:04:54][ 1690.873695] run fstests generic/424 at 2026-11-28 12:04:54
+ [12:04:55] 1s
+generic/425         [12:04:55][ 1691.909260] run fstests generic/425 at 2026-11-28 12:04:55
+ [12:04:58] 3s
+generic/426         [12:04:58][ 1695.089697] run fstests generic/426 at 2026-11-28 12:04:58
+ [12:05:00] 2s
+generic/427         [12:05:01][ 1697.245330] run fstests generic/427 at 2026-11-28 12:05:01
+ [12:05:05] 5s
+generic/428        [expunged]
+generic/430         [12:05:06][ 1703.178311] run fstests generic/430 at 2026-11-28 12:05:06
+ [12:05:07] 1s
+generic/431         [12:05:08][ 1704.659915] run fstests generic/431 at 2026-11-28 12:05:08
+ [12:05:09] 1s
+generic/432         [12:05:09][ 1705.746135] run fstests generic/432 at 2026-11-28 12:05:09
+ [12:05:10] 1s
+generic/433         [12:05:10][ 1706.978288] run fstests generic/433 at 2026-11-28 12:05:10
+ [12:05:11] 1s
+generic/434         [12:05:11][ 1708.041567] run fstests generic/434 at 2026-11-28 12:05:11
+ [12:05:12] 1s
+generic/436         [12:05:12][ 1709.206783] run fstests generic/436 at 2026-11-28 12:05:12
+ [12:05:13] 1s
+generic/437        [expunged]
+generic/439         [12:05:14][ 1711.176696] run fstests generic/439 at 2026-11-28 12:05:14
+ [12:05:16] 2s
+generic/440         [12:05:17][ 1713.542117] run fstests generic/440 at 2026-11-28 12:05:17
+[ 1714.054741] xfs_io (pid 303467) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:05:19] 2s
+generic/441         [12:05:20][ 1716.877489] run fstests generic/441 at 2026-11-28 12:05:20
+[ 1717.812512] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[ 1717.819314] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 66560)
+[ 1717.819318] buffer_io_error: 20470 callbacks suppressed
+[ 1717.819319] Buffer I/O error on device dm-0, logical block 66560
+[ 1717.819320] Buffer I/O error on device dm-0, logical block 66561
+[ 1717.819321] Buffer I/O error on device dm-0, logical block 66562
+[ 1717.819321] Buffer I/O error on device dm-0, logical block 66563
+[ 1717.819322] Buffer I/O error on device dm-0, logical block 66564
+[ 1717.819323] Buffer I/O error on device dm-0, logical block 66565
+[ 1717.819323] Buffer I/O error on device dm-0, logical block 66566
+[ 1717.819323] Buffer I/O error on device dm-0, logical block 66567
+[ 1717.819324] Buffer I/O error on device dm-0, logical block 66568
+[ 1717.819324] Buffer I/O error on device dm-0, logical block 66569
+[ 1717.819348] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 1488)
+ [12:05:22] 2s
+generic/443         [12:05:22][ 1718.819010] run fstests generic/443 at 2026-11-28 12:05:22
+ [12:05:23] 1s
+generic/444         [12:05:24][ 1720.304351] run fstests generic/444 at 2026-11-28 12:05:24
+ [12:05:24] 0s
+generic/445         [12:05:25][ 1721.629856] run fstests generic/445 at 2026-11-28 12:05:25
+ [12:05:26] 1s
+generic/446         [12:05:26][ 1722.986301] run fstests generic/446 at 2026-11-28 12:05:26
+ [12:05:42] 16s
+generic/448         [12:05:42][ 1738.722443] run fstests generic/448 at 2026-11-28 12:05:42
+ [12:05:43] 1s
+generic/449         [12:05:44][ 1740.463943] run fstests generic/449 at 2026-11-28 12:05:44
+ [12:05:49] 5s
+generic/450         [12:05:50][ 1746.312118] run fstests generic/450 at 2026-11-28 12:05:50
+ [12:05:50] 0s
+generic/451         [12:05:51][ 1747.960796] run fstests generic/451 at 2026-11-28 12:05:51
+ [12:06:22] 31s
+generic/452        [expunged]
+generic/453         [12:06:23][ 1779.589844] run fstests generic/453 at 2026-11-28 12:06:23
+ [12:06:25] 2s
+generic/454         [12:06:25][ 1782.017584] run fstests generic/454 at 2026-11-28 12:06:25
+ [12:06:27] 2s
+generic/456         [12:06:28][ 1784.488831] run fstests generic/456 at 2026-11-28 12:06:28
+ [12:06:29] 1s
+generic/460         [12:06:30][ 1786.367752] run fstests generic/460 at 2026-11-28 12:06:30
+ [12:06:32] 2s
+generic/462        [expunged]
+generic/465         [12:06:33][ 1790.023189] run fstests generic/465 at 2026-11-28 12:06:33
+ [12:06:56] 23s
+generic/466         [12:06:57][ 1813.376180] run fstests generic/466 at 2026-11-28 12:06:57
+ [12:07:00] 4s
+generic/467         [12:07:01][ 1817.996306] run fstests generic/467 at 2026-11-28 12:07:01
+ [12:07:04] 4s
+generic/468         [12:07:05][ 1822.200593] run fstests generic/468 at 2026-11-28 12:07:05
+[ 1822.962431] EXT4-fs (vdc): shut down requested (1)
+[ 1822.962435] Aborting journal on device vdc-8.
+[ 1823.804500] EXT4-fs (vdc): shut down requested (2)
+[ 1823.804505] Aborting journal on device vdc-8.
+[ 1824.491032] EXT4-fs (vdc): shut down requested (2)
+[ 1824.491038] Aborting journal on device vdc-8.
+[ 1824.719458] EXT4-fs (vdc): shut down requested (2)
+[ 1824.719464] Aborting journal on device vdc-8.
+[ 1824.944231] EXT4-fs (vdc): shut down requested (2)
+[ 1824.944238] Aborting journal on device vdc-8.
+[ 1825.475755] EXT4-fs (vdc): shut down requested (2)
+[ 1825.475763] Aborting journal on device vdc-8.
+[ 1825.926795] EXT4-fs (vdc): shut down requested (2)
+[ 1825.926801] Aborting journal on device vdc-8.
+[ 1826.152848] EXT4-fs (vdc): shut down requested (2)
+[ 1826.152856] Aborting journal on device vdc-8.
+[ 1826.865030] EXT4-fs (vdc): shut down requested (2)
+[ 1826.865038] Aborting journal on device vdc-8.
+[ 1828.456978] EXT4-fs (vdc): shut down requested (2)
+[ 1828.456985] Aborting journal on device vdc-8.
+[ 1829.120683] EXT4-fs (vdc): shut down requested (2)
+[ 1829.120688] Aborting journal on device vdc-8.
+[ 1829.762460] EXT4-fs (vdc): shut down requested (2)
+[ 1829.762465] Aborting journal on device vdc-8.
+[ 1830.238013] EXT4-fs (vdc): shut down requested (2)
+[ 1830.238021] Aborting journal on device vdc-8.
+ [12:07:14] 9s
+generic/469         [12:07:15][ 1831.286507] run fstests generic/469 at 2026-11-28 12:07:15
+ [12:07:16] 1s
+generic/470        [expunged]
+generic/471        [expunged]
+generic/472         [12:07:17][ 1834.194578] run fstests generic/472 at 2026-11-28 12:07:17
+ [12:07:20] 3s
+generic/474         [12:07:20][ 1836.913408] run fstests generic/474 at 2026-11-28 12:07:20
+[ 1837.639142] EXT4-fs (vdc): shut down requested (1)
+[ 1837.639146] Aborting journal on device vdc-8.
+[ 1837.936843] EXT4-fs (vdc): shut down requested (2)
+[ 1837.936850] Aborting journal on device vdc-8.
+ [12:07:22] 2s
+generic/477         [12:07:22][ 1839.137336] run fstests generic/477 at 2026-11-28 12:07:22
+ [12:07:26] 4s
+generic/478         [12:07:26][ 1842.986638] run fstests generic/478 at 2026-11-28 12:07:26
+[ 1854.284803] EXT4-fs unmount: 10 callbacks suppressed
+ [12:07:39] 13s
+generic/479         [12:07:43][ 1859.640241] run fstests generic/479 at 2026-11-28 12:07:43
+ [12:07:57] 14s
+generic/480         [12:07:59][ 1875.756701] run fstests generic/480 at 2026-11-28 12:07:59
+ [12:08:02] 3s
+generic/481         [12:08:02][ 1879.189043] run fstests generic/481 at 2026-11-28 12:08:02
+ [12:08:04] 2s
+generic/483         [12:08:05][ 1881.754110] run fstests generic/483 at 2026-11-28 12:08:05
+ [12:08:14] 9s
+generic/484         [12:08:14][ 1890.837571] run fstests generic/484 at 2026-11-28 12:08:14
+[ 1892.044305] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[ 1892.055512] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 66560)
+[ 1892.055517] buffer_io_error: 153 callbacks suppressed
+[ 1892.055518] Buffer I/O error on device dm-0, logical block 66560
+ [12:08:16] 2s
+generic/485         [12:08:18][ 1895.042368] run fstests generic/485 at 2026-11-28 12:08:18
+ [12:08:22] 4s
+generic/486         [12:08:26][ 1902.320175] run fstests generic/486 at 2026-11-28 12:08:26
+ [12:08:31] 5s
+generic/487         [12:08:32][ 1908.273973] run fstests generic/487 at 2026-11-28 12:08:32
+ [12:08:32] [not run]
+	generic/487 -- This test requires a valid $SCRATCH_LOGDEV
+generic/488         [12:08:33][ 1909.694290] run fstests generic/488 at 2026-11-28 12:08:33
+ [12:08:34] 1s
+generic/489         [12:08:34][ 1911.095745] run fstests generic/489 at 2026-11-28 12:08:34
+ [12:08:36] 2s
+generic/490         [12:08:36][ 1912.990186] run fstests generic/490 at 2026-11-28 12:08:36
+ [12:08:37] 1s
+generic/491         [12:08:38][ 1914.341022] run fstests generic/491 at 2026-11-28 12:08:38
+ [12:08:39] 1s
+generic/492         [12:08:39][ 1916.006020] run fstests generic/492 at 2026-11-28 12:08:39
+ [12:08:40] 1s
+generic/493         [12:08:41][ 1917.771075] run fstests generic/493 at 2026-11-28 12:08:41
+ [12:08:42] [not run]
+	generic/493 -- Dedupe not supported by scratch filesystem type: ext4
+generic/494         [12:08:43][ 1919.326097] run fstests generic/494 at 2026-11-28 12:08:43
+ [12:08:45] 2s
+generic/495         [12:08:45][ 1921.777652] run fstests generic/495 at 2026-11-28 12:08:45
+[ 1922.779752] swapon: file /vdc/swap has unallocated extents
+ [12:08:46] 1s
+generic/496         [12:08:47][ 1923.578965] run fstests generic/496 at 2026-11-28 12:08:47
+ [12:08:49] 2s
+generic/497         [12:08:50][ 1926.283711] run fstests generic/497 at 2026-11-28 12:08:50
+ [12:08:51] 1s
+generic/498         [12:08:52][ 1928.243371] run fstests generic/498 at 2026-11-28 12:08:52
+ [12:08:53] 2s
+generic/499         [12:08:53][ 1930.031404] run fstests generic/499 at 2026-11-28 12:08:53
+ [12:08:54] 1s
+generic/502         [12:08:55][ 1931.758225] run fstests generic/502 at 2026-11-28 12:08:55
+ [12:08:56] 1s
+generic/503        [expunged]
+generic/504         [12:08:57][ 1934.201915] run fstests generic/504 at 2026-11-28 12:08:57
+ [12:08:58] 1s
+generic/505         [12:08:59][ 1935.679077] run fstests generic/505 at 2026-11-28 12:08:59
+[ 1936.227795] EXT4-fs (vdc): shut down requested (1)
+[ 1936.227801] Aborting journal on device vdc-8.
+[ 1936.499750] EXT4-fs (vdc): shut down requested (2)
+[ 1936.499756] Aborting journal on device vdc-8.
+[ 1936.928611] EXT4-fs (vdc): shut down requested (2)
+[ 1936.928618] Aborting journal on device vdc-8.
+ [12:09:01] 2s
+generic/506         [12:09:01][ 1937.870349] run fstests generic/506 at 2026-11-28 12:09:01
+[ 1938.543565] EXT4-fs (vdc): shut down requested (1)
+[ 1938.543570] Aborting journal on device vdc-8.
+[ 1939.197850] EXT4-fs (vdc): shut down requested (2)
+[ 1939.197859] Aborting journal on device vdc-8.
+[ 1939.656123] EXT4-fs (vdc): shut down requested (2)
+[ 1939.656130] Aborting journal on device vdc-8.
+ [12:09:03] 2s
+generic/507         [12:09:04][ 1940.606244] run fstests generic/507 at 2026-11-28 12:09:04
+[ 1941.484308] EXT4-fs (vdc): shut down requested (1)
+[ 1941.484313] Aborting journal on device vdc-8.
+[ 1941.933566] EXT4-fs (vdc): shut down requested (2)
+[ 1941.933572] Aborting journal on device vdc-8.
+[ 1942.120741] EXT4-fs (vdc): shut down requested (2)
+[ 1942.120749] Aborting journal on device vdc-8.
+[ 1942.654278] EXT4-fs (vdc): shut down requested (2)
+[ 1942.654283] Aborting journal on device vdc-8.
+[ 1942.953629] EXT4-fs (vdc): shut down requested (2)
+[ 1942.953634] Aborting journal on device vdc-8.
+[ 1943.481983] EXT4-fs (vdc): shut down requested (2)
+[ 1943.481989] Aborting journal on device vdc-8.
+[ 1943.676961] EXT4-fs (vdc): shut down requested (2)
+[ 1943.676969] Aborting journal on device vdc-8.
+[ 1944.373237] EXT4-fs (vdc): shut down requested (2)
+[ 1944.373243] Aborting journal on device vdc-8.
+[ 1944.945623] EXT4-fs (vdc): shut down requested (2)
+[ 1944.945628] Aborting journal on device vdc-8.
+[ 1945.535282] EXT4-fs (vdc): shut down requested (2)
+[ 1945.535288] Aborting journal on device vdc-8.
+[ 1945.785285] EXT4-fs (vdc): shut down requested (2)
+[ 1945.785292] Aborting journal on device vdc-8.
+[ 1946.713691] EXT4-fs (vdc): shut down requested (2)
+[ 1946.713698] Aborting journal on device vdc-8.
+[ 1946.914638] EXT4-fs (vdc): shut down requested (2)
+[ 1946.914642] Aborting journal on device vdc-8.
+[ 1947.452652] EXT4-fs (vdc): shut down requested (2)
+[ 1947.452659] Aborting journal on device vdc-8.
+[ 1947.899777] EXT4-fs (vdc): shut down requested (2)
+[ 1947.899783] Aborting journal on device vdc-8.
+[ 1948.448747] EXT4-fs (vdc): shut down requested (2)
+[ 1948.448754] Aborting journal on device vdc-8.
+[ 1948.652693] EXT4-fs (vdc): shut down requested (2)
+[ 1948.652698] Aborting journal on device vdc-8.
+ [12:09:12] 8s
+generic/508         [12:09:13][ 1950.033815] run fstests generic/508 at 2026-11-28 12:09:13
+[ 1950.966493] EXT4-fs mount: 68 callbacks suppressed
+[ 1950.969501] EXT4-fs (vdc): shut down requested (1)
+[ 1950.969507] Aborting journal on device vdc-8.
+[ 1951.967577] EXT4-fs (vdc): shut down requested (2)
+[ 1951.967583] Aborting journal on device vdc-8.
+[ 1952.681838] EXT4-fs (vdc): shut down requested (2)
+[ 1952.681844] Aborting journal on device vdc-8.
+ [12:09:16] 3s
+generic/509         [12:09:17][ 1953.772330] run fstests generic/509 at 2026-11-28 12:09:17
+ [12:09:19] 2s
+generic/510         [12:09:19][ 1956.017657] run fstests generic/510 at 2026-11-28 12:09:19
+ [12:09:22] 3s
+generic/511         [12:09:22][ 1958.774149] run fstests generic/511 at 2026-11-28 12:09:22
+ [12:09:24] 2s
+generic/512         [12:09:25][ 1961.415498] run fstests generic/512 at 2026-11-28 12:09:25
+ [12:09:27] 2s
+generic/519         [12:09:27][ 1964.094389] run fstests generic/519 at 2026-11-28 12:09:27
+ [12:09:29] 2s
+generic/520         [12:09:30][ 1966.556220] run fstests generic/520 at 2026-11-28 12:09:30
+[ 1981.023230] EXT4-fs unmount: 143 callbacks suppressed
+ [12:09:49] 19s
+generic/523         [12:09:50][ 1986.576184] run fstests generic/523 at 2026-11-28 12:09:50
+ [12:09:51] 1s
+generic/524         [12:09:52][ 1988.626893] run fstests generic/524 at 2026-11-28 12:09:52
+ [12:09:57] 5s
+generic/525         [12:09:58][ 1994.515077] run fstests generic/525 at 2026-11-28 12:09:58
+ [12:09:58] [not run]
+	generic/525 -- filesystem does not support huge file size
+generic/526         [12:09:59][ 1995.652885] run fstests generic/526 at 2026-11-28 12:09:59
+ [12:10:00] 1s
+generic/527         [12:10:00][ 1997.116264] run fstests generic/527 at 2026-11-28 12:10:00
+ [12:10:02] 2s
+generic/528         [12:10:02][ 1998.842306] run fstests generic/528 at 2026-11-28 12:10:02
+ [12:10:03] 1s
+generic/529         [12:10:03][ 2000.152993] run fstests generic/529 at 2026-11-28 12:10:03
+ [12:10:04] 1s
+generic/530         [12:10:05][ 2001.383704] run fstests generic/530 at 2026-11-28 12:10:05
+[ 2001.940156] EXT4-fs (vdc): shut down requested (1)
+[ 2001.940160] Aborting journal on device vdc-8.
+[ 2002.402542] EXT4-fs (vdc): shut down requested (1)
+[ 2002.434731] Aborting journal on device vdc-8.
+ [12:10:06] 1s
+generic/531         [12:10:07][ 2003.675458] run fstests generic/531 at 2026-11-28 12:10:07
+ [12:10:09] 2s
+generic/532         [12:10:10][ 2006.636864] run fstests generic/532 at 2026-11-28 12:10:10
+ [12:10:11] 1s
+generic/533         [12:10:11][ 2007.889144] run fstests generic/533 at 2026-11-28 12:10:11
+ [12:10:12] 1s
+generic/534         [12:10:13][ 2009.322865] run fstests generic/534 at 2026-11-28 12:10:13
+ [12:10:14] 1s
+generic/535         [12:10:14][ 2010.775365] run fstests generic/535 at 2026-11-28 12:10:14
+[ 2011.134429] EXT4-fs mount: 94 callbacks suppressed
+ [12:10:16] 2s
+generic/536         [12:10:16][ 2012.846156] run fstests generic/536 at 2026-11-28 12:10:16
+[ 2013.452582] EXT4-fs (vdc): shut down requested (1)
+[ 2013.452586] Aborting journal on device vdc-8.
+[ 2013.836093] EXT4-fs (vdc): shut down requested (1)
+[ 2013.845938] Aborting journal on device vdc-8.
+ [12:10:17] 1s
+generic/537         [12:10:18][ 2014.538282] run fstests generic/537 at 2026-11-28 12:10:18
+ [12:10:19] 1s
+generic/538         [12:10:19][ 2016.227620] run fstests generic/538 at 2026-11-28 12:10:19
+ [12:10:22] 3s
+generic/539         [12:10:22][ 2018.919657] run fstests generic/539 at 2026-11-28 12:10:22
+ [12:10:23] 1s
+generic/545         [12:10:23][ 2019.974907] run fstests generic/545 at 2026-11-28 12:10:23
+ [12:10:24] 1s
+generic/547         [12:10:24][ 2021.089061] run fstests generic/547 at 2026-11-28 12:10:24
+ [12:10:26] 2s
+generic/548         [12:10:27][ 2023.260614] run fstests generic/548 at 2026-11-28 12:10:27
+[ 2023.800311] xfs_io (pid 404504) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:10:30] 3s
+generic/549         [12:10:31][ 2027.324885] run fstests generic/549 at 2026-11-28 12:10:31
+[ 2028.015554] xfs_io (pid 406647) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:10:34] 3s
+generic/550         [12:10:35][ 2031.356590] run fstests generic/550 at 2026-11-28 12:10:35
+[ 2032.047946] xfs_io (pid 408795) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:10:41] 6s
+generic/552         [12:10:42][ 2038.624129] run fstests generic/552 at 2026-11-28 12:10:42
+ [12:10:43] 1s
+generic/553         [12:10:44][ 2040.497341] run fstests generic/553 at 2026-11-28 12:10:44
+[ 2041.414416] EXT4-fs mount: 14 callbacks suppressed
+ [12:10:45] 1s
+generic/554         [12:10:45][ 2041.972535] run fstests generic/554 at 2026-11-28 12:10:45
+ [12:10:46] 1s
+generic/555         [12:10:47][ 2043.712159] run fstests generic/555 at 2026-11-28 12:10:47
+ [12:10:48] 1s
+generic/556         [12:10:48][ 2045.064384] run fstests generic/556 at 2026-11-28 12:10:48
+ [12:10:50] 2s
+generic/557         [12:10:51][ 2047.653339] run fstests generic/557 at 2026-11-28 12:10:51
+ [12:10:52] 1s
+generic/563         [12:10:53][ 2049.455705] run fstests generic/563 at 2026-11-28 12:10:53
+ [12:10:55] 2s
+generic/564         [12:10:55][ 2051.958704] run fstests generic/564 at 2026-11-28 12:10:55
+ [12:10:56] 1s
+generic/565         [12:10:57][ 2053.499719] run fstests generic/565 at 2026-11-28 12:10:57
+ [12:10:57] [not run]
+	generic/565 -- ext4 does not support cross-device copy_file_range
+generic/566         [12:10:58][ 2054.658876] run fstests generic/566 at 2026-11-28 12:10:58
+ [12:10:59] 1s
+generic/567         [12:10:59][ 2056.168579] run fstests generic/567 at 2026-11-28 12:10:59
+ [12:11:01] 2s
+generic/568         [12:11:01][ 2057.932255] run fstests generic/568 at 2026-11-28 12:11:01
+ [12:11:02] 1s
+generic/569         [12:11:02][ 2058.973469] run fstests generic/569 at 2026-11-28 12:11:02
+ [12:11:04] 2s
+generic/570         [12:11:04][ 2061.093249] run fstests generic/570 at 2026-11-28 12:11:04
+ [12:11:05] 1s
+generic/571         [12:11:06][ 2062.401862] run fstests generic/571 at 2026-11-28 12:11:06
+ [12:11:13] 7s
+generic/572         [12:11:14][ 2070.397230] run fstests generic/572 at 2026-11-28 12:11:14
+[ 2071.495294] EXT4-fs unmount: 4 callbacks suppressed
+[ 2072.032670] fs-verity (vdc, inode 11): Unknown hash algorithm number: 257
+[ 2072.048071] fs-verity (vdc, inode 11): Unsupported log_blocksize: 0
+[ 2072.736575] fs-verity (vdc, inode 11): Error -4 building Merkle tree
+[ 2073.264711] fs-verity (vdc, inode 11): Error -4 building Merkle tree
+ [12:11:20] 6s
+generic/573         [12:11:21][ 2077.792419] run fstests generic/573 at 2026-11-28 12:11:21
+ [12:11:24] 3s
+generic/574         [12:11:24][ 2081.084214] run fstests generic/574 at 2026-11-28 12:11:24
+[ 2082.588392] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.588957] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.777844] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.778286] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.792404] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.804107] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.804544] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.805041] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.826260] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2082.826622] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2087.659870] fsverity_msg: 72 callbacks suppressed
+[ 2087.659874] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.660353] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.669232] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.680578] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.680910] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.681261] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.692679] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.693164] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2087.693531] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:3823761d94c611766fd8b6d10ec98dd56e808eb4e203616831e2fa0302a8c3ef
+[ 2088.143694] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:2369f057cfcd6bfa5833459866f4374f8369c489b540719af948e888f89a5e65
+[ 2092.768536] fsverity_msg: 116 callbacks suppressed
+[ 2092.768541] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2092.768992] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2092.983350] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2092.983855] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2093.006592] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2093.029569] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2093.030065] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2093.030700] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2093.046748] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2093.047217] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2098.005764] fsverity_msg: 72 callbacks suppressed
+[ 2098.005769] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.006356] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.017318] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.032163] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.032984] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.033627] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.052249] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.052822] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.053257] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:ea3962708d3c3f16773d411146b539158020940731a3656df3775d7780818c21
+[ 2098.489115] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=-1, want_hash=sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef, real_hash=sha256:9c0eef7fa0df09ef068700f9963b4caf0a5ea9065713778dce0b899864afd735
+[ 2101.510560] EXT4-fs mount: 113 callbacks suppressed
+[ 2103.315270] fsverity_msg: 54 callbacks suppressed
+[ 2103.315276] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=0, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315304] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=4096, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315314] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=8192, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315321] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=12288, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315329] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=16384, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315336] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=20480, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315342] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=24576, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315349] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=28672, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315354] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=32768, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+[ 2103.315358] fs-verity (vdc, inode 13): FILE CORRUPTED! pos=36864, level=1, want_hash=sha256:c2daa304f3c61c86eed50bc93af11730d81ecb60b732fa525dae443dfc74a665, real_hash=sha256:9226d9a48551243c92a0a05035311d6bc25e8c728939df2d9931910631ffe848
+ [12:11:48] 24s
+generic/575         [12:11:48][ 2105.071226] run fstests generic/575 at 2026-11-28 12:11:48
+ [12:11:53] 5s
+generic/576         [12:11:53][ 2109.985686] run fstests generic/576 at 2026-11-28 12:11:53
+[ 2111.186474] xfs_io (pid 429795) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 2112.202146] fsverity_msg: 50 callbacks suppressed
+[ 2112.202149] fs-verity (vdc, inode 16386): FILE CORRUPTED! pos=49152, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:718bbe6322965e827f3dfda57fe2b74f04b89ff7f935fa11f75b40517e9a188f
+[ 2112.209123] fs-verity (vdc, inode 16386): FILE CORRUPTED! pos=49152, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:718bbe6322965e827f3dfda57fe2b74f04b89ff7f935fa11f75b40517e9a188f
+[ 2112.209496] fs-verity (vdc, inode 16386): FILE CORRUPTED! pos=49152, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:718bbe6322965e827f3dfda57fe2b74f04b89ff7f935fa11f75b40517e9a188f
+[ 2112.209775] fs-verity (vdc, inode 16386): FILE CORRUPTED! pos=49152, level=-1, want_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7, real_hash=sha256:718bbe6322965e827f3dfda57fe2b74f04b89ff7f935fa11f75b40517e9a188f
+ [12:11:56] 3s
+generic/577         [12:11:56][ 2113.216807] run fstests generic/577 at 2026-11-28 12:11:56
+[ 2115.821109] fs-verity (vdc, inode 15): require_signatures=1, rejecting unsigned file!
+[ 2116.058640] fs-verity (vdc, inode 15): require_signatures=1, rejecting unsigned file!
+[ 2116.074923] fs-verity (vdc, inode 15): File's signing cert isn't in the fs-verity keyring
+[ 2116.087929] fs-verity (vdc, inode 15): Incorrect file signature
+[ 2116.100748] fs-verity (vdc, inode 15): Malformed file signature
+ [12:12:00] 4s
+generic/580         [12:12:00][ 2117.028031] run fstests generic/580 at 2026-11-28 12:12:00
+[ 2117.796743] xfs_io (pid 431602) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 2118.237943] fscrypt: vdc: 2 inode(s) still busy after removing key with descriptor 0000111122223333, including ino 65538
+[ 2118.505116] fscrypt: vdc: 2 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+ [12:12:02] 2s
+generic/581         [12:12:03][ 2119.648376] run fstests generic/581 at 2026-11-28 12:12:03
+[ 2120.428777] xfs_io (pid 432646) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:12:06] 3s
+generic/582         [12:12:06][ 2122.917027] run fstests generic/582 at 2026-11-28 12:12:06
+[ 2123.812642] xfs_io (pid 434337) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:12:10] 4s
+generic/583         [12:12:11][ 2127.445770] run fstests generic/583 at 2026-11-28 12:12:11
+[ 2128.129358] xfs_io (pid 436455) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:12:14] 3s
+generic/584         [12:12:15][ 2131.601587] run fstests generic/584 at 2026-11-28 12:12:15
+[ 2131.979458] EXT4-fs mount: 27 callbacks suppressed
+[ 2132.322733] xfs_io (pid 438576) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:12:21] 6s
+generic/586         [12:12:22][ 2138.578390] run fstests generic/586 at 2026-11-28 12:12:22
+ [12:12:26] 4s
+generic/587         [12:12:27][ 2143.555503] run fstests generic/587 at 2026-11-28 12:12:27
+ [12:12:29] 2s
+generic/591         [12:12:30][ 2146.388493] run fstests generic/591 at 2026-11-28 12:12:30
+ [12:12:30] 0s
+generic/592         [12:12:31][ 2147.630166] run fstests generic/592 at 2026-11-28 12:12:31
+[ 2148.170032] xfs_io (pid 444916) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:12:34] 3s
+generic/593         [12:12:35][ 2151.613668] run fstests generic/593 at 2026-11-28 12:12:35
+[ 2152.263028] xfs_io (pid 447053) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:12:37] 2s
+generic/594         [12:12:37][ 2153.848372] run fstests generic/594 at 2026-11-28 12:12:37
+ [12:12:39] 2s
+generic/595         [12:12:39][ 2155.951368] run fstests generic/595 at 2026-11-28 12:12:39
+[ 2156.626167] xfs_io (pid 449026) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 2156.949405] fscrypt: vdc: 2 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2156.979824] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2156.995348] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.014395] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.036798] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.056442] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.077041] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.097237] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.111936] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65538
+[ 2157.131140] fscrypt: vdc: 2 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 65537
+ [12:12:45] 6s
+generic/596         [12:12:45][ 2161.735721] run fstests generic/596 at 2026-11-28 12:12:45
+[ 2162.110371] EXT4-fs mount: 8 callbacks suppressed
+ [12:12:45] [not run]
+	generic/596 -- accton utility required, skipped this test
+generic/597         [12:12:46][ 2162.672120] run fstests generic/597 at 2026-11-28 12:12:46
+ [12:12:47] 1s
+generic/598         [12:12:47][ 2163.943054] run fstests generic/598 at 2026-11-28 12:12:47
+ [12:12:48] 1s
+generic/599         [12:12:49][ 2165.271295] run fstests generic/599 at 2026-11-28 12:12:49
+[ 2165.705283] EXT4-fs (vdc): shut down requested (1)
+[ 2165.705288] Aborting journal on device vdc-8.
+[ 2165.942927] EXT4-fs (vdc): shut down requested (2)
+[ 2165.942932] Aborting journal on device vdc-8.
+ [12:12:50] 1s
+generic/600         [12:12:50][ 2166.826902] run fstests generic/600 at 2026-11-28 12:12:50
+ [12:12:54] 4s
+generic/601         [12:12:55][ 2171.328209] run fstests generic/601 at 2026-11-28 12:12:55
+ [12:12:59] 4s
+generic/602         [12:12:59][ 2175.915180] run fstests generic/602 at 2026-11-28 12:12:59
+[ 2176.603056] xfs_io (pid 457790) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 2176.877470] xfs_io (pid 457912) is setting an IV_INO_LBLK_32 encryption policy.  This should only be used if there are certain hardware limitations.
+ [12:13:03] 4s
+generic/603         [12:13:03][ 2180.045966] run fstests generic/603 at 2026-11-28 12:13:03
+ [12:13:53] 50s
+generic/604         [12:13:53][ 2230.217056] run fstests generic/604 at 2026-11-28 12:13:53
+ [12:13:56] 3s
+generic/605        [expunged]
+generic/606        [expunged]
+generic/607        [expunged]
+generic/608        [expunged]
+generic/609         [12:13:58][ 2234.814554] run fstests generic/609 at 2026-11-28 12:13:58
+ [12:13:59] 1s
+generic/610         [12:13:59][ 2236.204338] run fstests generic/610 at 2026-11-28 12:13:59
+ [12:14:01] 3s
+generic/611         [12:14:02][ 2238.716069] run fstests generic/611 at 2026-11-28 12:14:02
+ [12:14:03] 1s
+generic/613         [12:14:04][ 2240.265878] run fstests generic/613 at 2026-11-28 12:14:04
+[ 2240.922433] xfs_io (pid 466522) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:14:12] 8s
+generic/614         [12:14:13][ 2249.576670] run fstests generic/614 at 2026-11-28 12:14:13
+ [12:14:13] [not run]
+	generic/614 -- test requires delayed allocation buffered writes
+generic/615         [12:14:14][ 2250.728097] run fstests generic/615 at 2026-11-28 12:14:14
+ [12:14:53] 39s
+generic/618         [12:14:53][ 2289.908901] run fstests generic/618 at 2026-11-28 12:14:53
+ [12:14:54] 1s
+generic/620         [12:14:55][ 2291.436665] run fstests generic/620 at 2026-11-28 12:14:55
+ [12:14:58] 3s
+generic/621         [12:14:59][ 2295.271566] run fstests generic/621 at 2026-11-28 12:14:59
+[ 2296.012638] xfs_io (pid 496304) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 2296.980288] fscrypt_msg: 278 callbacks suppressed
+[ 2296.980291] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 16385
+[ 2297.107852] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 16385
+[ 2298.443121] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 16385
+[ 2300.133237] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 16385
+[ 2300.347590] fscrypt: vdc: 1 inode(s) still busy after removing key with identifier 69b2f6edeee720cce0577937eb8a6751, including ino 16385
+ [12:15:05] 6s
+generic/623         [12:15:06][ 2302.248868] run fstests generic/623 at 2026-11-28 12:15:06
+[ 2302.663154] EXT4-fs (vdd): shut down requested (2)
+[ 2302.663158] Aborting journal on device vdd-8.
+[ 2302.989346] EXT4-fs (vdc): shut down requested (1)
+[ 2302.989351] Aborting journal on device vdc-8.
+[ 2303.283249] EXT4-fs (vdc): shut down requested (2)
+[ 2303.283254] Aborting journal on device vdc-8.
+ [12:15:07] 1s
+generic/624         [12:15:07][ 2303.780286] run fstests generic/624 at 2026-11-28 12:15:07
+[ 2304.852133] fs-verity (vdc, inode 11): Unsupported log_blocksize: 14
+[ 2304.870745] fs-verity (vdc, inode 11): Unsupported log_blocksize: 16
+ [12:15:08] 1s
+generic/625         [12:15:09][ 2305.638972] run fstests generic/625 at 2026-11-28 12:15:09
+ [12:15:11] 2s
+generic/626         [12:15:11][ 2308.035143] run fstests generic/626 at 2026-11-28 12:15:11
+ [12:15:14] 3s
+generic/629         [12:15:14][ 2311.013942] run fstests generic/629 at 2026-11-28 12:15:14
+[ 2312.133854] Buffer I/O error on dev dm-0, logical block 1310704, async page read
+[ 2312.145204] Buffer I/O error on dev dm-0, logical block 0, lost async page write
+[ 2312.145210] Buffer I/O error on dev dm-0, logical block 1, lost async page write
+[ 2312.145212] Buffer I/O error on dev dm-0, logical block 641, lost async page write
+[ 2312.145213] Buffer I/O error on dev dm-0, logical block 642, lost async page write
+[ 2312.145215] Buffer I/O error on dev dm-0, logical block 643, lost async page write
+[ 2312.145217] Buffer I/O error on dev dm-0, logical block 1155, lost async page write
+[ 2312.145219] Buffer I/O error on dev dm-0, logical block 65536, lost async page write
+[ 2312.146069] Aborting journal on device dm-0-8.
+[ 2312.146073] Buffer I/O error on dev dm-0, logical block 623106, lost sync page write
+[ 2312.146074] JBD2: I/O error when updating journal superblock for dm-0-8.
+[ 2312.146082] EXT4-fs error (device dm-0): ext4_put_super:1379: comm umount: Couldn't clean up the journal
+[ 2312.146084] dm-0: lost filesystem error report for type 5 error -5
+[ 2312.146086] EXT4-fs (dm-0): previous I/O error to superblock detected
+[ 2312.146088] Buffer I/O error on dev dm-0, logical block 0, lost sync page write
+[ 2312.146089] EXT4-fs (dm-0): I/O error while writing superblock
+[ 2312.146090] EXT4-fs (dm-0): Remounting filesystem read-only
+[ 2312.533754] Aborting journal on device dm-0-8.
+[ 2312.533758] JBD2: I/O error when updating journal superblock for dm-0-8.
+[ 2312.533770] EXT4-fs error (device dm-0): ext4_put_super:1379: comm umount: Couldn't clean up the journal
+[ 2312.533773] dm-0: lost filesystem error report for type 5 error -5
+[ 2312.533777] EXT4-fs (dm-0): I/O error while writing superblock
+[ 2312.533778] EXT4-fs (dm-0): Remounting filesystem read-only
+[ 2312.902369] Aborting journal on device dm-0-8.
+[ 2312.902374] JBD2: I/O error when updating journal superblock for dm-0-8.
+[ 2312.902388] EXT4-fs error (device dm-0): ext4_put_super:1379: comm umount: Couldn't clean up the journal
+[ 2312.902391] dm-0: lost filesystem error report for type 5 error -5
+[ 2312.902395] EXT4-fs (dm-0): I/O error while writing superblock
+[ 2312.902397] EXT4-fs (dm-0): Remounting filesystem read-only
+ [12:15:17] 3s
+generic/632         [12:15:17][ 2313.852519] run fstests generic/632 at 2026-11-28 12:15:17
+ [12:15:19] 2s
+generic/633         [12:15:19][ 2315.737676] run fstests generic/633 at 2026-11-28 12:15:19
+[ 2316.038133] process 'vfstest' launched '/dev/fd/4/file1' with NULL argv: empty string added
+ [12:15:20] 1s
+generic/634         [12:15:20][ 2316.882713] run fstests generic/634 at 2026-11-28 12:15:20
+ [12:15:21] 1s
+generic/635        [expunged]
+generic/636         [12:15:22][ 2318.786761] run fstests generic/636 at 2026-11-28 12:15:22
+[ 2319.328782] EXT4-fs mount: 12 callbacks suppressed
+[ 2320.158431] Empty swap-file
+ [12:15:24] 2s
+generic/637         [12:15:24][ 2320.890483] run fstests generic/637 at 2026-11-28 12:15:24
+ [12:15:25] 1s
+generic/638         [12:15:26][ 2322.320658] run fstests generic/638 at 2026-11-28 12:15:26
+ [12:15:26] 0s
+generic/639         [12:15:27][ 2323.327914] run fstests generic/639 at 2026-11-28 12:15:27
+ [12:15:27] 0s
+generic/640         [12:15:28][ 2324.554323] run fstests generic/640 at 2026-11-28 12:15:28
+ [12:15:29] 1s
+generic/641         [12:15:29][ 2326.036168] run fstests generic/641 at 2026-11-28 12:15:29
+[ 2327.464148] swapon: Cannot find a single usable page in file.
+ [12:15:31] 2s
+generic/644         [12:15:32][ 2328.326895] run fstests generic/644 at 2026-11-28 12:15:32
+ [12:15:32] 0s
+generic/645         [12:15:33][ 2329.619590] run fstests generic/645 at 2026-11-28 12:15:33
+ [12:15:34] 1s
+generic/646         [12:15:35][ 2331.325341] run fstests generic/646 at 2026-11-28 12:15:35
+[ 2331.746707] EXT4-fs (vdc): shut down requested (1)
+[ 2331.746714] Aborting journal on device vdc-8.
+[ 2331.980434] EXT4-fs (vdc): shut down requested (1)
+[ 2331.986927] Aborting journal on device vdc-8.
+ [12:15:36] 1s
+generic/647         [12:15:36][ 2333.076269] run fstests generic/647 at 2026-11-28 12:15:36
+ [12:15:37] 1s
+generic/676         [12:15:38][ 2334.363589] run fstests generic/676 at 2026-11-28 12:15:38
+ [12:15:40] 2s
+generic/677         [12:15:40][ 2337.208238] run fstests generic/677 at 2026-11-28 12:15:40
+ [12:15:44] 4s
+generic/678         [12:15:44][ 2341.111426] run fstests generic/678 at 2026-11-28 12:15:44
+ [12:15:45] [not run]
+	generic/678 -- kernel does not support IO_URING
+generic/679         [12:15:45][ 2342.015242] run fstests generic/679 at 2026-11-28 12:15:45
+ [12:15:48] 3s
+generic/680         [12:15:48][ 2345.201412] run fstests generic/680 at 2026-11-28 12:15:48
+ [12:15:49] 1s
+generic/681         [12:15:50][ 2346.448300] run fstests generic/681 at 2026-11-28 12:15:50
+ [12:15:51] 1s
+generic/682         [12:15:51][ 2347.853765] run fstests generic/682 at 2026-11-28 12:15:51
+ [12:15:53] 2s
+generic/688         [12:15:53][ 2349.803488] run fstests generic/688 at 2026-11-28 12:15:53
+[ 2350.170982] EXT4-fs mount: 16 callbacks suppressed
+ [12:15:54] 1s
+generic/689         [12:15:54][ 2351.222939] run fstests generic/689 at 2026-11-28 12:15:54
+ [12:15:55] 1s
+generic/690         [12:15:56][ 2352.310601] run fstests generic/690 at 2026-11-28 12:15:56
+ [12:15:57] 1s
+generic/692         [12:15:57][ 2353.757329] run fstests generic/692 at 2026-11-28 12:15:57
+[ 2354.966550] fs-verity (vdc, inode 11): Error -27 writing Merkle tree block 264209
+[ 2354.966559] fs-verity (vdc, inode 11): Error -27 building Merkle tree
+[ 2355.014140] fs-verity (vdc, inode 11): Error -27 writing Merkle tree block 264207
+[ 2355.014148] fs-verity (vdc, inode 11): Error -27 building Merkle tree
+ [12:15:59] 2s
+generic/693         [12:15:59][ 2356.045078] run fstests generic/693 at 2026-11-28 12:15:59
+[ 2356.545369] xfs_io (pid 527864) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+[ 2356.647444] fscrypt (vdc, inode 49153): Missing crypto API support for AES-256-HCTR2 (API name: "hctr2(aes)")
+[ 2356.647584] fscrypt (vdc, inode 49153): Missing crypto API support for AES-256-HCTR2 (API name: "hctr2(aes)")
+ [12:16:00] [not run]
+	generic/693 -- encryption policy '-c 1 -n 10 -v 2 -f 0' is unusable; probably missing kernel crypto API support
+generic/695         [12:16:00][ 2357.182261] run fstests generic/695 at 2026-11-28 12:16:00
+ [12:16:02] 2s
+generic/696         [12:16:02][ 2358.741441] run fstests generic/696 at 2026-11-28 12:16:02
+ [12:16:03] 1s
+generic/697         [12:16:03][ 2360.136444] run fstests generic/697 at 2026-11-28 12:16:03
+ [12:16:04] 1s
+generic/698         [12:16:04][ 2361.203538] run fstests generic/698 at 2026-11-28 12:16:04
+ [12:16:05] 1s
+generic/699         [12:16:06][ 2362.432793] run fstests generic/699 at 2026-11-28 12:16:06
+ [12:16:07] 1s
+generic/700         [12:16:07][ 2363.835304] run fstests generic/700 at 2026-11-28 12:16:07
+ [12:16:08] [not run]
+	generic/700 -- Require selinux to be enabled
+generic/703         [12:16:08][ 2364.728195] run fstests generic/703 at 2026-11-28 12:16:08
+ [12:16:08] [not run]
+	generic/703 -- kernel does not support IO_URING
+generic/704         [12:16:09][ 2365.472741] run fstests generic/704 at 2026-11-28 12:16:09
+ [12:16:09] [not run]
+	generic/704 -- scsi_debug module not found
+generic/706         [12:16:09][ 2366.207660] run fstests generic/706 at 2026-11-28 12:16:09
+ [12:16:10] 1s
+generic/708         [12:16:10][ 2367.241269] run fstests generic/708 at 2026-11-28 12:16:11
+ [12:16:11] 1s
+generic/709         [12:16:12][ 2368.317060] run fstests generic/709 at 2026-11-28 12:16:12
+ [12:16:12] [not run]
+	generic/709 -- xfs_io exchangerange  not supported on ext4
+generic/710         [12:16:12][ 2369.088175] run fstests generic/710 at 2026-11-28 12:16:12
+ [12:16:13] [not run]
+	generic/710 -- xfs_io exchangerange  not supported on ext4
+generic/711         [12:16:13][ 2369.844554] run fstests generic/711 at 2026-11-28 12:16:13
+ [12:16:13] [not run]
+	generic/711 -- xfs_io swapext  not supported on ext4
+generic/712         [12:16:14][ 2370.583133] run fstests generic/712 at 2026-11-28 12:16:14
+ [12:16:14] [not run]
+	generic/712 -- xfs_io exchangerange  not supported on ext4
+generic/713         [12:16:15][ 2371.316075] run fstests generic/713 at 2026-11-28 12:16:15
+ [12:16:15] [not run]
+	generic/713 -- xfs_io exchangerange  -s 64k -l 64k not supported on ext4
+generic/714         [12:16:15][ 2372.082870] run fstests generic/714 at 2026-11-28 12:16:15
+ [12:16:16] [not run]
+	generic/714 -- xfs_io exchangerange  not supported on ext4
+generic/715         [12:16:16][ 2372.889817] run fstests generic/715 at 2026-11-28 12:16:16
+ [12:16:16] [not run]
+	generic/715 -- xfs_io exchangerange  -s 64k -l 64k not supported on ext4
+generic/716         [12:16:17][ 2373.712371] run fstests generic/716 at 2026-11-28 12:16:17
+ [12:16:17] [not run]
+	generic/716 -- xfs_io exchangerange  not supported on ext4
+generic/717         [12:16:18][ 2374.499988] run fstests generic/717 at 2026-11-28 12:16:18
+ [12:16:18] [not run]
+	generic/717 -- xfs_io exchangerange  not supported on ext4
+generic/718         [12:16:19][ 2375.290105] run fstests generic/718 at 2026-11-28 12:16:19
+ [12:16:19] [not run]
+	generic/718 -- xfs_io exchangerange  not supported on ext4
+generic/719         [12:16:19][ 2376.067890] run fstests generic/719 at 2026-11-28 12:16:19
+ [12:16:20] [not run]
+	generic/719 -- xfs_io exchangerange  not supported on ext4
+generic/720         [12:16:20][ 2376.905475] run fstests generic/720 at 2026-11-28 12:16:20
+ [12:16:20] [not run]
+	generic/720 -- xfs_io exchangerange  not supported on ext4
+generic/721         [12:16:21][ 2377.782271] run fstests generic/721 at 2026-11-28 12:16:21
+ [12:16:21] [not run]
+	generic/721 -- xfs_io startupdate  not supported on ext4
+generic/722         [12:16:22][ 2378.587206] run fstests generic/722 at 2026-11-28 12:16:22
+ [12:16:22] [not run]
+	generic/722 -- xfs_io exchangerange  not supported on ext4
+generic/723         [12:16:23][ 2379.383493] run fstests generic/723 at 2026-11-28 12:16:23
+ [12:16:23] [not run]
+	generic/723 -- xfs_io exchangerange  not supported on ext4
+generic/724         [12:16:23][ 2380.233896] run fstests generic/724 at 2026-11-28 12:16:23
+ [12:16:24] [not run]
+	generic/724 -- xfs_io exchangerange  not supported on ext4
+generic/725         [12:16:24][ 2381.006247] run fstests generic/725 at 2026-11-28 12:16:24
+ [12:16:25] [not run]
+	generic/725 -- xfs_io exchangerange  not supported on ext4
+generic/726         [12:16:25][ 2381.800030] run fstests generic/726 at 2026-11-28 12:16:25
+ [12:16:25] [not run]
+	generic/726 -- xfs_io exchangerange  not supported on ext4
+generic/727         [12:16:26][ 2382.658103] run fstests generic/727 at 2026-11-28 12:16:26
+ [12:16:26] [not run]
+	generic/727 -- xfs_io exchangerange  not supported on ext4
+generic/728         [12:16:27][ 2383.498748] run fstests generic/728 at 2026-11-28 12:16:27
+ [12:16:31] 4s
+generic/729         [12:16:32][ 2388.653889] run fstests generic/729 at 2026-11-28 12:16:32
+ [12:16:33] 1s
+generic/730         [12:16:33][ 2389.788527] run fstests generic/730 at 2026-11-28 12:16:33
+ [12:16:33] [not run]
+	generic/730 -- scsi_debug module not found
+generic/731         [12:16:34][ 2390.631204] run fstests generic/731 at 2026-11-28 12:16:34
+ [12:16:34] [not run]
+	generic/731 -- scsi_debug module not found
+generic/732         [12:16:35][ 2391.485296] run fstests generic/732 at 2026-11-28 12:16:35
+ [12:16:36] 1s
+generic/735         [12:16:36][ 2392.843557] run fstests generic/735 at 2026-11-28 12:16:36
+ [12:16:37] 1s
+generic/736         [12:16:37][ 2394.127152] run fstests generic/736 at 2026-11-28 12:16:37
+ [12:16:39] 2s
+generic/737         [12:16:39][ 2395.786844] run fstests generic/737 at 2026-11-28 12:16:39
+[ 2396.235888] EXT4-fs (vdc): shut down requested (1)
+[ 2396.235892] Aborting journal on device vdc-8.
+[ 2398.091603] EXT4-fs (vdc): shut down requested (2)
+[ 2398.091610] Aborting journal on device vdc-8.
+[ 2400.562755] EXT4-fs (vdc): shut down requested (2)
+[ 2400.562762] Aborting journal on device vdc-8.
+[ 2400.940989] EXT4-fs (vdc): shut down requested (2)
+[ 2400.940994] Aborting journal on device vdc-8.
+ [12:16:45] 6s
+generic/738         [12:16:45][ 2402.062809] run fstests generic/738 at 2026-11-28 12:16:45
+ [12:17:02] 17s
+generic/739         [12:17:03][ 2419.695701] run fstests generic/739 at 2026-11-28 12:17:03
+[ 2420.445478] xfs_io (pid 560742) is setting deprecated v1 encryption policy; recommend upgrading to v2.
+ [12:17:10] 7s
+generic/740         [12:17:10][ 2427.050718] run fstests generic/740 at 2026-11-28 12:17:10
+ [12:17:11] [not run]
+	generic/740 -- not suitable for this filesystem type: ext4
+generic/741         [12:17:11][ 2428.110628] run fstests generic/741 at 2026-11-28 12:17:11
+ [12:17:13] 2s
+generic/742         [12:17:14][ 2430.392215] run fstests generic/742 at 2026-11-28 12:17:14
+ [12:17:15] 1s
+generic/745         [12:17:15][ 2432.031533] run fstests generic/745 at 2026-11-28 12:17:15
+ [12:17:16] [not run]
+	generic/745 -- Requires support for > 1000 xattrs
+generic/748         [12:17:16][ 2432.865343] run fstests generic/748 at 2026-11-28 12:17:16
+ [12:22:34] 318s
+generic/749         [12:22:34][ 2750.886270] run fstests generic/749 at 2026-11-28 12:22:34
+ [12:22:39] 5s
+generic/752         [12:22:39][ 2756.009377] run fstests generic/752 at 2026-11-28 12:22:39
+ [12:22:40] [not run]
+	generic/752 -- xfs_io exchangerange  not supported on ext4
+generic/755         [12:22:40][ 2756.777448] run fstests generic/755 at 2026-11-28 12:22:40
+ [12:22:43] 3s
+generic/756         [12:22:43][ 2759.857628] run fstests generic/756 at 2026-11-28 12:22:43
+ [12:22:44] 1s
+generic/757         [12:22:45][ 2761.287981] run fstests generic/757 at 2026-11-28 12:22:45
+ [12:24:21] 96s
+generic/758         [12:24:21][ 2858.182543] run fstests generic/758 at 2026-11-28 12:24:21
+ [12:24:22] 1s
+generic/759         [12:24:23][ 2859.647450] run fstests generic/759 at 2026-11-28 12:24:23
+ [12:24:34] 11s
+generic/760         [12:24:34][ 2870.917342] run fstests generic/760 at 2026-11-28 12:24:34
+ [12:24:44] 10s
+generic/761         [12:24:44][ 2881.226664] run fstests generic/761 at 2026-11-28 12:24:44
+ [12:24:55] 11s
+generic/763         [12:24:55][ 2891.753261] run fstests generic/763 at 2026-11-28 12:24:55
+ [12:24:56] 1s
+generic/764         [12:24:56][ 2892.829538] run fstests generic/764 at 2026-11-28 12:24:56
+ [12:24:57] 1s
+generic/765         [12:24:57][ 2894.117501] run fstests generic/765 at 2026-11-28 12:24:57
+ [12:24:58] [not run]
+	generic/765 -- write atomic not supported by this block device
+generic/766         [12:24:58][ 2894.998120] run fstests generic/766 at 2026-11-28 12:24:58
+[ 2895.401459] EXT4-fs (vdc): shut down requested (1)
+[ 2895.401463] Aborting journal on device vdc-8.
+ [12:24:59] [not run]
+	generic/766 -- This test requires a valid $SCRATCH_LOGDEV
+generic/767         [12:24:59][ 2895.911575] run fstests generic/767 at 2026-11-28 12:24:59
+ [12:24:59] [not run]
+	generic/767 -- scsi_debug module not found
+generic/768         [12:25:00][ 2896.626133] run fstests generic/768 at 2026-11-28 12:25:00
+ [12:25:00] [not run]
+	generic/768 -- xfs_io pwrite doesn't support -A
+generic/769         [12:25:01][ 2897.402702] run fstests generic/769 at 2026-11-28 12:25:01
+ [12:25:01] [not run]
+	generic/769 -- xfs_io pwrite doesn't support -A
+generic/770         [12:25:01][ 2898.150749] run fstests generic/770 at 2026-11-28 12:25:01
+ [12:25:02] [not run]
+	generic/770 -- xfs_io pwrite doesn't support -A
+generic/771         [12:25:02][ 2898.959217] run fstests generic/771 at 2026-11-28 12:25:02
+ [12:25:03] 1s
+generic/775         [12:25:04][ 2900.303897] run fstests generic/775 at 2026-11-28 12:25:04
+ [12:25:04] [not run]
+	generic/775 -- multi-block atomic writes not supported by this filesystem
+generic/776         [12:25:05][ 2901.303942] run fstests generic/776 at 2026-11-28 12:25:05
+ [12:25:05] [not run]
+	generic/776 -- write atomic not supported by this block device
+generic/777         [12:25:05][ 2902.003924] run fstests generic/777 at 2026-11-28 12:25:05
+ [12:25:06] 1s
+generic/779         [12:25:07][ 2903.590272] run fstests generic/779 at 2026-11-28 12:25:07
+ [12:25:08] 1s
+generic/780         [12:25:08][ 2905.102943] run fstests generic/780 at 2026-11-28 12:25:08
+ [12:25:09] [not run]
+	generic/780 -- /root/xfstests/src/file_attr not built
+generic/781         [12:25:09][ 2905.936326] run fstests generic/781 at 2026-11-28 12:25:09
+ [12:25:09] [not run]
+	generic/781 -- scratch device too small, 5242880 < 16777216
+generic/782         [12:25:10][ 2906.658356] run fstests generic/782 at 2026-11-28 12:25:10
+ [12:25:11] 1s
+generic/783         [12:25:11][ 2908.041977] run fstests generic/783 at 2026-11-28 12:25:11
+[ 2908.873747] overlayfs: failed lookup in lower (ovl-lower/casefold, name='subdir', err=-116): parent wrong casefold
+[ 2908.873756] overlayfs: failed lookup in lower (ovl-lower/casefold, name='subdir', err=-116): parent wrong casefold
+[ 2908.912177] overlayfs: failed lookup in lower (/ovl-lower, name='casefold', err=-66): child wrong casefold
+[ 2908.979398] overlayfs: failed lookup in lower (/ovl-lower, name='dir', err=-116): parent wrong casefold
+[ 2908.979406] overlayfs: failed lookup in lower (/ovl-lower, name='dir', err=-116): parent wrong casefold
+[ 2909.013354] overlayfs: failed lookup in lower (/ovl-lower, name='casefold', err=-66): child wrong casefold
+[ 2909.269242] overlayfs: strict encoding not supported
+[ 2909.298021] overlayfs: all layers must have the same encoding
+ [12:25:13] 2s
+generic/784         [12:25:13][ 2909.830264] run fstests generic/784 at 2026-11-28 12:25:13
+ [12:25:14] 1s
+generic/785         [12:25:15][ 2911.389078] run fstests generic/785 at 2026-11-28 12:25:15
+ [12:25:16] 1s
+generic/786         [12:25:16][ 2912.949453] run fstests generic/786 at 2026-11-28 12:25:16
+ [12:25:18] 2s
+generic/787        [expunged]
+generic/788         [12:25:19][ 2915.590114] run fstests generic/788 at 2026-11-28 12:25:19
+ [12:25:20] 1s
+generic/789         [12:25:20][ 2916.906633] run fstests generic/789 at 2026-11-28 12:25:20
+ [12:25:21] 1s
+generic/790         [12:25:22][ 2918.404607] run fstests generic/790 at 2026-11-28 12:25:22
+ [12:25:23] 1s
+generic/791         [12:25:23][ 2919.945485] run fstests generic/791 at 2026-11-28 12:25:23
+[ 2922.064482] EXT4-fs warning (device dm-0): ext4_end_bio:366: I/O error 10 writing to inode 13 starting block 66562)
+[ 2922.064491] Buffer I/O error on device dm-0, logical block 66560
+[ 2922.064500] Buffer I/O error on device dm-0, logical block 66561
+[ 2922.064501] Buffer I/O error on device dm-0, logical block 66562
+[ 2922.064502] Buffer I/O error on device dm-0, logical block 66563
+[ 2922.136025] EXT4-fs unmount: 26 callbacks suppressed
+ [12:25:29] 6s
+generic/792         [12:25:29][ 2926.063608] run fstests generic/792 at 2026-11-28 12:25:29
+ [12:25:31] 2s
+generic/793         [12:25:31][ 2927.670131] run fstests generic/793 at 2026-11-28 12:25:31
+ [12:25:31] [not run]
+	generic/793 -- scratch device too small, 5242880 < 16777216
+generic/794         [12:25:32][ 2928.475933] run fstests generic/794 at 2026-11-28 12:25:32
+[ 2928.898915] EXT4-fs (vdc): shut down requested (1)
+[ 2928.898920] Aborting journal on device vdc-8.
+[ 2929.459383] EXT4-fs (vdc): shut down requested (1)
+[ 2929.469731] Aborting journal on device vdc-8.
+[ 2929.820450] EXT4-fs (vdc): shut down requested (1)
+[ 2929.829957] Aborting journal on device vdc-8.
+[ 2930.209127] EXT4-fs (vdc): shut down requested (1)
+[ 2930.218726] Aborting journal on device vdc-8.
+ [12:25:34] 2s
+generic/796         [12:25:34][ 2931.093106] run fstests generic/796 at 2026-11-28 12:25:34
+ [12:25:36] 2s
+generic/797         [12:25:36][ 2932.703610] run fstests generic/797 at 2026-11-28 12:25:36
+ [12:25:37] 1s
+generic/798         [12:25:38][ 2934.240855] run fstests generic/798 at 2026-11-28 12:25:38
+ [12:25:38] 1s
+generic/799         [12:25:39][ 2935.446684] run fstests generic/799 at 2026-11-28 12:25:39
+ [12:25:40] 1s
+generic/801         [12:25:40][ 2936.735247] run fstests generic/801 at 2026-11-28 12:25:40
+ [12:25:40] [not run]
+	generic/801 -- xfs_io fwzero  failed (old kernel/wrong fs?)
+generic/802         [12:25:41][ 2937.468053] run fstests generic/802 at 2026-11-28 12:25:41
+ [12:25:41] [not run]
+	generic/802 -- Reflink not supported by scratch filesystem type: ext4
+generic/805         [12:25:42][ 2938.370040] run fstests generic/805 at 2026-11-28 12:25:42
+ [12:25:42] 0s
+Ran: ext4/001 ext4/003 ext4/005 ext4/020 ext4/021 ext4/022 ext4/023 ext4/024 ext4/025 ext4/026 ext4/027 ext4/028 ext4/029 ext4/032 ext4/034 ext4/035 ext4/036 ext4/037 ext4/038 ext4/042 ext4/043 ext4/046 ext4/048 ext4/049 ext4/050 ext4/051 ext4/052 ext4/054 ext4/056 ext4/058 ext4/059 ext4/060 ext4/271 ext4/306 ext4/308 generic/001 generic/002 generic/003 generic/004 generic/005 generic/006 generic/007 generic/008 generic/009 generic/011 generic/012 generic/013 generic/014 generic/015 generic/016 generic/018 generic/020 generic/021 generic/022 generic/023 generic/024 generic/025 generic/026 generic/028 generic/029 generic/030 generic/031 generic/032 generic/033 generic/034 generic/035 generic/037 generic/039 generic/040 generic/041 generic/050 generic/052 generic/053 generic/056 generic/057 generic/058 generic/059 generic/060 generic/061 generic/062 generic/063 generic/064 generic/065 generic/066 generic/067 generic/069 generic/070 generic/071 generic/073 generic/075 generic/076 generic/078 generic/079 generic/080 generic/081 generic/082 generic/084 generic/086 generic/087 generic/088 generic/090 generic/091 generic/092 generic/094 generic/095 generic/096 generic/097 generic/098 generic/099 generic/101 generic/103 generic/104 generic/105 generic/106 generic/107 generic/108 generic/112 generic/113 generic/114 generic/117 generic/120 generic/123 generic/124 generic/126 generic/128 generic/129 generic/130 generic/131 generic/135 generic/141 generic/169 generic/177 generic/184 generic/193 generic/198 generic/207 generic/210 generic/211 generic/212 generic/213 generic/214 generic/215 generic/219 generic/221 generic/225 generic/228 generic/230 generic/235 generic/236 generic/237 generic/240 generic/244 generic/245 generic/246 generic/247 generic/248 generic/249 generic/250 generic/252 generic/255 generic/256 generic/257 generic/258 generic/260 generic/263 generic/277 generic/286 generic/288 generic/294 generic/306 generic/307 generic/308 generic/309 generic/312 generic/313 generic/314 generic/315 generic/316 generic/317 generic/318 generic/319 generic/321 generic/322 generic/324 generic/325 generic/335 generic/336 generic/337 generic/338 generic/341 generic/342 generic/343 generic/346 generic/347 generic/348 generic/355 generic/360 generic/361 generic/362 generic/364 generic/366 generic/367 generic/368 generic/369 generic/371 generic/375 generic/376 generic/377 generic/378 generic/379 generic/380 generic/381 generic/382 generic/383 generic/384 generic/385 generic/386 generic/389 generic/391 generic/393 generic/394 generic/395 generic/396 generic/397 generic/398 generic/400 generic/401 generic/402 generic/403 generic/404 generic/406 generic/409 generic/410 generic/411 generic/412 generic/417 generic/419 generic/420 generic/421 generic/422 generic/423 generic/424 generic/425 generic/426 generic/427 generic/430 generic/431 generic/432 generic/433 generic/434 generic/436 generic/439 generic/440 generic/441 generic/443 generic/444 generic/445 generic/446 generic/448 generic/449 generic/450 generic/451 generic/453 generic/454 generic/456 generic/460 generic/465 generic/466 generic/467 generic/468 generic/469 generic/472 generic/474 generic/477 generic/478 generic/479 generic/480 generic/481 generic/483 generic/484 generic/485 generic/486 generic/487 generic/488 generic/489 generic/490 generic/491 generic/492 generic/493 generic/494 generic/495 generic/496 generic/497 generic/498 generic/499 generic/502 generic/504 generic/505 generic/506 generic/507 generic/508 generic/509 generic/510 generic/511 generic/512 generic/519 generic/520 generic/523 generic/524 generic/525 generic/526 generic/527 generic/528 generic/529 generic/530 generic/531 generic/532 generic/533 generic/534 generic/535 generic/536 generic/537 generic/538 generic/539 generic/545 generic/547 generic/548 generic/549 generic/550 generic/552 generic/553 generic/554 generic/555 generic/556 generic/557 generic/563 generic/564 generic/565 generic/566 generic/567 generic/568 generic/569 generic/570 generic/571 generic/572 generic/573 generic/574 generic/575 generic/576 generic/577 generic/580 generic/581 generic/582 generic/583 generic/584 generic/586 generic/587 generic/591 generic/592 generic/593 generic/594 generic/595 generic/596 generic/597 generic/598 generic/599 generic/600 generic/601 generic/602 generic/603 generic/604 generic/609 generic/610 generic/611 generic/613 generic/614 generic/615 generic/618 generic/620 generic/621 generic/623 generic/624 generic/625 generic/626 generic/629 generic/632 generic/633 generic/634 generic/636 generic/637 generic/638 generic/639 generic/640 generic/641 generic/644 generic/645 generic/646 generic/647 generic/676 generic/677 generic/678 generic/679 generic/680 generic/681 generic/682 generic/688 generic/689 generic/690 generic/692 generic/693 generic/695 generic/696 generic/697 generic/698 generic/699 generic/700 generic/703 generic/704 generic/706 generic/708 generic/709 generic/710 generic/711 generic/712 generic/713 generic/714 generic/715 generic/716 generic/717 generic/718 generic/719 generic/720 generic/721 generic/722 generic/723 generic/724 generic/725 generic/726 generic/727 generic/728 generic/729 generic/730 generic/731 generic/732 generic/735 generic/736 generic/737 generic/738 generic/739 generic/740 generic/741 generic/742 generic/745 generic/748 generic/749 generic/752 generic/755 generic/756 generic/757 generic/758 generic/759 generic/760 generic/761 generic/763 generic/764 generic/765 generic/766 generic/767 generic/768 generic/769 generic/770 generic/771 generic/775 generic/776 generic/777 generic/779 generic/780 generic/781 generic/782 generic/783 generic/784 generic/785 generic/786 generic/788 generic/789 generic/790 generic/791 generic/792 generic/793 generic/794 generic/796 generic/797 generic/798 generic/799 generic/801 generic/802 generic/805
+Not run: ext4/029 ext4/046 ext4/060 generic/026 generic/108 generic/367 generic/368 generic/369 generic/487 generic/493 generic/525 generic/565 generic/596 generic/614 generic/678 generic/693 generic/700 generic/703 generic/704 generic/709 generic/710 generic/711 generic/712 generic/713 generic/714 generic/715 generic/716 generic/717 generic/718 generic/719 generic/720 generic/721 generic/722 generic/723 generic/724 generic/725 generic/726 generic/727 generic/730 generic/731 generic/740 generic/745 generic/752 generic/765 generic/766 generic/767 generic/768 generic/769 generic/770 generic/775 generic/776 generic/780 generic/781 generic/793 generic/801 generic/802
+Failures: generic/371
+Failed 1 of 497 tests
+Xunit report: /results/ext4/results-ext3conv/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7439         313        7241           0          41        7126
+Swap:              0           0           0
+END TEST: Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 12:25:43 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:36:05 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/nodalloc/vm-nodalloc-q2/vtmp --kernel /tmp/ext4-triage/nodalloc/build/arch/x86/boot/bzImage -r 7680 -c ext4/ext3conv -g quick
+CPUS:      2
+MEM:       7439.99
+
+ext4/ext3conv: 497 tests, 1 failures, 56 skipped, 2924 seconds
+  Failures: generic/371
+Totals: 501 tests, 56 skipped, 5 failures, 0 errors, 2608s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/ext3conv
+FSTESTSET: -g quick
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k
+[ 2940.530478] reboot: Power down
+[ 2940.532397] blk_print_req_error: 61 callbacks suppressed
+[ 2940.534417] I/O error, dev vda, sector 2949120 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+rm: cannot remove '/tmp/log.202611280636': No such file or directory
+[?7h

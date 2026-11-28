@@ -1,0 +1,29 @@
+spawn /tmp/ext4-triage/runvm.sh g /tmp/ext4-triage/mm251/bzImage.v1 -r 7680 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #2 SMP PREEMPT_DYNAMIC Sat Nov 28 06:17:31 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/guest-stress.sh 120 true default; /vtmp/guest-stress.ssh 120 'echo 8192 > /proc/sys/vm/min_free_kbytes' mf8m; poweroff -f
+[?2004l[   14.306973] EXT4-fs (vdc): mounted filesystem ca0b24f1-70a5-46f6-9ce1-aab61cc018d1 r/w with ordered data mode. Quota mode: none.
+[  138.864985] EXT4-fs (vdc): unmounting filesystem ca0b24f1-70a5-46f6-9ce1-aab61cc018d1.
+[  139.574702] EXT4-fs (vdc): mounted filesystem 8a51d078-903f-442d-96fd-6a16ced3f18b r/w with ordered data mode. Quota mode: none.
+[  263.352873] EXT4-fs (vdc): unmounting filesystem 8a51d078-903f-442d-96fd-6a16ced3f18b.
+Powering off.
+[  263.634150] ACPI: PM: Preparing to enter system sleep state S5
+[  263.636993] reboot: Power down
+[  263.641624] I/O error, dev vda, sector 2899432 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+[?7h

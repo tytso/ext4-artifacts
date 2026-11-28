@@ -1,0 +1,194 @@
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+CMDLINE: "--no-log --virtfs /tmp/ext4-triage/dj127/vm-head1/vtmp --kernel /tmp/ext4-triage/bzImage -r 7680 -c ext4/data_journal -C 5 generic/127"
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/data_journal"
+FSTESTSET: "generic/127"
+FSTESTEXC: ""
+FSTESTOPT: "count 5 fail_loop_count 0 aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "7439.99"
+               total        used        free      shared  buff/cache   available
+Mem:            7439         309        7194           0         143        7130
+Swap:              0           0           0
+[    5.444751] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[    5.444755] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[    6.152047] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[    6.517867] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[    7.006137] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[    7.554314] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[    7.922644] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+BEGIN TEST data_journal (1 test): Ext4 4k block w/data=journal Sat Nov 28 11:23:36 UTC 2026
+DEVICE: /dev/vdb
+EXT_MKFS_OPTIONS: -b 4096
+EXT_MOUNT_OPTIONS: -o block_validity,data=journal
+[    8.457692] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+[    9.588654] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[    9.908048] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+generic/127         [11:23:39][   10.781361] run fstests generic/127 at 2026-11-28 11:23:39
+[  435.070218] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  435.070222] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:30:44] 425s
+Ran: generic/127
+Passed all 1 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+[  437.218377] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+[  438.374951] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  438.737547] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+generic/127  425s ...  [11:30:48][  439.667169] run fstests generic/127 at 2026-11-28 11:30:48
+[  866.360890] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  866.360894] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:37:55] 427s
+Ran: generic/127
+Passed all 1 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+[  867.568751] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+[  869.156976] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[  869.544237] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+generic/127  427s ...  [11:37:59][  870.561629] run fstests generic/127 at 2026-11-28 11:37:59
+[ 1169.608515] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[ 1169.608519] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:42:58]- output mismatch (see /results/ext4/results-data_journal/generic/127.out.bad)
+    --- tests/generic/127.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-data_journal/generic/127.out.bad	2026-11-28 11:42:58.420813700 +0000
+    @@ -1,7 +1,50032 @@
+     QA output created by 127
+     All 100000 operations completed A-OK!
+    +/root/xfstests/ltp/fsx -q -l 262144 -o 65536 -S 191110531 -N 100000 fsx_std_mmap
+    +Mapped Read: non-zero data past EOF (0x1df5e) page offset 0xf5f is 0xc29a
+    +LOG DUMP (26279 total operations):
+    +26280(168 mod 256): READ     0xef0c thru 0xfa6b	(0xb60 bytes)
+    +26281(169 mod 256): READ     0x8494 thru 0xfa6b	(0x75d8 bytes)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/127.out /results/ext4/results-data_journal/generic/127.out.bad'  to see the entire diff)
+Ran: generic/127
+Failures: generic/127
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+[ 1171.076983] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+[ 1172.169161] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[ 1172.449505] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+generic/127  427s ...  [11:43:01][ 1173.425246] run fstests generic/127 at 2026-11-28 11:43:01
+[ 1354.442331] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[ 1354.442335] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:46:03]- output mismatch (see /results/ext4/results-data_journal/generic/127.out.bad)
+    --- tests/generic/127.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-data_journal/generic/127.out.bad	2026-11-28 11:46:03.237480367 +0000
+    @@ -1,7 +1,40159 @@
+     QA output created by 127
+     All 100000 operations completed A-OK!
+     All 100000 operations completed A-OK!
+    +/root/xfstests/ltp/fsx -f -q -l 262144 -o 65536 -S 191110531 -N 100000 fsx_std_mmap
+    +READ BAD DATA: offset = 0x12eb9, size = 0x69c0, fname = /vdb/fsx_std_mmap_flush
+    +OFFSET      GOOD    BAD     RANGE
+    +0x19000     0x15d0  0x0000  0x0
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/127.out /results/ext4/results-data_journal/generic/127.out.bad'  to see the entire diff)
+Ran: generic/127
+Failures: generic/127
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+[ 1355.722729] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 4096 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity,data=journal /dev/vdc /vdc
+
+[ 1356.661842] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[ 1356.920950] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+generic/127  427s ...  [11:46:06][ 1357.609336] run fstests generic/127 at 2026-11-28 11:46:06
+[ 1768.745758] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[ 1768.745761] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+ [11:52:57]- output mismatch (see /results/ext4/results-data_journal/generic/127.out.bad)
+    --- tests/generic/127.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-data_journal/generic/127.out.bad	2026-11-28 11:52:57.497480366 +0000
+    @@ -1,7 +1,50032 @@
+     QA output created by 127
+     All 100000 operations completed A-OK!
+    +/root/xfstests/ltp/fsx -f -q -l 262144 -o 65536 -S 191110531 -N 100000 fsx_std_mmap
+    +Mapped Read: non-zero data past EOF (0x20577) page offset 0x578 is 0x57a4
+    +LOG DUMP (56431 total operations):
+    +56432(112 mod 256): SKIPPED (no operation)
+    +56433(113 mod 256): WRITE    0x17614 thru 0x1ef30	(0x791d bytes)
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/127.out /results/ext4/results-data_journal/generic/127.out.bad'  to see the entire diff)
+Ran: generic/127
+Failures: generic/127
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-data_journal/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            7439         280        7279           0          31        7159
+Swap:              0           0           0
+END TEST: Ext4 4k block w/data=journal Sat Nov 28 11:52:58 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+CMDLINE:   --no-log --virtfs /tmp/ext4-triage/dj127/vm-head1/vtmp --kernel /tmp/ext4-triage/bzImage -r 7680 -c ext4/data_journal -C 5 generic/127
+CPUS:      2
+MEM:       7439.99
+
+ext4/data_journal: 5 tests, 3 failures, 1744 seconds
+  generic/127  Pass     425s
+  generic/127  Pass     427s
+  generic/127  Failed   299s
+  generic/127  Failed   182s
+  generic/127  Failed   411s
+Totals: 5 tests, 0 skipped, 3 failures, 0 errors, 1744s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/data_journal
+FSTESTSET: generic/127
+FSTESTOPT: count 5 fail_loop_count 0 aex
+Truncating test artifacts in /results to 31k
+[ 1771.465252] reboot: Power down
+[ 1771.469130] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 2 prio class 2
+[ 1771.473390] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+rm: cannot remove '/tmp/log.202611280623': No such file or directory
+[?7h

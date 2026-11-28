@@ -1,0 +1,28 @@
+===== static setquota, orig, forced race, uid depends on variant
+setquota is entering openat(/run/user/99999, 0x210000): removing the mount now
+mount removed while setquota was scanning: True
+setquota exit status: 0
+setquota stderr:
+setquota: Unable to get a filedescriptor from mountpoint: /run/credentials/telnet-getty@ttyS2.service: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+
+===== static setquota, patched, forced race, uid depends on variant
+setquota is entering openat(/run/user/99999, 0x210000): removing the mount now
+mount removed while setquota was scanning: True
+setquota exit status: 0
+setquota stderr:
+
+===== patched: an explicitly named mount point that does not exist is still an error
+setquota.patched: Cannot stat() given mountpoint /mnt/does-not-exist: No such file or directory
+Skipping...
+setquota.patched: No correct mountpoint specified.
+setquota.patched: Cannot initialize mountpoint scan.
+rc=2
+===== patched: normal operation
+rc=0
+#0        --      20       0       0              2     0     0       
+#12345    --       0       1       1              0     1     1       
+#34567    --       0       9       9              0     9     9       
+DONE

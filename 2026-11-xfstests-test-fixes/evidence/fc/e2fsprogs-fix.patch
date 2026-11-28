@@ -1,0 +1,208 @@
+diff --git a/e2fsck/journal.c b/e2fsck/journal.c
+index b906b201..87c35926 100644
+--- a/e2fsck/journal.c
++++ b/e2fsck/journal.c
+@@ -449,6 +449,20 @@ static void ext4_fc_replay_cleanup(e2fsck_t ctx)
+ 	memset(state, 0, sizeof(*state));
+ }
+ 
++/*
++ * Scan the fast commit area, like ext4_fc_replay_scan() in the kernel.
++ *
++ * A head tag with an unexpected tid, an unknown tag, or a tail that does not
++ * match ends the scan without an error.  The first is what the fast commit
++ * area looks like after the transaction which the fast commits belonged to
++ * has been committed to the regular journal: the fast commit blocks are not
++ * erased.  The others are what a fast commit that was only partially written
++ * before a crash looks like: its last blocks still hold zeroes, or a fast
++ * commit of an older transaction.  The tail is written last and fsync() does
++ * not return before the tail is on disk, so such a fast commit was never
++ * reported as durable and is simply dropped, like a transaction without a
++ * commit block.
++ */
+ static int ext4_fc_replay_scan(journal_t *j, struct buffer_head *bh,
+ 				int off, tid_t expected_tid)
+ {
+@@ -597,8 +611,7 @@ chksum_tag:
+ 			    le32_to_cpu(tail.fc_crc) == state->fc_crc) {
+ 				state->fc_replay_num_tags = state->fc_cur_tag;
+ 			} else {
+-				ret = state->fc_replay_num_tags ?
+-					JBD2_FC_REPLAY_STOP : -EFSBADCRC;
++				ret = JBD2_FC_REPLAY_STOP;
+ 			}
+ 			state->fc_crc = 0;
+ 			break;
+@@ -615,7 +628,7 @@ chksum_tag:
+ 				break;
+ 			}
+ 			if (le32_to_cpu(head.fc_tid) != expected_tid) {
+-				ret = -EINVAL;
++				ret = JBD2_FC_REPLAY_STOP;
+ 				break;
+ 			}
+ 			state->fc_cur_tag++;
+@@ -623,8 +636,7 @@ chksum_tag:
+ 					sizeof(tl) + tag_len);
+ 			break;
+ 		default:
+-			ret = state->fc_replay_num_tags ?
+-				JBD2_FC_REPLAY_STOP : -ECANCELED;
++			ret = JBD2_FC_REPLAY_STOP;
+ 		}
+ 		if (ret < 0 || ret == JBD2_FC_REPLAY_STOP)
+ 			break;
+@@ -1097,6 +1109,104 @@ static int ext4_fc_handle_del_range(e2fsck_t ctx, struct ext4_fc_tl *tl,
+ 		&ctx->fc_replay_state.fc_extent_list, &extent);
+ }
+ 
++/*
++ * The regular journal replay writes the journalled blocks straight to the
++ * device.  If one of them was the superblock or a group descriptor block
++ * (the kernel journals the superblock when it records s_last_mounted or
++ * updates the orphan list, for example), the copies which libext2fs read
++ * when the file system was opened are now stale.  Fast commit replay calls
++ * ext2fs_flush(), which would write the stale group descriptors back, and
++ * which only writes the superblock fields that differ from fs->orig_super;
++ * the result is a superblock that mixes the replayed fields with a checksum
++ * calculated over the stale copy.  So reread the primary superblock and the
++ * group descriptors before fast commit replay starts to use them.
++ */
++static errcode_t ext4_fc_reload_sb_and_gdt(ext2_filsys fs)
++{
++	struct ext2_super_block *sb;
++	blk64_t blk;
++	unsigned long i, first_meta_bg;
++	errcode_t retval;
++	char *buf, *dest;
++#ifdef WORDS_BIGENDIAN
++	dgrp_t group;
++#endif
++
++	/* Nothing to do if we are running off a backup superblock */
++	if (!fs->orig_super)
++		return 0;
++
++	retval = ext2fs_get_mem(fs->blocksize, &buf);
++	if (retval)
++		return retval;
++	retval = io_channel_read_blk64(fs->io, SUPERBLOCK_OFFSET / fs->blocksize,
++				       1, buf);
++	if (retval)
++		goto out;
++	sb = (struct ext2_super_block *)(buf +
++					 SUPERBLOCK_OFFSET % fs->blocksize);
++	if (!ext2fs_superblock_csum_verify(fs, sb)) {
++		retval = EXT2_ET_SB_CSUM_INVALID;
++		goto out;
++	}
++	memcpy(fs->orig_super, sb, SUPERBLOCK_SIZE);
++#ifdef WORDS_BIGENDIAN
++	ext2fs_swap_super(sb);
++#endif
++	/*
++	 * The in-memory layout of the ext2_filsys depends on the geometry of
++	 * the file system; we cannot cope with a replayed resize here.
++	 */
++	if (sb->s_magic != EXT2_SUPER_MAGIC ||
++	    ext2fs_blocks_count(sb) != ext2fs_blocks_count(fs->super) ||
++	    sb->s_inodes_count != fs->super->s_inodes_count ||
++	    sb->s_log_block_size != fs->super->s_log_block_size ||
++	    sb->s_blocks_per_group != fs->super->s_blocks_per_group ||
++	    sb->s_inodes_per_group != fs->super->s_inodes_per_group ||
++	    sb->s_first_meta_bg != fs->super->s_first_meta_bg ||
++	    EXT2_DESC_SIZE(sb) != EXT2_DESC_SIZE(fs->super) ||
++	    ext2fs_has_feature_meta_bg(sb) !=
++	    ext2fs_has_feature_meta_bg(fs->super)) {
++		retval = EXT2_ET_CORRUPT_SUPERBLOCK;
++		goto out;
++	}
++	memcpy(fs->super, sb, SUPERBLOCK_SIZE);
++
++	if (!fs->group_desc)
++		goto out;
++	dest = (char *) fs->group_desc;
++	if (ext2fs_has_feature_meta_bg(fs->super)) {
++		first_meta_bg = fs->super->s_first_meta_bg;
++		if (first_meta_bg > fs->desc_blocks)
++			first_meta_bg = fs->desc_blocks;
++	} else
++		first_meta_bg = fs->desc_blocks;
++	if (first_meta_bg) {
++		retval = io_channel_read_blk64(fs->io,
++				SUPERBLOCK_OFFSET / fs->blocksize + 1,
++				first_meta_bg, dest);
++		if (retval)
++			goto out;
++		dest += fs->blocksize * first_meta_bg;
++	}
++	for (i = first_meta_bg; i < fs->desc_blocks; i++) {
++		blk = ext2fs_descriptor_block_loc2(fs,
++				fs->super->s_first_data_block, i);
++		retval = io_channel_read_blk64(fs->io, blk, 1, dest);
++		if (retval)
++			goto out;
++		dest += fs->blocksize;
++	}
++#ifdef WORDS_BIGENDIAN
++	for (group = 0; group < fs->group_desc_count; group++)
++		ext2fs_swap_group_desc2(fs, ext2fs_group_desc(fs,
++						fs->group_desc, group));
++#endif
++out:
++	ext2fs_free_mem(&buf);
++	return retval;
++}
++
+ /*
+  * Main recovery path entry point. This function returns JBD2_FC_REPLAY_CONTINUE
+  * to indicate that it is expecting more fast commit blocks. It returns
+@@ -1127,6 +1237,12 @@ static int ext4_fc_replay(journal_t *journal, struct buffer_head *bh,
+ 	if (state->fc_current_pass != pass) {
+ 		/* Starting replay phase */
+ 		state->fc_current_pass = pass;
++		ret = errcode_to_errno(ext4_fc_reload_sb_and_gdt(ctx->fs));
++		if (ret) {
++			jbd_debug(1, "Error %d while rereading superblock\n",
++				  ret);
++			return ret;
++		}
+ 		/* We will reset checksums */
+ 		ctx->fs->flags |= EXT2_FLAG_IGNORE_CSUM_ERRORS;
+ 		ret = errcode_to_errno(ext2fs_read_bitmaps(ctx->fs));
+diff --git a/lib/ext2fs/extent.c b/lib/ext2fs/extent.c
+index 3628326c..8235c6d6 100644
+--- a/lib/ext2fs/extent.c
++++ b/lib/ext2fs/extent.c
+@@ -1857,8 +1857,8 @@ errcode_t ext2fs_count_blocks(ext2_filsys fs, ext2_ino_t ino,
+ 	if (errcode)
+ 		goto out;
+ 
+-	errcode = ext2fs_get_array(handle->max_depth, sizeof(blk64_t),
+-				   &intermediate_nodes);
++	errcode = ext2fs_get_arrayzero(handle->max_depth, sizeof(blk64_t),
++				       &intermediate_nodes);
+ 	if (errcode)
+ 		goto out;
+ 
+@@ -1866,12 +1866,18 @@ errcode_t ext2fs_count_blocks(ext2_filsys fs, ext2_ino_t ino,
+ 	while (!errcode) {
+ 		if (extent.e_flags & EXT2_EXTENT_FLAGS_LEAF) {
+ 			blkcount += extent.e_len;
++			/*
++			 * Count each tree block on the path to this leaf
++			 * once.  path[0] is the root in the inode, which is
++			 * not a block; the block of the node at level i + 1
++			 * is path[i + 1].blk.
++			 */
+ 			for (i = 0; i < handle->level; i++) {
+ 				if (intermediate_nodes[i] !=
+-					handle->path[i].end_blk) {
++					handle->path[i + 1].blk) {
+ 					blkcount++;
+ 					intermediate_nodes[i] =
+-						handle->path[i].end_blk;
++						handle->path[i + 1].blk;
+ 				}
+ 			}
+ 		}

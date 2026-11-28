@@ -1,0 +1,137 @@
+CMDLINE: ""
+KERNEL: kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: "ext4/64k"
+FSTESTSET: "generic/791"
+FSTESTEXC: ""
+FSTESTOPT: "aex"
+MNTOPTS: ""
+CPUS: "2"
+MEM: "1969.75"
+               total        used        free      shared  buff/cache   available
+Mem:            1969         229        1727           0         144        1740
+Swap:              0           0           0
+Warning: blocksize 65536 not usable on most systems.
+Warning: 65536-byte blocks too big for system (max 4096), forced to continue
+BEGIN TEST 64k (1 test): Ext4 64k block Sat Nov 28 11:07:17 UTC 2026
+DEVICE: /dev/vdd
+EXT_MKFS_OPTIONS: -b 65536
+EXT_MOUNT_OPTIONS: -o block_validity
+FSTYP         -- ext4
+PLATFORM      -- Linux/x86_64 kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026
+MKFS_OPTIONS  -- -F -q -b 65536 /dev/vdc
+MOUNT_OPTIONS -- -o acl,user_xattr -o block_validity /dev/vdc /vdc
+
+generic/791         [11:07:19] [11:07:25]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:07:25.475904334 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:07:26] [11:07:31]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:07:31.971655833 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:07:32] [11:07:38]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:07:38.471432853 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:07:39] [11:07:45]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:07:45.184944018 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791         [11:07:45] [11:07:51]- output mismatch (see /results/ext4/results-64k/generic/791.out.bad)
+    --- tests/generic/791.out	2026-09-29 04:10:19.000000000 +0000
+    +++ /results/ext4/results-64k/generic/791.out.bad	2026-11-28 11:07:51.792255428 +0000
+    @@ -6,7 +6,7 @@
+     Try directio write
+     pwrite: Input/output error
+     Try buffered write
+    -fsync: Input/output error
+    +pwrite: Input/output error
+     Fix device
+     Kill fsnotify
+    ...
+    (Run 'diff -u /root/xfstests/tests/generic/791.out /results/ext4/results-64k/generic/791.out.bad'  to see the entire diff)
+generic/791 aggregate results across 5 runs: fail=5 (100.0%)
+Ran: generic/791
+Failures: generic/791
+Failed 1 of 1 tests
+Xunit report: /results/ext4/results-64k/result.xml
+
+               total        used        free      shared  buff/cache   available
+Mem:            1969         208        1820           0          28        1760
+Swap:              0           0           0
+END TEST: Ext4 64k block Sat Nov 28 11:07:53 UTC 2026
+-------------------- Summary report
+KERNEL:    kernel	7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+CPUS:      2
+MEM:       1969.75
+
+ext4/64k: 1 tests, 1 failures, 33 seconds
+  generic/791  Failed   6s
+  generic/791  Failed   5s
+  generic/791  Failed   6s
+  generic/791  Failed   6s
+  generic/791  Failed   6s
+Totals: 5 tests, 0 skipped, 5 failures, 0 errors, 29s
+
+FSTESTVER: blktests	87eb7c2 (Fri, 25 Sep 2026 14:14:02 +0900)
+FSTESTVER: fio		fio-3.43 (Wed, 23 Sep 2026 07:40:43 -0600)
+FSTESTVER: fsverity	v1.7-1-g36660d7 (Mon, 27 Apr 2026 18:43:29 -0700)
+FSTESTVER: ima-evm-utils	v1.5 (Mon, 6 Mar 2023 07:40:07 -0500)
+FSTESTVER: libaio  	libaio-0.3.108-82-gb8eadc9 (Thu, 2 Jun 2022 13:33:11 +0200)
+FSTESTVER: ltp		20260529-373-g0596b09f2 (Fri, 25 Sep 2026 10:31:42 +0200)
+FSTESTVER: quota		v4.05-79-gb4a31bc (Sun, 12 Apr 2026 17:35:24 -0400)
+FSTESTVER: xfsprogs	v7.2.0 (Wed, 16 Sep 2026 13:11:37 +0200)
+FSTESTVER: xfstests	v2026.09.22-13-g2703f25c0 (Mon, 28 Sep 2026 22:27:37 -0400)
+FSTESTVER: xfstests-bld	gce-xfstests-202504292206-99-g4c64f3e8 (Tue, 29 Sep 2026 04:10:19 +0000)
+FSTESTVER: zz_build-distro	trixie
+FSTESTCFG: ext4/64k
+FSTESTSET: generic/791
+FSTESTOPT: aex
+Truncating test artifacts in /results to 31k

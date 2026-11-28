@@ -1,0 +1,98 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 86/86   #P:2
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+       trace1.sh-408     [000] ...1.    16.430804: tracing_mark_write: === truncate 6000
+          xfs_io-429     [000] .....    16.437175: ext4_journalled_invalidate_folio: dev 253,32 ino 16385 folio_index 1 offset 1904 length 2192
+          xfs_io-429     [000] .....    16.437177: jbd2_journal_invalidate_folio <-ext4_journalled_invalidate_folio
+          xfs_io-429     [000] .....    16.437180: ext4_truncate_enter: dev 253,32 ino 16385 blocks 16
+          xfs_io-429     [000] .....    16.437184: jbd2_handle_start: dev 253,32 tid 5 type 0 line_no 4849 requested_blocks 2
+          xfs_io-429     [000] .....    16.437184: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-429     [000] ...2.    16.437185: __jbd2_journal_file_buffer <-do_get_write_access
+          xfs_io-429     [000] .....    16.437188: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-429     [000] ...2.    16.437188: __jbd2_journal_file_buffer <-jbd2_journal_dirty_metadata
+          xfs_io-429     [000] ...2.    16.437188: __jbd2_journal_temp_unlink_buffer <-__jbd2_journal_file_buffer
+          xfs_io-429     [000] .....    16.437190: ext4_block_zero_eof: dev 253:32 ino 16385 zero EOF from 6000 length 2192 i_size 6000 i_disksize 6000 did_zero 1 zero_written 0
+          xfs_io-429     [000] .....    16.437190: jbd2_handle_start: dev 253,32 tid 5 type 5 line_no 5577 requested_blocks 32
+          xfs_io-429     [000] .....    16.437191: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-429     [000] ...2.    16.437192: __jbd2_journal_file_buffer <-do_get_write_access
+          xfs_io-429     [000] .....    16.437193: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-429     [000] ...2.    16.437193: __jbd2_journal_file_buffer <-jbd2_journal_dirty_metadata
+          xfs_io-429     [000] ...2.    16.437193: __jbd2_journal_temp_unlink_buffer <-__jbd2_journal_file_buffer
+          xfs_io-429     [000] .....    16.437196: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-429     [000] ...2.    16.437196: __jbd2_journal_file_buffer <-do_get_write_access
+          xfs_io-429     [000] .....    16.437198: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-429     [000] ...2.    16.437198: __jbd2_journal_file_buffer <-jbd2_journal_dirty_metadata
+          xfs_io-429     [000] ...2.    16.437199: __jbd2_journal_temp_unlink_buffer <-__jbd2_journal_file_buffer
+          xfs_io-429     [000] .....    16.437203: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-429     [000] .....    16.437203: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-429     [000] .....    16.437204: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-429     [000] .....    16.437204: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-429     [000] .....    16.437205: ext4_truncate_exit: dev 253,32 ino 16385 blocks 16
+          xfs_io-429     [000] .....    16.437206: jbd2_handle_start: dev 253,32 tid 5 type 1 line_no 7803 requested_blocks 3
+          xfs_io-429     [000] .....    16.437206: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-429     [000] .....    16.437206: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+       trace1.sh-408     [000] ...1.    16.441176: tracing_mark_write: === fcollapse 0 4096
+          xfs_io-430     [000] .....    16.443603: jbd2_handle_start: dev 253,32 tid 5 type 1 line_no 7803 requested_blocks 3
+          xfs_io-430     [000] .....    16.443607: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443610: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] .....    16.443612: ext4_collapse_range: dev 253,32 ino 16385 offset 0 len 4096
+          xfs_io-430     [000] .....    16.443614: ext4_writepages: dev 253,32 ino 16385 nr_to_write 9223372036854775807 pages_skipped 0 range_start 0 range_end 0 sync_mode 1 for_kupdate 0 range_cyclic 0 writeback_index 2
+          xfs_io-430     [000] .....    16.443614: ext4_fc_commit <-ext4_do_writepages
+          xfs_io-430     [000] .....    16.443615: jbd2_complete_transaction <-ext4_do_writepages
+          xfs_io-430     [000] .....    16.443617: jbd2_handle_start: dev 253,32 tid 5 type 2 line_no 2834 requested_blocks 2
+          xfs_io-430     [000] .....    16.443620: ext4_writepages_result: dev 253,32 ino 16385 ret 0 pages_written 0 pages_skipped 0 sync_mode 1 writeback_index 2
+          xfs_io-430     [000] .....    16.443620: ext4_writepages: dev 253,32 ino 16385 nr_to_write 9223372036854775807 pages_skipped 0 range_start 4096 range_end 9223372036854775807 sync_mode 1 for_kupdate 0 range_cyclic 0 writeback_index 2
+          xfs_io-430     [000] .....    16.443621: ext4_fc_commit <-ext4_do_writepages
+          xfs_io-430     [000] .....    16.443621: jbd2_complete_transaction <-ext4_do_writepages
+          xfs_io-430     [000] .....    16.443621: jbd2_handle_start: dev 253,32 tid 5 type 2 line_no 2834 requested_blocks 2
+          xfs_io-430     [000] .....    16.443623: ext4_bio_write_folio <-mpage_prepare_extent_to_map
+          xfs_io-430     [000] .....    16.443635: ext4_writepages_result: dev 253,32 ino 16385 ret 0 pages_written 1 pages_skipped 1 sync_mode 1 writeback_index 2
+          xfs_io-430     [000] .....    16.443639: ext4_journalled_invalidate_folio: dev 253,32 ino 16385 folio_index 0 offset 0 length 4096
+          xfs_io-430     [000] .....    16.443639: jbd2_journal_invalidate_folio <-ext4_journalled_invalidate_folio
+          xfs_io-430     [000] .....    16.443639: journal_unmap_buffer <-jbd2_journal_invalidate_folio
+          xfs_io-430     [000] .....    16.443641: ext4_journalled_invalidate_folio: dev 253,32 ino 16385 folio_index 1 offset 0 length 4096
+          xfs_io-430     [000] .....    16.443641: jbd2_journal_invalidate_folio <-ext4_journalled_invalidate_folio
+          xfs_io-430     [000] .....    16.443642: journal_unmap_buffer <-jbd2_journal_invalidate_folio
+          xfs_io-430     [000] ...3.    16.443642: __dispose_buffer <-journal_unmap_buffer
+          xfs_io-430     [000] ...3.    16.443642: __jbd2_journal_temp_unlink_buffer <-__dispose_buffer
+          xfs_io-430     [000] ...3.    16.443642: __jbd2_journal_file_buffer <-__dispose_buffer
+          xfs_io-430     [000] ...3.    16.443643: __jbd2_journal_temp_unlink_buffer <-__jbd2_journal_file_buffer
+          xfs_io-430     [000] .....    16.443801: jbd2_handle_start: dev 253,32 tid 5 type 5 line_no 5795 requested_blocks 31
+          xfs_io-430     [000] .....    16.443809: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443811: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] .....    16.443812: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443813: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] .....    16.443818: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] ...2.    16.443819: __jbd2_journal_file_buffer <-do_get_write_access
+          xfs_io-430     [000] .....    16.443820: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] ...2.    16.443820: __jbd2_journal_file_buffer <-do_get_write_access
+          xfs_io-430     [000] .....    16.443823: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] ...2.    16.443823: __jbd2_journal_file_buffer <-jbd2_journal_dirty_metadata
+          xfs_io-430     [000] ...2.    16.443824: __jbd2_journal_temp_unlink_buffer <-__jbd2_journal_file_buffer
+          xfs_io-430     [000] .....    16.443824: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] ...2.    16.443824: __jbd2_journal_file_buffer <-jbd2_journal_dirty_metadata
+          xfs_io-430     [000] ...2.    16.443824: __jbd2_journal_temp_unlink_buffer <-__jbd2_journal_file_buffer
+          xfs_io-430     [000] .....    16.443826: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443826: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] .....    16.443827: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443827: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] .....    16.443829: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443829: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+          xfs_io-430     [000] .....    16.443830: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+          xfs_io-430     [000] .....    16.443830: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata
+       trace1.sh-408     [000] ...1.    16.445060: tracing_mark_write: === read
+              od-432     [000] .....    16.446084: block_rq_issue: 253,0 RA 16384 () 440320 + 32 be,0,4 [trace1.sh]
+              od-432     [000] .....    16.448611: block_rq_issue: 253,0 RA 69632 () 440352 + 136 be,0,4 [od]
+              od-432     [000] .....    16.450763: block_rq_issue: 253,32 RA 4096 () 1048584 + 8 be,0,4 [od]
+              od-432     [000] .....    16.451297: jbd2_handle_start: dev 253,32 tid 5 type 1 line_no 7803 requested_blocks 3
+              od-432     [000] .....    16.451301: jbd2_journal_get_write_access <-__ext4_journal_get_write_access
+              od-432     [000] .....    16.451304: jbd2_journal_dirty_metadata <-__ext4_handle_dirty_metadata

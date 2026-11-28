@@ -1,0 +1,10 @@
+device-mapper: remove ioctl on error-test.791  failed: No such device or address
+Command failed.
+wrote 16384/16384 bytes at offset 0
+16 KiB, 4 ops; 0.0012 sec (12.652 MiB/sec and 3238.8664 ops/sec)
+   0: [0..7]:          11848..11855         8   0x0
+file_blksz:4096:fs_blksz:4096
+could not format a long enough extent on an empty fs??
+umount: /dev/vdc: not mounted.
+umount: /dev/vdd: not mounted.
+umount: /dev/vdc: not mounted.

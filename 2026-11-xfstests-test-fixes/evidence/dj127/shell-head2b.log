@@ -1,0 +1,45 @@
+spawn /tmp/ext4-triage/runvm.sh head2 /tmp/ext4-triage/bzImage -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run2.sh; poweroff -f
+[?2004l[   15.333144] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   15.333148] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
+[   15.640932] EXT4-fs (vdc): mounted filesystem 3e884f37-6522-4cbe-b2df-d51ee32578ed r/w with journalled data mode. Quota mode: none.
+[   16.512129] EXT4-fs (vdc): unmounting filesystem 3e884f37-6522-4cbe-b2df-d51ee32578ed.
+[   16.586095] EXT4-fs: The data=journal mount option is deprecated and support will be removed in January 2028
+[   16.827845] EXT4-fs (vdc): mounted filesystem 3b3ac68e-ee33-4018-a140-2ca97a6d9983 r/w with journalled data mode. Quota mode: none.
+[   72.115926] EXT4-fs (vdc): unmounting filesystem 3b3ac68e-ee33-4018-a140-2ca97a6d9983.
+Powering off.
+[   72.170931] ACPI: PM: Preparing to enter system sleep state S5
+[   72.175283] reboot: Power down
+[   72.180535] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   72.184948] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[   72.190349] Buffer I/O error on device vda, logical block 362073
+[   72.193255] Buffer I/O error on device vda, logical block 362074
+[   72.195904] Buffer I/O error on device vda, logical block 362075
+[   72.199164] Buffer I/O error on device vda, logical block 362076
+[   72.202139] Buffer I/O error on device vda, logical block 362077
+[   72.205050] Buffer I/O error on device vda, logical block 362078
+[   72.207845] Buffer I/O error on device vda, logical block 362079
+[   72.210568] Buffer I/O error on device vda, logical block 362080
+[   72.213343] Buffer I/O error on device vda, logical block 362081
+[   72.215965] Buffer I/O error on device vda, logical block 362082
+[   72.219043] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[   72.225128] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+[?7h

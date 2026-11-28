@@ -1,0 +1,69 @@
+spawn /tmp/ext4-triage/runvm.sh sh6 /tmp/ext4-triage/eof1k/bzImage.fix -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty #3 SMP PREEMPT_DYNAMIC Sat Nov 28 06:19:23 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   14.385750] EXT4-fs (vdc): mounted filesystem 772fabdc-2067-4f5d-b5c5-7e6db3629561 r/w with ordered data mode. Quota mode: none.
+[   38.780509] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #16385: block 1100: len 9: ext4_map_blocks returned 0
+[   38.780518] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -22)
+[   39.412174] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   44.412291] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   45.143697] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #16385: block 1028: len 9: ext4_map_blocks returned 0
+[   45.143706] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -22)
+[   49.413195] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   54.423907] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   59.423675] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   64.455874] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   69.455472] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   74.538736] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   79.543857] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   84.544209] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   85.006506] EXT4-fs warning (device vdc): ext4_convert_unwritten_extents:5272: inode #16385: block 1076: len 9: ext4_map_blocks returned 0
+[   85.006518] EXT4-fs (vdc): failed to convert unwritten extents to written extents -- potential data loss!  (inode 16385, error -22)
+[   89.542907] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   94.542198] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[   99.557470] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  104.557450] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  110.624520] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  115.804053] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  120.806050] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  125.804346] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  131.023414] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  136.021324] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  141.038762] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  143.052763] JBD2: Detected IO errors -5 while flushing file data on vdc-8
+[  143.061424] EXT4-fs (vdc): unmounting filesystem 772fabdc-2067-4f5d-b5c5-7e6db3629561.
+Powering off.
+[  143.119318] ACPI: PM: Preparing to enter system sleep state S5
+[  143.122363] reboot: Power down
+[  143.125590] I/O error, dev vda, sector 2896584 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  143.129582] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 362073)
+[  143.134559] Buffer I/O error on device vda, logical block 362073
+[  143.136900] Buffer I/O error on device vda, logical block 362074
+[  143.139323] Buffer I/O error on device vda, logical block 362075
+[  143.141488] Buffer I/O error on device vda, logical block 362076
+[  143.143843] Buffer I/O error on device vda, logical block 362077
+[  143.146303] Buffer I/O error on device vda, logical block 362078
+[  143.148817] Buffer I/O error on device vda, logical block 362079
+[  143.151250] Buffer I/O error on device vda, logical block 362080
+[  143.153632] Buffer I/O error on device vda, logical block 362081
+[  143.156197] Buffer I/O error on device vda, logical block 362082
+[  143.160656] I/O error, dev vda, sector 294912 op 0x1:(WRITE) flags 0x800 phys_seg 1 prio class 2
+[  143.164169] EXT4-fs warning (device vda): ext4_end_bio:366: I/O error 10 writing to inode 24598 starting block 36864)
+rm: cannot remove '/tmp/log.202611280645': No such file or directory
+[?7h

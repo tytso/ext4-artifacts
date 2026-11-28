@@ -1,0 +1,79 @@
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..beee8433490d 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -5222,11 +5222,13 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_convert_unwritten_extents_atomic);
+  * success or failure. The number of blocks converted is returned via
+  * @converted.
+  */
+-int ext4_convert_unwritten_extents(handle_t *handle, struct inode *inode,
+-				   loff_t offset, ssize_t len,
+-				   ext4_lblk_t *converted)
++static int __ext4_convert_unwritten_extents(handle_t *handle,
++					    struct inode *inode, loff_t offset,
++					    ssize_t len, ext4_lblk_t *converted,
++					    bool truncate_ok)
+ {
+ 	ext4_lblk_t max_blocks, conv_blocks = 0;
++	bool truncated = false;
+ 	int ret = 0, ret2 = 0, ret3 = 0;
+ 	struct ext4_map_blocks map;
+ 	unsigned int blkbits = inode->i_blkbits;
+@@ -5268,7 +5270,18 @@ int ext4_convert_unwritten_extents(handle_t *handle, struct inode *inode,
+ 		ret = ext4_map_blocks(handle, inode, &map,
+ 				      EXT4_GET_BLOCKS_IO_CONVERT_EXT |
+ 				      EXT4_EX_NOCACHE);
+-		if (ret <= 0) {
++		if (ret == 0 && truncate_ok) {
++			/*
++			 * Buffered writeback can find a hole here. If the file
++			 * is truncated after the flusher has allocated blocks
++			 * but before it submits the folios, the folios beyond
++			 * the new i_size are not written and not put under
++			 * writeback, so truncate does not wait for this
++			 * conversion and removes the blocks first. Nothing was
++			 * written there, so there is nothing to convert.
++			 */
++			truncated = true;
++		} else if (ret <= 0) {
+ 			ext4_warning(inode->i_sb,
+ 				     "inode #%llu: block %u: len %u: ext4_map_blocks returned %d",
+ 				     inode->i_ino, map.m_lblk, map.m_len, ret);
+@@ -5280,7 +5293,7 @@ int ext4_convert_unwritten_extents(handle_t *handle, struct inode *inode,
+ 
+ 		ret2 = ext4_mark_inode_dirty(handle, inode);
+ 		ret = ret < 0 ? ret : ret2;
+-		if (ret)
++		if (ret || truncated)
+ 			break;
+ 
+ 		map.m_lblk += map.m_len;
+@@ -5299,6 +5312,14 @@ int ext4_convert_unwritten_extents(handle_t *handle, struct inode *inode,
+ 
+ 	return ret;
+ }
++
++int ext4_convert_unwritten_extents(handle_t *handle, struct inode *inode,
++				   loff_t offset, ssize_t len,
++				   ext4_lblk_t *converted)
++{
++	return __ext4_convert_unwritten_extents(handle, inode, offset, len,
++						converted, false);
++}
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_convert_unwritten_extents);
+ 
+ int ext4_convert_unwritten_io_end_vec(handle_t *handle, ext4_io_end_t *io_end)
+@@ -5319,9 +5340,10 @@ int ext4_convert_unwritten_io_end_vec(handle_t *handle, ext4_io_end_t *io_end)
+ 	}
+ 
+ 	list_for_each_entry(io_end_vec, &io_end->list_vec, list) {
+-		ret = ext4_convert_unwritten_extents(handle, io_end->inode,
+-						     io_end_vec->offset,
+-						     io_end_vec->size, NULL);
++		ret = __ext4_convert_unwritten_extents(handle, io_end->inode,
++						       io_end_vec->offset,
++						       io_end_vec->size, NULL,
++						       true);
+ 		if (ret)
+ 			break;
+ 	}

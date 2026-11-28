@@ -1,0 +1,23 @@
+spawn /tmp/ext4-triage/runvm.sh k1 /tmp/ext4-triage/bzImage -r 7680 -o oops=panic panic=-1 shell
+Networking disabled.
+c[?7l[2J[0mSeaBIOS (version 1.17.0-debian-1.17.0-1)
+Booting from ROM..c[?7l[2J[!p]104[?7h[[0;1;31mFAILED[0m] Failed to start [0;1;39mnbd-server.service[0m - Network Block Device server.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 kvm-xfstests ttyS0
+
+kvm-xfstests login: root (automatic login)
+
+Linux kvm-xfstests 7.4.0-rc4-xfstests-00263-g3ccf65b9a77a #1 SMP PREEMPT_DYNAMIC Sat Nov 28 06:06:13 EST 2026 x86_64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+[?7h7[r[999;999H[6n
+/root/xfstests/bin/resize: Time out occurred
+[?2004hroot@kvm-xfstests:~# /vtmp/run.sh; poweroff -f
+[?2004l[   14.351510] EXT4-fs (vdc): mounted filesystem f932f4ea-c033-4c0c-af4f-4dc6e8b9c202 r/w with ordered data mode. Quota mode: none.
+[ 1242.244235] EXT4-fs (vdc): unmounting filesystem f932f4ea-c033-4c0c-af4f-4dc6e8b9c202.
+[ 1242.553049] EXT4-fs (vdc): mounted filesystem d25d4141-1b67-4af6-bbf3-cbccfe1066e1 r/w with ordered data mode. Quota mode: none.

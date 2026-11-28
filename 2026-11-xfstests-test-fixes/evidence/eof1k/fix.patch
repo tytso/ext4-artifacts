@@ -1,0 +1,63 @@
+diff --git a/mm/truncate.c b/mm/truncate.c
+index 9e9bf029635c..f34f0199b67e 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -874,6 +874,22 @@ void truncate_setsize(struct inode *inode, loff_t newsize)
+ }
+ EXPORT_SYMBOL(truncate_setsize);
+ 
++/* Return true if the bytes [@start, @end) of @folio are all zero. */
++static bool folio_range_is_zero(struct folio *folio, size_t start, size_t end)
++{
++	while (start < end) {
++		size_t len = min(end - start, PAGE_SIZE - offset_in_page(start));
++		char *kaddr = kmap_local_folio(folio, start);
++		bool zero = mem_is_zero(kaddr, len);
++
++		kunmap_local(kaddr);
++		if (!zero)
++			return false;
++		start += len;
++	}
++	return true;
++}
++
+ /**
+  * pagecache_isize_extended - update pagecache after extension of i_size
+  * @inode:	inode for which i_size was extended
+@@ -896,6 +912,7 @@ EXPORT_SYMBOL(truncate_setsize);
+ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+ {
+ 	int bsize = i_blocksize(inode);
++	unsigned int offset, end;
+ 	loff_t rounded_from;
+ 	struct folio *folio;
+ 
+@@ -923,14 +940,20 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+ 	 * The post-eof range of the folio must be zeroed before it is exposed
+ 	 * to the file. Writeback normally does this, but since i_size has been
+ 	 * increased we handle it here.
++	 *
++	 * This must not depend on the folio being dirty. The caller has
++	 * already increased i_size, so writeback of this folio that ran since
++	 * then sampled the new i_size: it did not zero the range, it left the
++	 * folio clean, and it wrote out whatever part of the range is mapped.
++	 * Redirty the folio in that case so that the zeroes reach the disk
++	 * as well.
+ 	 */
+-	if (folio_test_dirty(folio)) {
+-		unsigned int offset, end;
+-
+-		offset = from - folio_pos(folio);
+-		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
+-		folio_zero_segment(folio, offset, end);
+-	}
++	offset = from - folio_pos(folio);
++	end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
++	if (!folio_test_dirty(folio) && folio_test_uptodate(folio) &&
++	    !folio_range_is_zero(folio, offset, end))
++		folio_mark_dirty(folio);
++	folio_zero_segment(folio, offset, end);
+ 
+ 	folio_unlock(folio);
+ 	folio_put(folio);

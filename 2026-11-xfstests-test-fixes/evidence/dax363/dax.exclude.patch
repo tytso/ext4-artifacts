@@ -1,0 +1,17 @@
+--- a/test-appliance/files/root/fs/ext4/cfg/dax.exclude	2026-11-28 06:22:25.889398145 -0500
++++ b/test-appliance/files/root/fs/ext4/cfg/dax.exclude	2026-11-28 06:22:25.901770884 -0500
+@@ -1,3 +1,14 @@
+ // DAX and encryption don't mix since the page cache is now using DAX
+ // memory directly.
+ -g encrypt
++
++// generic/363 runs fsx with EOF pollution (-e 1): before an operation
++// that changes the file size it stores garbage beyond EOF in the EOF
++// page through a shared mapping, and it expects the bytes beyond the
++// new EOF to read back as zeros afterwards.  ext4's collapse range and
++// insert range rely on writeback of the EOF page to zero them, and with
++// DAX there is no page cache and no writeback, so the test fails within
++// the first few hundred operations with "Mapped Read: non-zero data
++// past EOF".  Drop this entry once ext4_collapse_range() and
++// ext4_insert_range() zero the tail of the EOF block for DAX inodes.
++generic/363

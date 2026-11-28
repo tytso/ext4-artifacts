@@ -1,0 +1,106 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a
+rotational: 0 0 0 0 
+using patched tests
+===== all configs, once
+BEGIN TEST 4k (2 tests): Ext4 4k block Sat Nov 28 11:25:41 UTC 2026
+generic/563         [11:25:44] [11:25:47] 3s
+generic/791         [11:25:47] [11:25:55] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 1k (2 tests): Ext4 1k block Sat Nov 28 11:26:03 UTC 2026
+generic/563         [11:26:08] [11:26:11] 3s
+generic/791         [11:26:12] [11:26:21] 9s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:26:27 UTC 2026
+generic/563         [11:26:29] [11:26:35] 6s
+generic/791         [11:26:35] [11:26:44] 9s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST encrypt (2 tests): Ext4 encryption Sat Nov 28 11:26:50 UTC 2026
+generic/563         [11:26:54] [11:26:58] 4s
+generic/791         [11:26:59] [11:27:00] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST nojournal (2 tests): Ext4 4k block w/ no journal Sat Nov 28 11:27:04 UTC 2026
+generic/563         [11:27:07] [11:27:09] 2s
+generic/791         [11:27:11] [11:27:17] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:27:23 UTC 2026
+generic/563         [11:27:26] [11:27:29] 3s
+generic/791         [11:27:30] [11:27:38] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST adv (2 tests): Ext4 advanced features (inline_data, fast_commit) Sat Nov 28 11:27:43 UTC 2026
+generic/563         [11:27:46] [11:27:49] 3s
+generic/791         [11:27:50] [11:27:57] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST dioread_nolock (2 tests): Ext4 native blocksize w/dioread_nolock Sat Nov 28 11:28:01 UTC 2026
+generic/563         [11:28:04] [11:28:07] 3s
+generic/791         [11:28:07] [11:28:15] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST data_journal (2 tests): Ext4 4k block w/data=journal Sat Nov 28 11:28:20 UTC 2026
+generic/563         [11:28:24] [11:28:27] 3s
+generic/791         [11:28:27] [11:28:29] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST bigalloc_4k (2 tests): Ext4 4k block w/bigalloc Sat Nov 28 11:28:36 UTC 2026
+generic/563         [11:28:40] [11:28:43] 3s
+generic/791         [11:28:44] [11:28:53] 9s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST bigalloc_1k (2 tests): Ext4 1k block w/bigalloc Sat Nov 28 11:29:01 UTC 2026
+generic/563         [11:29:06] [11:29:09] 3s
+generic/791         [11:29:10] [11:29:20] 10s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 1
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:29:32 UTC 2026
+generic/563  6s ...  [11:29:34] [11:29:37] 3s
+generic/791  9s ...  [11:29:38] [11:29:44] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:29:50 UTC 2026
+generic/563  3s ...  [11:29:53] [11:29:57] 4s
+generic/791  8s ...  [11:29:57] [11:30:04] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 2
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:30:10 UTC 2026
+generic/563  3s ...  [11:30:12] [11:30:17] 5s
+generic/791  6s ...  [11:30:18] [11:30:24] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:30:30 UTC 2026
+generic/563  4s ...  [11:30:34] [11:30:38] 4s
+generic/791  7s ...  [11:30:39] [11:30:47] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 3
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:30:53 UTC 2026
+generic/563  5s ...  [11:30:56] [11:31:01] 5s
+generic/791  6s ...  [11:31:02] [11:31:09] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:31:16 UTC 2026
+generic/563  4s ...  [11:31:19] [11:31:21] 2s
+generic/791  8s ...  [11:31:22] [11:31:29] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 4
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:31:34 UTC 2026
+generic/563  5s ...  [11:31:37] [11:31:40] 3s
+generic/791  7s ...  [11:31:41] [11:31:47] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:31:53 UTC 2026
+generic/563  2s ...  [11:31:57] [11:32:00] 3s
+generic/791  7s ...  [11:32:01] [11:32:08] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+DONE

@@ -1,0 +1,76 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a
+===== reproducer from the kernel patch description
+EXTENTS:
+(0):1481, (1-3):1536-1538
+===== unpatched tests: xfs/4k xfs/1k xfs/realtime btrfs/4k ext2/default f2fs/default
+BEGIN TEST 4k (2 tests): XFS 4k block Sat Nov 28 11:38:56 UTC 2026
+generic/563         [11:38:59] [11:39:02] 3s
+generic/791         [11:39:03] [11:39:09] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 1k (2 tests): XFS 1k block Sat Nov 28 11:39:16 UTC 2026
+generic/563         [11:39:20] [11:39:23] 3s
+generic/791         [11:39:24] [11:39:31] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST realtime (2 tests): XFS realtime Sat Nov 28 11:39:39 UTC 2026
+generic/563         [11:39:43] [11:39:46] 3s
+generic/791         [11:39:47] [11:39:55] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 4k (2 tests): btrfs 4k block (with scratch dev pool) Sat Nov 28 11:40:01 UTC 2026
+generic/563         [11:40:03] [11:40:06] 3s
+generic/791         [11:40:07] [11:40:08] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST default (2 tests): ext2 Sat Nov 28 11:40:23 UTC 2026
+generic/563         [11:40:24] [11:40:27]- output mismatch (see /results/ext2/results-default/generic/563.out.bad)
+generic/563         [11:40:27] [11:40:30]- output mismatch (see /results/ext2/results-default/generic/563.out.bad)
+generic/563         [11:40:31] [11:40:34]- output mismatch (see /results/ext2/results-default/generic/563.out.bad)
+generic/563         [11:40:34] [11:40:37]- output mismatch (see /results/ext2/results-default/generic/563.out.bad)
+generic/563         [11:40:38] [11:40:41]- output mismatch (see /results/ext2/results-default/generic/563.out.bad)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791         [11:40:42] [11:40:43] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Failures: generic/563
+BEGIN TEST default (2 tests): f2fs Sat Nov 28 11:40:46 UTC 2026
+generic/563         [11:40:48] [11:40:50] 2s
+generic/791         [11:40:51] [11:40:57] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== patched tests: xfs/4k xfs/1k xfs/realtime btrfs/4k ext2/default f2fs/default
+BEGIN TEST 4k (2 tests): XFS 4k block Sat Nov 28 11:41:10 UTC 2026
+generic/563  3s ...  [11:41:15] [11:41:18] 3s
+generic/791  6s ...  [11:41:19] [11:41:27] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 1k (2 tests): XFS 1k block Sat Nov 28 11:41:36 UTC 2026
+generic/563  3s ...  [11:41:40] [11:41:42] 2s
+generic/791  7s ...  [11:41:43] [11:41:50] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST realtime (2 tests): XFS realtime Sat Nov 28 11:41:57 UTC 2026
+generic/563  3s ...  [11:42:01] [11:42:03] 2s
+generic/791  8s ...  [11:42:04] [11:42:12] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 4k (2 tests): btrfs 4k block (with scratch dev pool) Sat Nov 28 11:42:16 UTC 2026
+generic/563  3s ...  [11:42:17] [11:42:19] 2s
+generic/791         [11:42:20] [11:42:20] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST default (2 tests): ext2 Sat Nov 28 11:42:34 UTC 2026
+generic/563         [11:42:35] [11:42:38] 3s
+generic/791         [11:42:38] [11:42:39] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST default (2 tests): f2fs Sat Nov 28 11:42:42 UTC 2026
+generic/563  2s ...  [11:42:44] [11:42:46] 2s
+generic/791  6s ...  [11:42:47] [11:42:52] 5s
+Ran: generic/563 generic/791
+Passed all 2 tests
+DONE

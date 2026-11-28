@@ -1,0 +1,11 @@
+setquota is entering openat(/run/user/99999, 0x210000): removing the mount now
+mount removed while setquota was scanning: True
+setquota exit status: 0
+setquota stderr:
+setquota: Unable to get a filedescriptor from mountpoint: /run/credentials/telnet-getty@ttyS3.service: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+setquota: Unable to get a filedescriptor from mountpoint: /run/user/99999: No such file or directory
+
+== did the limit still get set on the intended fs?
+DONE

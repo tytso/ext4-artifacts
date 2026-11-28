@@ -1,0 +1,208 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty
+nproc=2
+vdc rotational=1
+
+===== ext3 plain: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 17242-32767
+mb_max_linear_groups=4 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         137936..137967      32 0x1001
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        137952..137959       8 0x1001
+BLOCKS:
+(0-3):17242-17245
+TOTAL: 4
+
+--- trace
+          xfs_io-427     [001] .....    15.508839: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 0 goal 22528
+          xfs_io-427     [001] ...1.    15.509976: ext4_mb_new_group_pa: ino 12 pstart 17242 len 512 lstart 17242
+          xfs_io-427     [001] .....    15.510134: ext4_mballoc_alloc: inode 12 orig 0/22528/1@0 goal 0/22528/512@0 result 0/17242/512@0 blks 4 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 346 broken 1024
+          xfs_io-427     [001] .....    15.510135: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17242 lblk 0 goal 22528
+          xfs_io-427     [001] .....    15.510163: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 1 goal 17242
+          xfs_io-427     [001] .....    15.510169: ext4_mballoc_prealloc: inode 12 orig 0/17242/1@1 result 0/17243/1@1
+          xfs_io-427     [001] .....    15.510170: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17243 lblk 1 goal 17242
+          xfs_io-427     [001] .....    15.510175: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 2 goal 17243
+          xfs_io-427     [001] .....    15.510177: ext4_mballoc_prealloc: inode 12 orig 0/17243/1@2 result 0/17244/1@2
+          xfs_io-427     [001] .....    15.510177: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17244 lblk 2 goal 17243
+          xfs_io-427     [001] .....    15.510181: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 3 goal 17244
+          xfs_io-427     [001] .....    15.510182: ext4_mballoc_prealloc: inode 12 orig 0/17244/1@3 result 0/17245/1@3
+          xfs_io-427     [001] .....    15.510183: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17245 lblk 3 goal 17244
+
+===== ext3conv plain: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 1481-32767
+mb_max_linear_groups=4 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         532480..532511      32   0x1
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        532496..532503       8   0x1
+EXTENTS:
+(0-3):66560-66563
+--- trace
+          xfs_io-456     [000] .....    16.721938: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 0 goal 16384
+          xfs_io-456     [000] ...1.    16.722202: ext4_mb_new_group_pa: ino 13 pstart 66560 len 512 lstart 66560
+          xfs_io-456     [000] .....    16.722925: ext4_mballoc_alloc: inode 13 orig 0/16384/1@0 goal 0/16384/512@0 result 2/1024/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-456     [000] .....    16.722926: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 66560 lblk 0 goal 16384
+          xfs_io-456     [000] .....    16.722950: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 1 goal 66561
+          xfs_io-456     [000] .....    16.722955: ext4_mballoc_prealloc: inode 13 orig 2/1025/1@1 result 2/1025/1@1
+          xfs_io-456     [000] .....    16.722955: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 66561 lblk 1 goal 66561
+          xfs_io-456     [000] .....    16.722964: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 2 goal 66562
+          xfs_io-456     [000] .....    16.722965: ext4_mballoc_prealloc: inode 13 orig 2/1026/1@2 result 2/1026/1@2
+          xfs_io-456     [000] .....    16.722966: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 66562 lblk 2 goal 66562
+          xfs_io-456     [000] .....    16.722970: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 3 goal 66563
+          xfs_io-456     [000] .....    16.722972: ext4_mballoc_prealloc: inode 13 orig 2/1027/1@3 result 2/1027/1@3
+          xfs_io-456     [000] .....    16.722973: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 66563 lblk 3 goal 66563
+
+===== ext3conv, mb_max_linear_groups=0 (as on a non-rotational device): mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [echo 0 > /sys/fs/ext4/vdc/mb_max_linear_groups] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 1481-32767
+mb_max_linear_groups=0 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         11848..11879        32   0x1
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        11864..11871         8   0x1
+EXTENTS:
+(0-3):1481-1484
+--- trace
+          xfs_io-485     [000] .....    17.742860: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 0 goal 10240
+          xfs_io-485     [000] ...1.    17.743530: ext4_mb_new_group_pa: ino 13 pstart 1481 len 512 lstart 1481
+          xfs_io-485     [000] .....    17.743751: ext4_mballoc_alloc: inode 13 orig 0/10240/1@0 goal 0/10240/512@0 result 0/1481/512@0 blks 6 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 457 broken 512
+          xfs_io-485     [000] .....    17.743752: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1481 lblk 0 goal 10240
+          xfs_io-485     [000] .....    17.743774: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 1 goal 1482
+          xfs_io-485     [000] .....    17.743778: ext4_mballoc_prealloc: inode 13 orig 0/1482/1@1 result 0/1482/1@1
+          xfs_io-485     [000] .....    17.743778: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1482 lblk 1 goal 1482
+          xfs_io-485     [000] .....    17.743784: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 2 goal 1483
+          xfs_io-485     [000] .....    17.743786: ext4_mballoc_prealloc: inode 13 orig 0/1483/1@2 result 0/1483/1@2
+          xfs_io-485     [000] .....    17.743786: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1483 lblk 2 goal 1483
+          xfs_io-485     [000] .....    17.743790: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 3 goal 1484
+          xfs_io-485     [000] .....    17.743792: ext4_mballoc_prealloc: inode 13 orig 0/1484/1@3 result 0/1484/1@3
+          xfs_io-485     [000] .....    17.743792: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1484 lblk 3 goal 1484
+
+===== ext3, all buddies initialised first (read mb_groups): mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity,nodelalloc] pre [cat /proc/fs/ext4/vdc/mb_groups > /dev/null] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 17242-32767
+mb_max_linear_groups=4 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         139264..139295      32 0x1001
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        139280..139287       8 0x1001
+BLOCKS:
+(0-3):17408-17411
+TOTAL: 4
+
+--- trace
+          xfs_io-515     [000] .....    18.266167: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 0 goal 6144
+          xfs_io-515     [000] ...1.    18.266182: ext4_mb_new_group_pa: ino 12 pstart 17408 len 512 lstart 17408
+          xfs_io-515     [000] .....    18.266190: ext4_mballoc_alloc: inode 12 orig 0/6144/1@0 goal 0/6144/512@0 result 0/17408/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 512 broken 1024
+          xfs_io-515     [000] .....    18.266191: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17408 lblk 0 goal 6144
+          xfs_io-515     [000] .....    18.266203: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 1 goal 17408
+          xfs_io-515     [000] .....    18.266205: ext4_mballoc_prealloc: inode 12 orig 0/17408/1@1 result 0/17409/1@1
+          xfs_io-515     [000] .....    18.266205: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17409 lblk 1 goal 17408
+          xfs_io-515     [000] .....    18.266210: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 2 goal 17409
+          xfs_io-515     [000] .....    18.266212: ext4_mballoc_prealloc: inode 12 orig 0/17409/1@2 result 0/17410/1@2
+          xfs_io-515     [000] .....    18.266212: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17410 lblk 2 goal 17409
+          xfs_io-515     [000] .....    18.266216: ext4_request_blocks: ino 12 flags HINT_DATA len 1 lblk 3 goal 17410
+          xfs_io-515     [000] .....    18.266218: ext4_mballoc_prealloc: inode 12 orig 0/17410/1@3 result 0/17411/1@3
+          xfs_io-515     [000] .....    18.266218: ext4_allocate_blocks: ino 12 flags HINT_DATA len 1 block 17411 lblk 3 goal 17410
+
+===== ext3conv, linear=0, all buddies initialised first: mkfs [-O ^flex_bg] mount [block_validity,nodelalloc] pre [echo 0 > /sys/fs/ext4/vdc/mb_max_linear_groups; cat /proc/fs/ext4/vdc/mb_groups > /dev/null] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 1481-32767
+mb_max_linear_groups=0 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         12288..12319        32   0x1
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        12304..12311         8   0x1
+EXTENTS:
+(0-3):1536-1539
+--- trace
+          xfs_io-545     [000] .....    19.128151: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 0 goal 2048
+          xfs_io-545     [000] ...1.    19.128163: ext4_mb_new_group_pa: ino 13 pstart 1536 len 512 lstart 1536
+          xfs_io-545     [000] .....    19.128170: ext4_mballoc_alloc: inode 13 orig 0/2048/1@0 goal 0/2048/512@0 result 0/1536/512@0 blks 1 grps 1 cr CR_POWER2_ALIGNED flags HINT_DATA|HINT_GRP_ALLOC tail 0 broken 0
+          xfs_io-545     [000] .....    19.128171: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1536 lblk 0 goal 2048
+          xfs_io-545     [000] .....    19.128181: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 1 goal 1537
+          xfs_io-545     [000] .....    19.128183: ext4_mballoc_prealloc: inode 13 orig 0/1537/1@1 result 0/1537/1@1
+          xfs_io-545     [000] .....    19.128183: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1537 lblk 1 goal 1537
+          xfs_io-545     [000] .....    19.128188: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 2 goal 1538
+          xfs_io-545     [000] .....    19.128189: ext4_mballoc_prealloc: inode 13 orig 0/1538/1@2 result 0/1538/1@2
+          xfs_io-545     [000] .....    19.128189: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1538 lblk 2 goal 1538
+          xfs_io-545     [000] .....    19.128193: ext4_request_blocks: ino 13 flags HINT_DATA len 1 lblk 3 goal 1539
+          xfs_io-545     [000] .....    19.128195: ext4_mballoc_prealloc: inode 13 orig 0/1539/1@3 result 0/1539/1@3
+          xfs_io-545     [000] .....    19.128195: ext4_allocate_blocks: ino 13 flags HINT_DATA len 1 block 1539 lblk 3 goal 1539
+
+===== ext3 features, delalloc: mkfs [-O ^extents,^flex_bg,^uninit_bg,^64bit,^metadata_csum,^huge_file,^dir_nlink,^extra_isize,^orphan_file] mount [block_validity] pre [] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 17242-32767
+mb_max_linear_groups=4 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         137936..137967      32 0x1001
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        137952..137959       8 0x1001
+BLOCKS:
+(0-3):17242-17245
+TOTAL: 4
+
+--- trace
+          xfs_io-575     [000] .....    19.769310: ext4_request_blocks: ino 12 flags HINT_DATA|DELALLOC_RESV|USE_RESV len 4 lblk 0 goal 0
+          xfs_io-575     [000] ...1.    19.770431: ext4_mb_new_group_pa: ino 12 pstart 17242 len 512 lstart 17242
+          xfs_io-575     [000] .....    19.770609: ext4_mballoc_alloc: inode 12 orig 0/0/4@0 goal 0/0/512@0 result 0/17242/512@0 blks 4 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC|DELALLOC_RESV|USE_RESV tail 346 broken 1024
+          xfs_io-575     [000] .....    19.770610: ext4_allocate_blocks: ino 12 flags HINT_DATA|DELALLOC_RESV|USE_RESV len 4 block 17242 lblk 0 goal 0
+
+===== ext3conv features, delalloc, linear=0: mkfs [-O ^flex_bg] mount [block_validity] pre [echo 0 > /sys/fs/ext4/vdc/mb_max_linear_groups] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 1481-32767
+mb_max_linear_groups=0 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         11848..11879        32   0x1
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        11864..11871         8   0x1
+EXTENTS:
+(0-3):1481-1484
+--- trace
+          xfs_io-604     [000] .....    20.358097: ext4_request_blocks: ino 13 flags HINT_DATA|DELALLOC_RESV|USE_RESV len 4 lblk 0 goal 0
+          xfs_io-604     [000] ...1.    20.358994: ext4_mb_new_group_pa: ino 13 pstart 1481 len 512 lstart 1481
+          xfs_io-604     [000] .....    20.359138: ext4_mballoc_alloc: inode 13 orig 0/0/4@0 goal 0/0/512@0 result 0/1481/512@0 blks 6 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC|DELALLOC_RESV|USE_RESV tail 457 broken 512
+          xfs_io-604     [000] .....    20.359139: ext4_allocate_blocks: ino 13 flags HINT_DATA|DELALLOC_RESV|USE_RESV len 4 block 1481 lblk 0 goal 0
+
+===== 4k default (flex_bg) + nodelalloc, linear=0: mkfs [] mount [block_validity,nodelalloc] pre [echo 0 > /sys/fs/ext4/vdc/mb_max_linear_groups] cmd: xfs_io -f -c pwrite -S 0x58 0 16384 -c fsync /mnt/x791/a
+group 0 free blocks per dumpe2fs:   Free blocks: 9191-32767
+mb_max_linear_groups=0 mb_group_prealloc=512
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [0..31]:         267272..267303      32   0x1
+ranged fiemap of the third block:
+/mnt/x791/a:
+ EXT: FILE-OFFSET      BLOCK-RANGE      TOTAL FLAGS
+   0: [16..23]:        267288..267295       8   0x1
+EXTENTS:
+(0-3):33409-33412
+--- trace
+          xfs_io-633     [000] .....    20.982169: ext4_request_blocks: ino 16385 flags HINT_DATA len 1 lblk 0 goal 51200
+          xfs_io-633     [000] ...1.    20.982839: ext4_mb_new_group_pa: ino 16385 pstart 33409 len 512 lstart 33409
+          xfs_io-633     [000] .....    20.982904: ext4_mballoc_alloc: inode 16385 orig 1/18432/1@0 goal 1/18432/512@0 result 1/641/512@0 blks 6 grps 1 cr CR_GOAL_LEN_SLOW flags HINT_DATA|HINT_GRP_ALLOC tail 129 broken 1024
+          xfs_io-633     [000] .....    20.982908: ext4_allocate_blocks: ino 16385 flags HINT_DATA len 1 block 33409 lblk 0 goal 51200
+          xfs_io-633     [000] .....    20.982932: ext4_request_blocks: ino 16385 flags HINT_DATA len 1 lblk 1 goal 33410
+          xfs_io-633     [000] .....    20.982935: ext4_mballoc_prealloc: inode 16385 orig 1/642/1@1 result 1/642/1@1
+          xfs_io-633     [000] .....    20.982935: ext4_allocate_blocks: ino 16385 flags HINT_DATA len 1 block 33410 lblk 1 goal 33410
+          xfs_io-633     [000] .....    20.982941: ext4_request_blocks: ino 16385 flags HINT_DATA len 1 lblk 2 goal 33411
+          xfs_io-633     [000] .....    20.982943: ext4_mballoc_prealloc: inode 16385 orig 1/643/1@2 result 1/643/1@2
+          xfs_io-633     [000] .....    20.982943: ext4_allocate_blocks: ino 16385 flags HINT_DATA len 1 block 33411 lblk 2 goal 33411
+          xfs_io-633     [000] .....    20.982950: ext4_request_blocks: ino 16385 flags HINT_DATA len 1 lblk 3 goal 33412
+          xfs_io-633     [000] .....    20.982951: ext4_mballoc_prealloc: inode 16385 orig 1/644/1@3 result 1/644/1@3
+          xfs_io-633     [000] .....    20.982952: ext4_allocate_blocks: ino 16385 flags HINT_DATA len 1 block 33412 lblk 3 goal 33412
+DONE

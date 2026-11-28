@@ -1,0 +1,35 @@
+diff --git a/mm/truncate.c b/mm/truncate.c
+index 9e9bf029635c..a0a7b4e5a22a 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -896,6 +896,7 @@ EXPORT_SYMBOL(truncate_setsize);
+ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+ {
+ 	int bsize = i_blocksize(inode);
++	unsigned int offset, end;
+ 	loff_t rounded_from;
+ 	struct folio *folio;
+ 
+@@ -923,14 +924,15 @@ void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
+ 	 * The post-eof range of the folio must be zeroed before it is exposed
+ 	 * to the file. Writeback normally does this, but since i_size has been
+ 	 * increased we handle it here.
++	 *
++	 * This must not depend on the folio being dirty. The caller has
++	 * already increased i_size, so writeback of this folio that ran since
++	 * then sampled the new i_size and did not zero anything, yet it left
++	 * the folio clean.
+ 	 */
+-	if (folio_test_dirty(folio)) {
+-		unsigned int offset, end;
+-
+-		offset = from - folio_pos(folio);
+-		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
+-		folio_zero_segment(folio, offset, end);
+-	}
++	offset = from - folio_pos(folio);
++	end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
++	folio_zero_segment(folio, offset, end);
+ 
+ 	folio_unlock(folio);
+ 	folio_put(folio);

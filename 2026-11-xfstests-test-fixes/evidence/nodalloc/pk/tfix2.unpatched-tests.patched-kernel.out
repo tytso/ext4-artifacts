@@ -1,0 +1,131 @@
+7.4.0-rc4-xfstests-00263-g3ccf65b9a77a-dirty
+rotational: 0 0 0 0 
+using unpatched tests
+===== all configs, once
+BEGIN TEST 4k (2 tests): Ext4 4k block Sat Nov 28 11:37:01 UTC 2026
+generic/563  3s ...  [11:37:03] [11:37:05] 2s
+generic/791  8s ...  [11:37:06] [11:37:13] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST 1k (2 tests): Ext4 1k block Sat Nov 28 11:37:20 UTC 2026
+generic/563  3s ...  [11:37:23] [11:37:26] 3s
+generic/791  9s ...  [11:37:27] [11:37:36] 9s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:37:40 UTC 2026
+generic/563  3s ...  [11:37:42] [11:37:46]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:37:47] [11:37:51]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:37:52] [11:37:56]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:37:57] [11:38:02]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:38:03] [11:38:07]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791  6s ...  [11:38:08] [11:38:15] 7s
+Ran: generic/563 generic/791
+Failures: generic/563
+BEGIN TEST encrypt (2 tests): Ext4 encryption Sat Nov 28 11:38:22 UTC 2026
+generic/563  4s ...  [11:38:25] [11:38:28] 3s
+generic/791         [11:38:29] [11:38:31] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST nojournal (2 tests): Ext4 4k block w/ no journal Sat Nov 28 11:38:35 UTC 2026
+generic/563  2s ...  [11:38:37] [11:38:39] 2s
+generic/791  6s ...  [11:38:40] [11:38:45] 5s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:38:50 UTC 2026
+generic/563  3s ...  [11:38:53] [11:38:55] 2s
+generic/791  7s ...  [11:38:56] [11:39:03] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST adv (2 tests): Ext4 advanced features (inline_data, fast_commit) Sat Nov 28 11:39:07 UTC 2026
+generic/563  3s ...  [11:39:10] [11:39:13] 3s
+generic/791  7s ...  [11:39:14] [11:39:21] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST dioread_nolock (2 tests): Ext4 native blocksize w/dioread_nolock Sat Nov 28 11:39:26 UTC 2026
+generic/563  3s ...  [11:39:28] [11:39:31] 3s
+generic/791  8s ...  [11:39:31] [11:39:38] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST data_journal (2 tests): Ext4 4k block w/data=journal Sat Nov 28 11:39:44 UTC 2026
+generic/563  3s ...  [11:39:46] [11:39:49] 3s
+generic/791         [11:39:49] [11:39:50] [not run]
+Ran: generic/563 generic/791
+Not run: generic/791
+Passed all 2 tests
+BEGIN TEST bigalloc_4k (2 tests): Ext4 4k block w/bigalloc Sat Nov 28 11:39:57 UTC 2026
+generic/563  3s ...  [11:40:01] [11:40:04] 3s
+generic/791  9s ...  [11:40:05] [11:40:14] 9s
+Ran: generic/563 generic/791
+Passed all 2 tests
+BEGIN TEST bigalloc_1k (2 tests): Ext4 1k block w/bigalloc Sat Nov 28 11:40:20 UTC 2026
+generic/563  3s ...  [11:40:23] [11:40:26] 3s
+generic/791  10s ...  [11:40:26] [11:40:34] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 1
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:40:46 UTC 2026
+generic/563  3s ...  [11:40:48] [11:40:52]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:40:53] [11:40:56]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:40:57] [11:41:00]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:41:01] [11:41:05]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:41:06] [11:41:10]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791  7s ...  [11:41:11] [11:41:17] 6s
+Ran: generic/563 generic/791
+Failures: generic/563
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:41:23 UTC 2026
+generic/563  2s ...  [11:41:26] [11:41:31] 5s
+generic/791  7s ...  [11:41:32] [11:41:40] 8s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 2
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:41:44 UTC 2026
+generic/563  3s ...  [11:41:47] [11:41:50]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:41:51] [11:41:53]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:41:54] [11:41:57]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:41:58] [11:42:01]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:42:02] [11:42:05]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791  6s ...  [11:42:05] [11:42:11] 6s
+Ran: generic/563 generic/791
+Failures: generic/563
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:42:16 UTC 2026
+generic/563  5s ...  [11:42:18] [11:42:21] 3s
+generic/791  8s ...  [11:42:21] [11:42:28] 7s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 3
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:42:32 UTC 2026
+generic/563  3s ...  [11:42:34] [11:42:37]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:42:37] [11:42:40]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:42:41] [11:42:44]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:42:44] [11:42:47]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:42:48] [11:42:50]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791  6s ...  [11:42:51] [11:42:57] 6s
+Ran: generic/563 generic/791
+Failures: generic/563
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:43:01 UTC 2026
+generic/563  3s ...  [11:43:04] [11:43:06] 2s
+generic/791  7s ...  [11:43:07] [11:43:13] 6s
+Ran: generic/563 generic/791
+Passed all 2 tests
+===== ext3 + ext3conv, extra run 4
+BEGIN TEST ext3 (2 tests): Ext4 4k block emulating ext3 Sat Nov 28 11:43:18 UTC 2026
+generic/563  3s ...  [11:43:20] [11:43:23]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:43:24] [11:43:26]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:43:27] [11:43:30]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:43:30] [11:43:33]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563  3s ...  [11:43:33] [11:43:36]- output mismatch (see /results/ext4/results-ext3/generic/563.out.bad)
+generic/563 aggregate results across 5 runs: fail=5 (100.0%)
+generic/791  6s ...  [11:43:37] [11:43:43] 6s
+Ran: generic/563 generic/791
+Failures: generic/563
+BEGIN TEST ext3conv (2 tests): Ext4 4k block w/nodelalloc and no flex_bg Sat Nov 28 11:43:48 UTC 2026
+generic/563  2s ...  [11:43:50] [11:43:53] 3s
+generic/791  6s ...  [11:43:55] [11:44:06] 11s
+Ran: generic/563 generic/791
+Passed all 2 tests
+DONE
