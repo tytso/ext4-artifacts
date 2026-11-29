@@ -1,13 +1,15 @@
 # e2fsprogs: evaluation of the open GitHub issues
 
-Evaluated against https://github.com/tytso/e2fsprogs/issues on 2026-11-22, updated on 2026-11-26 after closing 14 already-fixed issues, and updated on 2026-11-27 after `maint` (`cf354a9d`) was published to GitHub (and merged through `f3c16ef2` into `master`/`next` at `76b5934a`) and the 2 newly fixed issues (#219, #259) plus 8 superseded pull requests (#141, #142, #270, #274, #283, #287, #289, #301) were closed: **70 open issues** remain (down from 86 originally, 72 after 2026-11-26; plus **37 open pull requests**, down from 45, read only where they bear on an issue or overlap `maint` commits). No changes were made to the e2fsprogs repository.
+Evaluated against https://github.com/tytso/e2fsprogs/issues on 2026-11-22, updated on 2026-11-26 after closing 14 already-fixed issues, and updated on 2026-11-27 after `maint` (`cf354a9d`) was published to GitHub (and merged through `f3c16ef2` into `master`/`next` at `76b5934a`) and the 2 newly fixed issues (#219, #259) plus 8 superseded pull requests (#141, #142, #270, #274, #283, #287, #289, #301) were closed: **70 open issues** remain (down from 86 originally, 72 after 2026-11-26; plus **37 open pull requests**, down from 45, read only where they bear on an issue or overlap `maint` commits). Updated again on 2026-11-28 after 10 commits fixing #108 and #145 (`82dccd23..b340e153`) were published to `github/maint`. Those two issues are **fixed on `github/maint` but still open on GitHub** and not yet merged into `master`, so the open counts are unchanged (70 issues, 37 pull requests, checked on 2026-11-28).
+
+Up to 2026-11-27 this report was a read-only evaluation. The 2026-11-28 update is different: it records fixes that were written and committed to `maint`, and the follow-up work those fixes deferred (see [Deferred follow-up work](#deferred-follow-up-work-from-the-108--145-fixes)).
 
 ## How to read this report
 
 **Two published branches were checked, because `maint` and `master` still diverge.**
-- **`maint` (`cf354a9d`, published to `github/maint` and `origin/maint`):** carries **78 commits** beyond the previous `origin/maint` (`10884526`) — all 61 commits that were previously on `pu` (`10884526..2080baa6`) plus **17 new commits** (`2080baa6..cf354a9d`: `libsupport/compat.c` for macOS deprecation warnings and a `badblocks` I/O refactor, `-S` seed option, scalable in-memory simulator `tst_badblocks_sim` with 21 `b_*` regression tests, and bug-fix series).
+- **`maint` (`b340e153`, published to `github/maint`; `origin/maint` is still at `cf354a9d`):** carries **88 commits** beyond the previous `origin/maint` (`10884526`) — all 61 commits that were previously on `pu` (`10884526..2080baa6`), plus **17 commits** published on 2026-11-27 (`2080baa6..cf354a9d`: `libsupport/compat.c` for macOS deprecation warnings and a `badblocks` I/O refactor, `-S` seed option, scalable in-memory simulator `tst_badblocks_sim` with 21 `b_*` regression tests, and bug-fix series), plus **10 commits** published on 2026-11-28 (`cf354a9d..b340e153`: the #108 and #145 extent-tree fixes in `e2fsck` pass 1, three related libext2fs/debugfs fixes, and a `debugfs` 32-bit parsing fix).
 - **`master` == `next` (`76b5934a`, published to `github/master` and `github/next`, matching `origin/master` and `origin/next`):** merged `maint` at `f3c16ef2` (`Merge branch 'maint' into next`). It therefore includes all 61 former-`pu` commits and the first 15 of the 17 new `maint` commits, plus the 97 `master`-only commits (the fuse2fs rework, `fuse4fs/`, libsupport cache code, a few libext2fs changes).
-- **Remaining divergence:** merge base between `github/maint` (`cf354a9d`) and `github/master` (`76b5934a`) is now `f3c16ef2`. Only 2 commits on `github/maint` are not yet in `github/master`: `aeb114fb` (`libsupport: fix -Werror build failures in compat_daemon()`) and `cf354a9d` (`badblocks: report out-of-range numeric arguments consistently on 32-bit`). On GitHub, `github/pu` (`66fe42db`) points to an older v1.46.3-era orphan-file branch. Where nothing is said below, `maint` and `master` have identical code.
+- **Remaining divergence:** merge base between `github/maint` (`b340e153`) and `github/master` (`76b5934a`) is still `f3c16ef2`. **12 commits** on `github/maint` are not yet in `github/master`: `aeb114fb` (`libsupport: fix -Werror build failures in compat_daemon()`), `cf354a9d` (`badblocks: report out-of-range numeric arguments consistently on 32-bit`), and the 10 commits of 2026-11-28 (`82dccd23..b340e153`). So the #108 and #145 fixes are in `maint` only. On GitHub, `github/pu` (`66fe42db`) points to an older v1.46.3-era orphan-file branch. Where nothing is said below, `maint` and `master` have identical code.
 
 **Verification levels** used in the entries:
 
@@ -19,7 +21,7 @@ Evaluated against https://github.com/tytso/e2fsprogs/issues on 2026-11-22, updat
 | **History** | Settled from git history (the fixing commit's diff was read) |
 | **Unverified** | Could not be checked here; the entry says what would settle it |
 
-Every commit hash below was confirmed with `git`, including which of a release tag, `github/master` (`76b5934a`) and `github/maint` (`cf354a9d`) contain it. "First release" is the earliest `vX.Y.Z` tag containing the commit.
+Every commit hash below was confirmed with `git`, including which of a release tag, `github/master` (`76b5934a`) and `github/maint` (`b340e153`) contain it. "First release" is the earliest `vX.Y.Z` tag containing the commit.
 
 **What could not be done here:** nothing that needs root, a mount, a real block device, Windows/macOS/Cygwin/musl/BSD/Android toolchains, or the network beyond the GitHub issue text (so attachments, gists, lore links and off-site patches referenced from issues were not read). fuse2fs was not mounted and e4defrag was not run. The local builds lack libarchive, so tar-input behaviour was exercised with the distribution's mke2fs 1.47.4, whose `create_inode_libarchive.c` is byte-identical to HEAD.
 
@@ -27,10 +29,12 @@ Every commit hash below was confirmed with `git`, including which of a release t
 
 | | Count | Issues |
 |---|---|---|
-| **High** | 4 | #145, #108, #295, #282 |
+| **Fixed on `github/maint`, still open on GitHub** | 2 | #145, #108 (both were High) |
+| **High** | 2 | #295, #282 |
 | **Medium** | 14 | #111, #292, #98, #117, #174, #139, #302, #37, #242, #255, #97, #199, #134, #299 |
 | **Low** | 52 | everything else still open |
 
+- **Fixed on 2026-11-28 (2 issues — on `github/maint` only, not yet closed):** #145 and #108, by `82dccd23..788af8d5`. To finish: merge `maint` into `master`/`next`, then close both issues. Three pieces of follow-up work were deferred; see [Deferred follow-up work](#deferred-follow-up-work-from-the-108--145-fixes).
 - **Closed on 2026-11-27 (2 issues, 8 PRs — fixed/superseded on `github/maint` and `github/master`):** issues #219, #259 and PRs #141, #142, #270, #274, #283, #287, #289, #301 (verified closed on GitHub; archived in [Closed since initial triage](#closed-since-initial-triage) below).
 - **Closed on 2026-11-26 (14 issues — already fixed in released versions):** #56, #81, #85, #89, #92, #96, #120, #158, #173, #178, #235, #240, #254, #264 (verified closed on GitHub; archived in [Closed since initial triage](#closed-since-initial-triage) below).
 - **Already supported, only undocumented (1):** #130.
@@ -41,10 +45,15 @@ Every commit hash below was confirmed with `git`, including which of a release t
 
 | # | Problem | Verified | Why High |
 |---|---|---|---|
-| #145 | `e2fsck` reports a valid file with preallocation past EOF and an extent tree of depth ≥ 2 as corrupt; `-y` deletes the file, `-p` fails the check | Re-run, `maint` and `master` | e2fsck destroys data on a consistent file system; boot-time `-p` check fails |
-| #108 | When `e2fsck` empties a non-root extent node it then fails with "No 'up' extent" and clears the whole inode | Re-run (same reproducer) | Turns a repairable (or, with #145, non-existent) problem into loss of the whole file |
 | #295 | Inline-data symlink with an external xattr block: `e2fsck -fy` frees the in-use xattr block; `resize2fs -M` then aborts part-way and leaves damage | Re-run, `maint` and `master` | Two tools each damage a consistent file system |
 | #282 | Inline-data size taken from the `system.data` xattr is never bounded; consumers assume it fits in a block (heap overflow in `e2fsck` pass 2 and in libext2fs) | Read (not executed) | Memory corruption in e2fsck/libext2fs from a crafted image, on every branch |
+
+### Fixed on `github/maint`, awaiting merge and close
+
+| # | Problem | Fixing commits (all `maint` only) | Left to do |
+|---|---|---|---|
+| #145 | `e2fsck` reported a valid file with preallocation past EOF and an extent tree of depth ≥ 2 as corrupt; `-y` deleted the file, `-p` failed the check | `c50f3052`, with `fea3a52e` and `923a9df5` tightening the same check | Merge to `master`; close. Still present on `master` |
+| #108 | When `e2fsck` emptied a non-root extent node it failed with "No 'up' extent" and cleared the whole inode | `82dccd23`, with `81d1aaee` (bad-checksum case), `0877f3a5` (libext2fs) and `24f1e5a8` (tests) | Merge to `master`; close. Still present on `master` |
 
 ### Medium priority
 
@@ -81,28 +90,30 @@ Each entry gives: priority, verification level, finding, assessment of any propo
 
 ### A. e2fsck correctness and memory safety
 
-#### #145 — fsck breaks preallocated files — **High**
-- **Status:** valid, not fixed on `maint` or `master`. **Re-run.**
-- **Finding:** a file with `i_size` larger than one block, unwritten blocks preallocated past EOF, and an extent tree of depth ≥ 2 is reported as "end of extent exceeds allowed value". Cause: libext2fs synthesizes the length of the last index entry in each node from `i_size` (`lib/ext2fs/extent.c`, `end_blk`), `scan_extent_node()` passes that down as the child's bound, and the past-EOF exemption added by `085757fc` (v1.42.9) only applies to leaf extents carrying the uninit flag. Index entries never carry it.
-- **My re-run:** on a clean image holding 400 one-block unwritten extents (depth 2), changing only `i_size` to 3072 gives five such errors; `e2fsck -fp` stops with UNEXPECTED INCONSISTENCY; `e2fsck -fy` ends by clearing the inode and removing the directory entry. The same layout at depth 1 stays clean. Identical on `master`.
-- **Caveat:** the images were built with `debugfs`/libext2fs, not written by a kernel. The layout is what `fallocate(FALLOC_FL_KEEP_SIZE)` produces, but a loop-mounted kernel test would close that gap. The evaluator's estimate that about 170 GiB of contiguous preallocation is needed on 4k blocks (about 11 GiB on 1k) is a calculation, not a measurement.
-- **Proposed fix:** the reporter's patch is in a gist that was not readable here; by their description it changes the library's `end_blk` computation and is incomplete for sparse files. Changing the library value would alter `ext2fs_extent_get()` output for index entries (visible in `debugfs ex` and many expect files), so I would not take that route.
-- **Design:**
-  - Fix in `e2fsck/pass1.c:scan_extent_node()` only. Make the bound passed to a child structural: next sibling's start − 1 for a non-last index entry, the node's own bound for the last one (0 = unbounded at the root).
-  - Do not apply `PR_1_EXTENT_END_OUT_OF_BOUNDS` to a last index entry, whose length is synthetic.
-  - This changes behaviour for initialized extents past EOF on the right-hand edge (they fall through to the `i_size` check, as at depth 0 today). Run all `f_extent_*`, `f_uninit_ext_past_eof*`, verity tests and `j_fc_extent_overflow`.
-  - Tests: `tests/f_prealloc_deep_tree/` built with `mke2fs` + `debugfs set_bmap --uninit` (expect a clean fsck), plus a variant with data inside EOF.
-  - Land together with #108.
+#### #145 — fsck breaks preallocated files — **fixed on `github/maint`** (was High)
+- **Status:** fixed on `github/maint` by `c50f3052` (2026-11-28). Not in `master`. Still open on GitHub. **Re-run:** the new tests fail on `cf354a9d` and pass with the fix.
+- **Finding (unchanged):** a file with `i_size` larger than one block, unwritten blocks preallocated past EOF, and an extent tree of depth ≥ 2 was reported as "end of extent exceeds allowed value". Cause: libext2fs synthesizes the length of the last index entry in each node from `i_size` (`lib/ext2fs/extent.c`, `end_blk`), `scan_extent_node()` passed that down as the child's bound, and the past-EOF exemption added by `085757fc` (v1.42.9) only applied to leaf extents carrying the uninit flag. Index entries never carry it.
+- **Fix, as committed** (all in `e2fsck/pass1.c:scan_extent_node()`; no library ABI change, as the design sketch proposed):
+  - `c50f3052` — the bound passed to a child is now structural: the next index entry's start − 1, or the node's own bound for the last entry (0 = no bound at the root). A next entry that does not start after the current one is ignored. The `eof_block` parameter and the uninit/verity past-EOF exemption are gone. Test `f_extent_past_eof` (three files).
+  - `fea3a52e` — an index entry is checked against its bound by its own start only, and a child's bound is never wider than its parent's. Before this, a corrupt index entry caused the valid entry before it to be cleared. Tests `f_extent_prealloc_deep` (five files, including a 340-extent depth-2 tree) and `f_extent_index_bounds`.
+  - `923a9df5` — a leaf extent whose last block is 0xffffffff or beyond is cleared, matching the kernel's `ext4_valid_extent()`. Before this, e2fsck "fixed" `i_size` for such an extent on every run. Test `f_extent_lblk_overflow`.
+- **Behaviour changes to note in the release notes:**
+  - Written (initialized) extents past `i_size` in a leaf on the right-hand edge of the tree are no longer cleared. e2fsck offers to fix `i_size` instead, as it already did for depth-0 trees and block-mapped files.
+  - Extents ending at logical block 0xffffffff, which earlier versions left in place, are now cleared.
+- **Checked:** with the fix, `e2fsck -fp` on a valid depth-2 preallocated file no longer stops with UNEXPECTED INCONSISTENCY. I did not confirm that it exits 0 on a fully consistent image; my hand-built image had other count differences.
+- **Caveat (unchanged):** the test images are built with `debugfs`/libext2fs, not written by a kernel. A loop-mounted `fallocate -n` test would close that gap.
+- **Left to do:** merge to `master`/`next`; close the issue; the deferred items F2 and F3 in [Deferred follow-up work](#deferred-follow-up-work-from-the-108--145-fixes).
 
-#### #108 — e2fsck: Error in deleting parent extent — **High**
-- **Status:** valid, not fixed on `maint` or `master`. **Re-run** (same reproducer as #145, and a second one by the evaluator with initialized extents).
-- **Finding:** when `scan_extent_node()` deletes every entry in a non-root node, `ext2fs_extent_delete()` also removes the empty node and its parent entry and leaves the handle one level up. The recursive caller then does `EXT2_EXTENT_UP` again, gets `EXT2_ET_EXTENT_NO_UP`, and `check_blocks_extents()` raises `PR_1_EXTENT_ITERATE_FAILURE`, whose fix is to clear the inode. Undamaged leaves are lost with it.
-- **Proposed fix:** none; the report's diagnosis is accurate.
-- **Design:**
-  - In `scan_extent_node()`, after the recursive call returns, call `ext2fs_extent_get_info()`; if the handle is already at the caller's level the child was removed, so skip the `UP`, skip `mark_block_used()` and the block count for that node, and resume as the existing delete path does. If the level is lower still, return so the next caller up repeats the check.
-  - No library ABI change. Alternative: `EXT2_EXTENT_DELETE_KEEP_EMPTY` and remove the node explicitly from the parent invocation.
-  - Also worth fixing: in `ext2fs_extent_delete()` the return value of the recursive delete is overwritten by the following `ext2fs_write_inode()`.
-  - Test: `tests/f_extent_leaf_emptied/` (programmatic image), with a depth-2 variant.
+#### #108 — e2fsck: Error in deleting parent extent — **fixed on `github/maint`** (was High)
+- **Status:** fixed on `github/maint` by `82dccd23` (2026-11-28). Not in `master`. Still open on GitHub. **Re-run:** the new tests fail on `cf354a9d` and pass with the fix.
+- **Finding (unchanged):** when `scan_extent_node()` deleted every entry in a non-root node, `ext2fs_extent_delete()` also removed the empty node and its parent entry and left the handle one level up. The recursive caller then did `EXT2_EXTENT_UP` again, got `EXT2_ET_EXTENT_NO_UP`, and `check_blocks_extents()` raised `PR_1_EXTENT_ITERATE_FAILURE`, whose fix is to clear the inode. Undamaged leaves were lost with it.
+- **Fix, as committed:**
+  - `82dccd23` — after the recursive call returns, `scan_extent_node()` checks the handle's level. If the child node is gone it skips the `UP` and the block accounting and resumes from the current entry; if its own node is gone too, it returns. Test `f_extent_empty_node` (four files).
+  - `81d1aaee` — the same check right after an entry is deleted. Before this, a released node with a bad checksum that emptied the root still got "checksum does not match … Fix?", failed with "No current node", and the inode was cleared. Test `f_extent_csum_empty_node` (`metadata_csum`).
+  - `0877f3a5` — `ext2fs_extent_delete()` now returns the error from its recursive call (the item the design sketch called "also worth fixing") and uses `ext2fs_iblk_sub_blocks()` for `i_blocks`. Unit test: four scenarios in `tst_extents_cmds`.
+  - `24f1e5a8` — test `f_extent_leaf_emptied` (six files, depth-2 cascades; checks which blocks survive).
+- **Expected-output change:** `tests/j_fc_extent_overflow/expect` grew by about 1,750 lines in `82dccd23`. e2fsck now gets further through that test's corrupt extent tree before it clears the inode, as it did before. The end state and the clean second pass are unchanged.
+- **Left to do:** merge to `master`/`next`; close the issue; the deferred items F1 and F2 in [Deferred follow-up work](#deferred-follow-up-work-from-the-108--145-fixes).
 
 #### #295 — Inline symlink with external xattr causes fsck bitmap errors and resize2fs failure — **High**
 - **Status:** valid, not fixed on `maint` or `master`. **Re-run** on both builds with the reporter's exact exit codes (0 / 4 / 1 / 0 / 1 / 12; the control without `inline_data` is all 0).
@@ -251,7 +262,7 @@ Each entry gives: priority, verification level, finding, assessment of any propo
 
 ### D. badblocks
 
-`github/maint` (`cf354a9d`) now carries a 15-commit `badblocks` series (`f2192d6f`..`ebc3ff15`, plus `cf354a9d`), of which the first 14 commits (through `ebc3ff15`) are also merged into `github/master` (`76b5934a`). The series factors device I/O behind `struct bb_dev_ops` (`f2192d6f`), adds `-S <seed>` reproducible random seeding (`14646a5e`), adds a scalable in-memory device simulator (`tst_badblocks_sim`, `d7827229`) with **21 deterministic `tests/b_*` regression tests** (`6a39edc1` and follow-up commits), and fixes a suite of `badblocks` bugs — including a heap buffer overflow in `test_nd()` after a short read (`42a73b63`), the `#219` write-mode corruption bug (`b2caa055` + `9c99ce5e`), `-i` known-bad skipping and batch recovery (`44850e62`, `bf7996b9`, `bb75f4e9`, `26ff7213`), 32-bit wraparound near `2^32 - 1` (`13889d17`), and consistent `num_blocks` across phases (`ebc3ff15`). Only `cf354a9d` (consistent 32-bit out-of-range error reporting in `parse_uint()`) is `maint`-only so far. `e2fsck/badblocks.c` and `misc/mke2fs.c:test_disk()` were not touched; they still prepend `/sbin` to `PATH`.
+`github/maint` carries a 15-commit `badblocks` series (`f2192d6f`..`ebc3ff15`, plus `cf354a9d`), of which the first 14 commits (through `ebc3ff15`) are also merged into `github/master` (`76b5934a`). The series factors device I/O behind `struct bb_dev_ops` (`f2192d6f`), adds `-S <seed>` reproducible random seeding (`14646a5e`), adds a scalable in-memory device simulator (`tst_badblocks_sim`, `d7827229`) with **21 deterministic `tests/b_*` regression tests** (`6a39edc1` and follow-up commits), and fixes a suite of `badblocks` bugs — including a heap buffer overflow in `test_nd()` after a short read (`42a73b63`), the `#219` write-mode corruption bug (`b2caa055` + `9c99ce5e`), `-i` known-bad skipping and batch recovery (`44850e62`, `bf7996b9`, `bb75f4e9`, `26ff7213`), 32-bit wraparound near `2^32 - 1` (`13889d17`), and consistent `num_blocks` across phases (`ebc3ff15`). Of this series, only `cf354a9d` (consistent 32-bit out-of-range error reporting in `parse_uint()`) is `maint`-only so far. `e2fsck/badblocks.c` and `misc/mke2fs.c:test_disk()` were not touched; they still prepend `/sbin` to `PATH`.
 
 #### #111 — Badblocks fails on really large disks, can take e2fsck down as well — **Medium**
 - **Status:** partially valid, still open. The 32-bit block limit (> 2^32 blocks) is deliberate and has a workaround (`-b 4096`). The "e2fsck hangs" claim was not reproduced; an 8 TB scan is most likely just slow. Note: `13889d17` (in `maint` and `master`, test `b_large_offset`) fixed 32-bit block-number wraparound infinite loops *near* `2^32 - 1`, and `cf354a9d` (`maint` only) made `>= 2^32` numeric errors consistent on 32-bit platforms, but the core 32-bit limit and `e2fsck -c`/`mke2fs -c` defects below are unchanged.
@@ -438,9 +449,44 @@ These came up while checking the issues above. None has its own issue; several d
 | `debugfs ea_set -f` silently truncates its input to one block | `debugfs/xattrs.c:302-305` | Observed by one evaluator | Low |
 | Several test scripts use `exit 0` although they are sourced (`m_assume_storage_prezeroed`, `f_detect_junk`, `m_roottar`, `m_rootgnutar`, `m_rootpaxtar`, `u_direct_io`) | `tests/*/script` | Read | Low |
 | `./configure --enable-maintainer-mode && make -C po all` fails with a gettext infrastructure mismatch on `maint` | `po/Makefile.in.in` | Reproduced | Low; normal builds unaffected |
+| `ext2fs_extent_goto2()` at an interior level fails with "Extent not found" when the last index entry on the right-hand edge starts at the block containing EOF (it uses the `i_size`-derived length, which is then 0). Hits `debugfs split` on the root of a zero-length file, and `e2fsck` through `ext2fs_extent_fix_parents()`, which then clears the inode | `lib/ext2fs/extent.c` | Reproduced with `tst_extents` on `maint`; a fix was prototyped and is held | Medium — deferred item F2 below |
+| With that fixed, `e2fsck -fy` needs two runs on the corrupt extent tree in `j_fc_extent_overflow` case 1: the first run leaves `i_blocks` and the block bitmap wrong | `e2fsck/pass1.c` | Reproduced with the prototype; cause not investigated | Medium — deferred item F1 below; blocks F2 |
+| libext2fs derives the length of right-hand-edge index entries from `i_size`, so `ext2fs_extent_get()` reports made-up lengths for them. The `debugfs` extent commands such as `root`, and the `len` in `e2fsck` messages about index entries, still print them | `lib/ext2fs/extent.c:ext2fs_extent_open2()` | Read; a one-line change was prototyped and is held | Low — deferred item F3 below |
+
+**Resolved on `github/maint` on 2026-11-28 (not yet in `github/master`):** all found while fixing #108 and #145.
+- `ext2fs_extent_delete()` discarded the error from its recursive call and subtracted from the 32-bit `i_blocks` field directly, which wrapped when `i_blocks` was too small, did not borrow from `l_i_blocks_hi`, and used the wrong unit with `EXT4_HUGE_FILE_FL` — fixed by `0877f3a5` (four `tst_extents` scenarios; adds a `fail_write` command to `tst_libext2fs`).
+- `extent_node_split()` added the new node's block to `i_blocks` only after repositioning the handle, so a failed reposition left `i_blocks` one block short — fixed by `4d271684` (`tst_extents`). The split itself still reports "Extent not found" in that case until F2 is done; the unit test's expected output records that error.
+- `debugfs dump_extents` printed made-up ranges such as `20 - 4294967297` for index entries on the right-hand edge of the tree — fixed by `788af8d5` (test `d_dump_extents_prealloc`; expected output of `d_fallocate`, `d_fallocate_bigalloc`, `d_punch`, `d_punch_bigalloc` and `f_convert_bmap_and_extent` updated).
+- `debugfs/set_fields.c` tested `HAVE_STRTOULL` before including `config.h`, so `set_inode_field`/`set_super_value` parsed numbers with `strtoul()` and rejected values ≥ 2^32 on 32-bit builds — fixed by `b340e153` (`tst_set_fields`). **History**: I read the diff but did not run it. It was found because the `0877f3a5` unit test (`set_inode_field <21> blocks 4294967296`) failed the `gcc -m32` CI job on `788af8d5`; CI passes on `b340e153`.
+- The e2fsck corner cases fixed alongside (`81d1aaee`, `fea3a52e`, `923a9df5`) are listed under #108 and #145.
 
 **Resolved on `github/maint` and `github/master` since 2026-11-26:**
 - `badblocks -w` (`misc/badblocks.c:test_rw()`): corruption missed after a short read — fixed by `b2caa055` (`b_rw_mixed_faults`); false corruption reports with `-t random` or 3-byte patterns after any I/O error — fixed by `9c99ce5e` (`b_rw_random_err`). The same `maint` series also fixed a heap buffer overflow in `test_nd()` after short reads (`42a73b63`), 32-bit block-number wraparound near `2^32 - 1` (`13889d17`), block 0 end-of-list handling (`bf7996b9`), batch-size recovery after known-bad clamping (`44850e62`), and `test_nd()` multi-pattern state (`26ff7213`).
+
+## Deferred follow-up work from the #108 / #145 fixes
+
+These were deliberately left out of the 2026-11-28 commits. Do them in this order; F2 and F3 both depend on F1.
+
+**F1. Find out why one `e2fsck -fy` run leaves the file system inconsistent** (blocks F2 and F3)
+- **Where it shows:** `tests/j_fc_extent_overflow` case 1. Inode 12 has `i_size` 0 and an extent tree that references the same blocks many times. Today e2fsck clears it, because `ext2fs_extent_fix_parents()` fails with "Extent not found" (the F2 bug).
+- **With the F2 fix applied:** e2fsck keeps the inode. The first run sets `i_blocks` to 176 and marks blocks 1300–1383 in use; the next run reports `i_blocks is 168, should be 2` and frees 1300–1382; the third run is clean.
+- **Not known:** why the first run's block count and block map include blocks the file no longer owns when that run ends. Not investigated.
+- **To do:** reproduce on that image and on a small hand-built tree that references one leaf twice; trace where `pb->num_blocks` and the block map are updated against where extents are later deleted; fix in e2fsck with a test where one `-fy` run leaves the file system clean.
+
+**F2. Fix `ext2fs_extent_goto2()` for index entries on the right-hand edge** (after F1)
+- **Bug:** see the first new row in the table above.
+- **Fix, prototyped and held:** treat an index entry on the right-hand edge (it and all its ancestors are the last entries in their nodes) as covering everything from its start on. With it, `debugfs split` works in this corner and `tst_extents_exp` is otherwise unchanged.
+- **Why held:** it changes `j_fc_extent_overflow` to the two-run behaviour in F1.
+- **Until then:** `debugfs split` on the root index node of a zero-length file still fails, and e2fsck still clears the inode when `ext2fs_extent_fix_parents()` hits this bug, as it does in `j_fc_extent_overflow`.
+
+**F3. Stop deriving the last index entry's length from `i_size` in libext2fs** (after F1; needs a check of library users)
+- **Change, prototyped and held:** set the root's end to `EXT_MAX_EXTENT_LBLK` in `ext2fs_extent_open2()`. It makes F2 unnecessary if it lands first.
+- **Why held:** it changes the `e_len` that the exported `ext2fs_extent_get()` returns for those index entries. In-tree, only `e2fsck/pass1.c`, the debugfs printing code and `ext2fs_extent_goto2()` use that length, and after `fea3a52e` and `788af8d5` only printed output depends on it. Out-of-tree users of libext2fs have not been checked.
+- **Measured on the prototype:** `tst_extents_exp` changes by 76 lines, and `j_fc_extent_overflow` changes the same way as with F2.
+
+**Also still open after these fixes** (seen in a differential fuzz run of the two candidate fix series, not investigated):
+- A single bad index key can still cost the whole file when `ext2fs_extent_fix_parents()` fails after an extent is cleared. F2 removes one cause, not all.
+- One `e2fsck -fy` run did not converge on about 3 to 6% of mutated images; they were clean by the third run. F1 is one instance.
 
 ## Open pull requests read in the course of this work
 
@@ -483,7 +529,7 @@ These came up while checking the issues above. None has its own issue; several d
 
 ### Closed on 2026-11-27 (2 issues, 8 PRs — fixed/superseded on `github/maint` and `github/master`)
 
-All 2 issues and 8 PRs below were closed on 2026-11-27 (verified against GitHub). Every cited commit is in both `github/master` (`76b5934a`) and `github/maint` (`cf354a9d`) and will ship in the next release after v1.47.4.
+All 2 issues and 8 PRs below were closed on 2026-11-27 (verified against GitHub). Every cited commit is in both `github/master` (`76b5934a`) and `github/maint` (`b340e153`) and will ship in the next release after v1.47.4.
 
 #### Issues closed (2)
 
@@ -529,7 +575,8 @@ All 14 issues below were closed on 2026-11-26 (verified against GitHub). Every f
 ## Limitations and things I got wrong along the way
 
 - **#282 was not executed.** It is rated High on code reading alone. The arithmetic is straightforward, I confirmed the two cited sites myself, and the evaluator searched pass 1 and the xattr reader for a guard and found none; but the exact failure and e2fsck's behaviour with PR #285 applied are unconfirmed.
-- **#145/#108 images were built with libext2fs, not a kernel.** A loop-mounted `fallocate -n` test would confirm kernel-written files hit it.
+- **#145/#108 images were built with libext2fs, not a kernel.** A loop-mounted `fallocate -n` test would confirm kernel-written files hit it. The same holds for the regression tests added with the fixes.
+- **How the #108/#145 fixes were checked.** Each commit through `788af8d5` was built with `-Werror`, and its new test was run before and after the change. The non-slow test suite passed at each step except `d_rdump_safe`, which fails only in the sandbox used; `t_ext_jnl_rm` was left out. At `788af8d5` the suite also passed under clang ASAN + UBSAN with no reports from the changed code. Not run locally: `gcc -m32`, big-endian, and `e2fsck -p` beyond the one check noted under #145. The `gcc -m32` CI job did fail on `788af8d5`, because of the `debugfs` bug fixed by `b340e153`.
 - **Scratch patches are evidence, not fixes.** For #295, #292, #174 and #98 evaluators tried the sketched change in copies under `/tmp` to check that the diagnosis was right. None was reviewed, and the #174 one in particular is thinly tested.
 - **My initial brief to the evaluators wrongly said `pu` was simply ahead of `master`.** One evaluator caught it; I confirmed the divergence, corrected the brief, and every group then checked both branches. Two evaluators declined to act on my correction because of how it was delivered, but both established the topology independently with `git` and did the two-branch comparison anyway.
 - **Code search:** the `cs` tool does not index this local Git checkout, so `git grep` and `git log -S` were used throughout.
@@ -548,5 +595,7 @@ The per-area findings files hold the full evidence from the 2026-11-22 evaluatio
 - [E2-pkg-tests.md](file:///usr/local/google/home/tytso/.gemini/jetski/brain/d5b26b05-0fd2-41d7-8c1c-e345b2f7a6dd/scratch/findings/E2-pkg-tests.md) — #199, #33, #32, #158, #134, #96, #81, #299, #86
 - [F1-tune2fs-debugfs.md](file:///usr/local/google/home/tytso/.gemini/jetski/brain/d5b26b05-0fd2-41d7-8c1c-e345b2f7a6dd/scratch/findings/F1-tune2fs-debugfs.md) — #302, #195, #100, #99, #37, #130, #90, #89, #79, #63, #156
 - [F2-fuse-defrag-misc.md](file:///usr/local/google/home/tytso/.gemini/jetski/brain/d5b26b05-0fd2-41d7-8c1c-e345b2f7a6dd/scratch/findings/F2-fuse-defrag-misc.md) — #242, #235, #138, #300, #155, #137, #56, #136, #88, #97, #93, #30
+
+For the 2026-11-28 fixes, the plan with its measured prototype results is [implementation_plan.md](file:///usr/local/google/home/tytso/.gemini/jetski/brain/89de4abb-2957-4e55-a01b-b702a96b8499/implementation_plan.md), with the held prototype patches for F2 and F3 in its [proto](file:///usr/local/google/home/tytso/.gemini/jetski/brain/89de4abb-2957-4e55-a01b-b702a96b8499/scratch/proto) directory (`04-libext2fs-goto2-right-edge.diff`, `06-libext2fs-end-blk.diff`).
 
 Reproducer scripts, images and logs are under `/tmp/e2fs-issue-eval/` (one directory per area, plus out-of-tree builds of `pu` and `master`). That directory is scratch and can be deleted; it holds a few large sparse images.

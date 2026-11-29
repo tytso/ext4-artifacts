@@ -2,18 +2,24 @@
 
 All 14 open issues at https://github.com/tytso/xfstests-bld/issues (verified via `gh issue list` after closing #12, #13, and #14 on 2026-11-26), checked against the local tree at `8b053db` (kernel.org `origin/master` `1471b22` plus 62 local commits).
 
+**Update 2026-11-28:** #78 and the adjacent classification bug were re-checked against `0bd18fac`, which adds 29 commits (`0a65c46d..0bd18fac`) on top of `8b053db`. Line links in the other sections were adjusted for the files those commits touch; the other issues were not re-triaged.
+
+**Update 2026-11-29:** the 29 commits are pushed (`origin/master` is `0bd18fac`), and tytso ran `selftests/ltm-kcs` and `selftests/ltm-auto-resume` live against that tree. The LTM config-drop finding is fixed by one more local commit, `c51a55d0`, which is not pushed and has not been run live.
+
 > [!IMPORTANT]
 > Everything here was verified by reading code and git history only. Nothing was built, run, or tested, and no GCE resources were touched. "Fix appears valid" means the code does what the issue asked for on inspection, not that it was exercised.
+>
+> The exceptions are #78 and the LTM config-drop fix. Both were exercised by offline tests (shell, Python and Go) on a development host. The #78 tree was also run live on GCE by tytso with `selftests/ltm-kcs` and `selftests/ltm-auto-resume`; I did not see the output of those runs.
 
 I read "verify whether the bug fix appears valid" as two questions per issue: is the issue still real at HEAD, and is the fix it proposes (or the commit that addressed it) sound.
 
 ## Summary
 
-14 issues remain open: 1 High, 7 Medium, and 6 Low (4 partly fixed, 10 unfixed). Issues #12, #13, and #14 were closed on 2026-11-26 (see [Recently closed](#recently-closed-2026-11-26)). None of the 62 local commits closes any of the remaining 14 open issues.
+14 issues remain open on GitHub: 1 High, 7 Medium, and 6 Low. #78 is fixed by 29 commits which are pushed and were run live; the issue itself is still open on GitHub and can be closed. Of the other 13, 4 are partly fixed and 9 are unfixed. Issues #12, #13, and #14 were closed on 2026-11-26 (see [Recently closed](#recently-closed-2026-11-26)). None of the 62 commits up to `8b053db` closes any of the 14.
 
 | # | Title (short) | Status at HEAD | Fixing commit(s) | Priority | Rough effort |
 |---|---|---|---|---|---|
-| 78 | Failed shard missing from email report | Open | none | **High** | S–M |
+| 78 | Failed shard missing from email report | Fixed, pushed, run live; issue not yet closed | `0a65c46d..0bd18fac` (29 commits) | **High** | done; close the issue |
 | 62 | Out-of-space errors, many failures | Partly fixed | `01da22b`, `4082abc`, `b36af8e`, `f62433b`, `2ffb6bc` (mount failure only) | Medium | M |
 | 44 | Validate group name | Open | none | Medium | S |
 | 45 | Tests skipped for lack of disk space | Open | none | Medium | S |
@@ -42,8 +48,8 @@ flowchart LR
     I11["#11 resource-aware sharding"] --> I16["#16 max shards"]
 ```
 
-1. #78, together with the result classification bug described at the end.
-2. #44 and #45, which are small and reuse the #78 work.
+1. #78, together with the result classification bug described at the end. Done, pushed, and run live; what is left is closing the issue.
+2. #44 and #45, which are small and reuse the #78 work. The LTM config-drop finding at the end is fixed locally by `c51a55d0`, which still needs a push and a live run.
 3. #62 residual items, then #41 and #16 as quick wins.
 4. #40, which unlocks #10 and #43.
 5. #11, #9, then the low-priority items.
@@ -54,25 +60,50 @@ flowchart LR
 
 ### #78: if runtests.sh fails, nothing is reported for that shard
 
-**Status: valid, not fixed.**
+**Status: fixed and pushed (`origin/master` is `0bd18fac`); the issue is still open on GitHub and can be closed.** The fix is the 29 commits `0a65c46d..0bd18fac`. It was checked with offline tests and with two live selftests (see "What was run" below).
 
-The failure is silent at three layers:
+**What the issue reports, and what handles it now**
 
-- **Appliance.** [runtests.sh](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L160-L445) has seven `continue` paths that abandon a config without writing any xunit record: unknown config (L163), no `TEST_DEV`/`SIZE` (L174), missing log device (L209, L218), missing block device (L276), mkfs failure (L341), missing kernel feature (L351), and `./check -n` failure (L437).
-- **Summary.** [gen_results_summary.py](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/lib/python3/dist-packages/gen_results_summary.py#L57-L61) only walks `results.xml` files, so a config without one produces no line. With zero files it returns before writing the report at all (L377).
-- **LTM.** [shard.finish()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L432-L483) marks a shard "finished" with the default result whenever a results tarball exists, whatever is in it. It then deletes the serial log, because a tarball with no xunit errors looks like a clean run. [genResultsSummary()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L736-L780) only appends shard details for non-default results.
+| In the issue | Now | Commit |
+|---|---|---|
+| `cat: /results/report: No such file or directory` | [runtests.sh](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L635-L639) prints "ERROR: No summary report generated" instead | `b13c74a1` |
+| `get_error_count: No such file or directory`, then `[: -gt: unary operator expected`, and the run exits 0 | [The exit-code block](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L646-L656) sets exit code 1 when the summary failed, the merged XML is missing or empty, `report.failed` exists, or `get_error_count` fails or prints a non-number | `b13c74a1` |
+| Nothing in the email for that shard | The LTM compares each shard's assigned configs with what its tarball contains, reports the shard as Error, keeps its serial log, and sends the report to the failure address | `dbae6c8e`, `0bd18fac` |
+| Request for a "shard xy failed" line | The report gets `missing results: shard aa, config xfs/4k (<last status>)` or `incomplete results: ...`, one line per config, followed by the shard table | `0bd18fac` |
 
-**Proposed fix in the issue** (a "shard xy failed" line in the report): sound, but it should be per config. A shard can carry several configs and lose only one.
+**The three silent layers from the 2026-11-26 triage**
 
-**Why High:** a missing shard reads as a clean run, which is the worst failure mode for a test harness. It is also the mechanism behind #44 and the "missing shards" symptom in #62. The fix is small.
+- **Appliance: fixed.** Every path in [runtests.sh](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L174-L575) that abandons a config now calls [record_config_error](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests_utils#L328-L350), which writes a `setup` pseudo-test with an `<error>` into that config's `results.xml` (`ae2cd883`). That covers six of the seven paths listed in the triage plus six it missed: Filestore outside GCE, no free disk for `SCRATCH_RTDEV` or `TEST_RTDEV`, loop device setup for `SCRATCH_DEV_POOL`, a failed format of the primary test device, an unsupported primary file system (which used to `exit 1` before the loop), and `./check` exiting without a usable `result.xml` (the #62 mount failure). Two paths are deliberately not errors: a missing `REQUIRE_FEATURE`, the seventh path in the triage, records a `setup` `<skipped>` (`20216678`), and a config with no selected tests writes an empty `results.xml` (`63ea3005`).
+- **Summary: fixed where it matters.** [print_summary](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/lib/python3/dist-packages/gen_results_summary.py#L246) prints `<cfg>: config did not run: <reason>` or `<cfg>: skipped (<reason>)`, and a setup error creates `report.failed` (`53116625`). `gen_results_summary` itself still writes no report when it finds zero `results.xml` files. Both callers now handle that: `runtests.sh` exits 1 (`b13c74a1`), and the LTM writes a report with the usual header and "No test results were generated by any shard" (`fafa0c1c`).
+- **LTM: fixed.** [finish()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L601-L636) calls [evaluateUnpackedResults()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L509-L589) before deciding about the serial log (`dbae6c8e`). Missing configs, setup errors and an unparseable `results.xml` make the shard Error; an aborted or incomplete shard is Crash if tests had started and Error if not. This also works for old appliance images, which simply produce no `results.xml`.
 
-**Design sketch**
+**The design sketch, item by item**
 
-1. Appliance: add a `record_config_error <reason>` helper next to [record_test_error](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests_utils#L246-L260). It writes a one-testcase `results.xml` using a pseudo-test name such as `setup`, the same way `preempted` and `timeout` are recorded today. Call it on every `continue` path; the earliest ones need `RESULT_BASE` computed sooner.
-2. Summary: teach `gen_results_summary` to print "config did not run: reason" for the `setup` pseudo-test and count it as an error, so `report.failed` gets created.
-3. LTM: after `aggResults()`, compare each shard's assigned configs (`shard.config` split on commas) with the `TESTCFG` properties found in its `results.xml` files. For anything missing, set the shard result to Error, keep the serial log, and add a "missing results: shard aa, config xfs/4k" line to the report. This also covers old appliance images that lack step 1.
-4. Harden [the exit-code check](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L577-L581) so a missing helper or empty output yields exit code 1 instead of a bash syntax error.
-5. Tests: a Go unit test using `mock.go` for a shard directory without `results.xml`, and a selftest that passes a bogus group.
+1. `record_config_error` on every `continue` path: done (`ae2cd883`), with `RESULT_BASE` and the `--run-once` check moved up.
+2. "config did not run" in the summary, counted as an error: done (`53116625`).
+3. LTM compares assigned configs with `TESTCFG`: done (`dbae6c8e`, `0bd18fac`). It runs inside `finish()` and not after `aggResults()`, because the serial log is deleted in `finish()`.
+4. Exit-code hardening: done (`b13c74a1`). It also covers a missing merged XML file, for which `get_error_count` prints 0.
+5. Tests: done differently. The Go tests in [results_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/results_test.go) build shard directories by hand, because `mock.go` needs GCP credentials and skips result aggregation. The bogus-group check was added to [selftests/appliance](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/selftests/appliance#L91-L111) (`b9c84691`); I have no record of that check being run.
+
+**Also fixed in the same series, beyond the issue text**
+
+- A hung VM that is stopped or deleted by hand no longer uploads a clean-looking partial result: `gce-shutdown` records the interrupted test and an `aborted` pseudo-test (`63ad711c`), and `gce-xfstests abort-instances` now behaves like `abort` (`0a65c46d`).
+- A shard that fails to launch is Error instead of being ignored (`b312ae7a`), and a VM that stays hung after a reset is deleted and reported as Hang (`a2bfcae8`).
+- `kvm-xfstests.boot` no longer dies under `bash -e` when `runtests.sh` exits non-zero, which on GCE left the VM waiting on `gce-finalize-wait` (`b68169db`).
+- The LTM no longer panics when no shard produced a `results.xml` (`5b7c3475`, `fafa0c1c`).
+
+**What was run**
+
+- [selftests/xunit/test_xunit_reporting.py](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/selftests/xunit/test_xunit_reporting.py): 11 tests pass. They run the real `runtests.sh`, `runtests_utils`, `gce-shutdown`, `add_error_xunit` and `gen_results_summary` in a scratch directory with stubs for `mkfs`, `losetup` and `./check`. One of them removes `get_error_count`, which is the exact failure in the issue.
+- `go vet` and `go test -race` in `ltm`: 18 tests pass, including a shard with a tarball but no `results.xml`.
+- Live, by tytso after the push: `selftests/ltm-kcs` and `selftests/ltm-auto-resume`. From reading the scripts, `ltm-kcs` submits ordinary runs of `-c ext4/4k,btrfs/4k` on amd64 and arm64, with an uploaded kernel and with a kernel built by KCS, and checks the `Totals:` lines; `ltm-auto-resume` crashes a test VM and checks that the run resumes. So the normal path and the crash-and-resume path through the new appliance and LTM code have run on real VMs.
+- Not run live, as far as I know: the failure paths themselves (config setup errors, a skipped `REQUIRE_FEATURE`, a manually aborted or stopped VM, a shard with missing results) and the new `selftests/appliance` bogus-group check. These are covered by the offline tests only, and the Go tests use hand-written XML.
+
+**Known limits**
+
+- A `REQUIRE_FEATURE` skip on an appliance image built before this series produces no `results.xml`, so the new LTM flags it as a missing config until the image is rebuilt.
+- `runblktests.sh` writes no `results.xml`. From reading the code, an LTM run with `--blktests` would now report every assigned config as missing. Not tested.
+- Configs that the LTM parser dropped before creating any shard were a separate silent path. That is fixed locally by `c51a55d0`; see the second adjacent finding at the end.
 
 ---
 
@@ -84,18 +115,18 @@ The failure is silent at three layers:
 
 | Symptom | Status | Evidence |
 |---|---|---|
-| Shards missing because `TEST_DEV` would not mount on 5.15 | Fixed | mkfs.xfs defaults enabled features 5.15 rejects ("unknown incompatible features (0x20)"). `01da22b`, `4082abc`, `b36af8e` (2024-12-18/19), `f62433b` (2024-12-22) and follow-up `2ffb6bc` add per-LTS mkfs configs. [set_mkfs_config](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests_utils#L311-L350) picks `lts_5.15` automatically, and [lts_5.15.conf](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/fs/xfs/mkfs_cfg/lts_5.15.conf#L13-L16) sets `nrext64=0`. |
+| Shards missing because `TEST_DEV` would not mount on 5.15 | Fixed | mkfs.xfs defaults enabled features 5.15 rejects ("unknown incompatible features (0x20)"). `01da22b`, `4082abc`, `b36af8e` (2024-12-18/19), `f62433b` (2024-12-22) and follow-up `2ffb6bc` add per-LTS mkfs configs. [set_mkfs_config](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests_utils#L438-L477) picks `lts_5.15` automatically, and [lts_5.15.conf](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/fs/xfs/mkfs_cfg/lts_5.15.conf#L13-L16) sets `nrext64=0`. |
 | ENOSPC, after which every later test fails | Not fixed | Root cause was never established in the thread. Nothing in `runtests.sh` stops or repairs a run once `TEST_DEV` is unusable. |
-| 42 MB of serial log spam from `gce-finalize-wait` | Not fixed | [gce-finalize-wait](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-finalize-wait#L3-L9) is unchanged. When `/usr/bin/sleep` cannot be executed, the loop spins with no delay. |
+| 42 MB of serial log spam from `gce-finalize-wait` | Not fixed | [gce-finalize-wait](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-finalize-wait#L3-L9) is unchanged. When `/usr/bin/sleep` cannot be executed, the loop spins with no delay. (`b68169db` fixes a different way of getting stuck in this loop, where `kvm-xfstests.boot` exited before removing `/run/gce-finalize-wait`.) |
 
-**Fix validity:** the mkfs-config commits appear valid for the mount failure. That the shards went missing silently is #78, which is still open.
+**Fix validity:** the mkfs-config commits appear valid for the mount failure. That the shards went missing silently is #78, which is fixed and pushed: a `./check` that exits without a `result.xml` is now recorded as a setup error for the config (`ae2cd883`), and the LTM reports configs without results (`dbae6c8e`).
 
 **Why Medium:** the main trigger is fixed and the maintainer proposed dropping 5.15 as a focus. What remains is robustness, but when it happens it wastes a whole shard.
 
 **Design sketch**
 
-1. Log spam: replace `sleep 1` with the bash builtin `read -t 1` on an open descriptor, which needs no exec. Break out after a few consecutive failures. In the LTM, cap what [updateSerialData()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L320-L350) keeps, for example by collapsing repeated lines.
-2. Cascade breaker: `check` already calls [gce-logger](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-logger#L15-L40) at each test start. Use that hook to watch for a long streak of consecutive failures or a `TEST_DIR` that is full or shut down. When it trips, stop `check`, kill whatever holds `TEST_DIR`, unmount, re-mkfs `TEST_DEV`, record a pseudo-test error, and resume. The [resume logic](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L468-L496) for crashes already exists. Limit resets per config, then give up with the #78 config error. Stopping `check` from its own logger hook needs a prototype.
+1. Log spam: replace `sleep 1` with the bash builtin `read -t 1` on an open descriptor, which needs no exec. Break out after a few consecutive failures. In the LTM, cap what [updateSerialData()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L355-L385) keeps, for example by collapsing repeated lines.
+2. Cascade breaker: `check` already calls [gce-logger](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-logger#L15-L40) at each test start. Use that hook to watch for a long streak of consecutive failures or a `TEST_DIR` that is full or shut down. When it trips, stop `check`, kill whatever holds `TEST_DIR`, unmount, re-mkfs `TEST_DEV`, record a pseudo-test error, and resume. The [resume logic](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L526-L554) for crashes already exists. Limit resets per config, then give up with `record_config_error` from the #78 work. Stopping `check` from its own logger hook needs a prototype.
 3. The thread shows `umount: /xt-vdd: target is busy` before the failed repair, which suggests a leaked process kept the filesystem mounted. This is a hypothesis from the log, not verified.
 4. Diagnostics: per-test `df` of `TEST_DIR`, shared with #45.
 
@@ -111,7 +142,7 @@ The failure is silent at three layers:
 
 1. Server side, authoritative: the LTM VM boots the test appliance image, so it should have the installed xfstests tree under `/root/xfstests`. Check `-g`/`-x` arguments against the per-directory group lists there in `NewShardScheduler` and return an error to the client. `6ac7332` already propagates structured server errors. I did not confirm that the installed tree includes the generated `group.list` files; if it does not, running `./check -n -g <group>` on the LTM is the fallback.
 2. Client side, best effort: ship a generated group-name list in `run-fstests/util/` built from xfstests `doc/group-names.txt`. Warn rather than fail if the list might be stale.
-3. Appliance side: with #78 done, a failing `./check -n` reports its stderr in the email instead of "Unable to generate test summary report".
+3. Appliance side: done as part of #78 (`ae2cd883`). A failing `./check -n` is now reported as `<cfg>: config did not run: ./check -n <args> failed (exit status N)`, and the run fails. The stderr of `./check` is saved as `tests-to-run.debug` in the config's results directory; it is not in the email. A bad group therefore still costs a VM launch, which is what items 1 and 2 would avoid.
 
 ### #45: occasionally, tests are skipped due to lack of disk space
 
@@ -143,7 +174,7 @@ The issue has no proposed fix. The two examples need 4 GB and 3 GB free on a 5 G
 
 ### #40: have LTM parse the serial console of test VMs
 
-**Status: valid, not fixed.** The foundation exists: the LTM already pulls the serial console every 60 seconds in [updateSerialData()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L320-L350), but only writes it to a file.
+**Status: valid, not fixed.** The foundation exists: the LTM already pulls the serial console every 60 seconds in [updateSerialData()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L355-L385), but only writes it to a file.
 
 **Proposed approach in the issue:** sound in both parts (detect panics and hangs early; replace metadata as the status channel). One caution: xfstests triggers kernel warnings on purpose, so matching must be narrow and tied to lack of progress.
 
@@ -158,7 +189,7 @@ The issue has no proposed fix. The two examples need 4 GB and 3 GB free on a 5 G
 
 ### #11: LTM sharding with varying CPU/MEM/SSD requirements
 
-**Status: valid, not fixed.** [GetRegionQuota()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/gcp.go#L148-L175) still hard-codes two CPUs per shard. The [LTM parser](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/parser/parser.go#L28-L58) strips `--machtype`, `-n` and `-r` from the request without telling the user. arm64 [disables region sharding](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L255-L262) as a stated hack.
+**Status: valid, not fixed.** [GetRegionQuota()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/gcp.go#L148-L175) still hard-codes two CPUs per shard. The [LTM parser](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/parser/parser.go#L30-L60) strips `--machtype`, `-n` and `-r` from the request without telling the user. arm64 [disables region sharding](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L263-L270) as a stated hack.
 
 **Why Medium:** options the user asked for are dropped silently, and DAX shards (4 CPUs) are under-counted since `b1ca189`. Failures only show near quota limits.
 
@@ -189,7 +220,7 @@ The issue has no proposed fix. The two examples need 4 GB and 3 GB free on a 5 G
 
 ### #16: allow passing LTM a maximum number of shards
 
-**Status: valid, not fixed, and the dormant code is wrong.** `maxShards` is [always 0](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L206); no request field or CLI option sets it. If it were set, [L298-L300](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L298-L300) uses `MaxInt`, which would raise the shard count above quota instead of capping it. It is also only applied to local sharding.
+**Status: valid, not fixed, and the dormant code is wrong.** `maxShards` is [always 0](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L211); no request field or CLI option sets it. If it were set, [L306-L308](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L306-L308) uses `MaxInt`, which would raise the shard count above quota instead of capping it. It is also only applied to local sharding.
 
 **Why Low:** nothing can trigger it today. It is a small change and a natural companion to #11.
 
@@ -200,7 +231,7 @@ The issue has no proposed fix. The two examples need 4 GB and 3 GB free on a 5 G
 **Status: half fixed.**
 
 - "Always save serial console": addressed by `438ff0e` (2023-01-30), then narrowed by `293f89d` (2023-07-21) to keep the log only when the VM rebooted or timed out. The intent is met; the fix appears valid.
-- Crashed tests get 0 seconds: not fixed. [add_error_xunit](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/bin/add_error_xunit#L35-L39) still sets `tc.time = 0`.
+- Crashed tests get 0 seconds: not fixed. [add_error_xunit](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/bin/add_error_xunit#L70-L73) still sets `tc.time = 0`. The #78 series reworked this script but did not add a time option.
 
 **Why Low:** it only skews timing statistics.
 
@@ -208,7 +239,7 @@ The issue has no proposed fix. The two examples need 4 GB and 3 GB free on a 5 G
 
 ### #42: upload XML file with aggregate results separately
 
-**Status: mostly fixed.** `88b0870` (2024-07-21) uploads the merged junit file as [`results.<run>.<kernel>.xml`](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L907-L909). Single-VM runs do the same in `gce-shutdown`. The fix appears valid.
+**Status: mostly fixed.** `88b0870` (2024-07-21) uploads the merged junit file as [`results.<run>.<kernel>.xml`](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L1014-L1020). Since `5b7c3475` the upload is skipped when no merged file exists. Single-VM runs do the same in `gce-shutdown`. The fix appears valid.
 
 The remaining half is converting the processing scripts: [get_stats.py](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/lib/python3/dist-packages/get_stats.py#L17-L21) still takes a results directory.
 
@@ -258,11 +289,52 @@ Closed via [close-resolved-issues.sh](file:///usr/local/google/home/tytso/.gemin
 
 ---
 
-## Adjacent finding, not an open issue
+## Adjacent findings, not open issues
 
-While reading the #78 code path I found a result classification bug in the LTM. [genResultsSummary()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L757-L770) decides whether a run failed with `strings.Contains(report, "0 failures")`.
+### LTM result classification: fixed and pushed
 
-- A report line with "10 failures", "20 failures" or "100 failures" contains that substring, so such a run is classified as Pass.
-- If the report file is missing, which is the #78 case, the run is also classified as Pass unless a shard reported an error.
+While reading the #78 code path I found a result classification bug in the LTM. At `8b053db`, `genResultsSummary()` decided whether a run failed with `strings.Contains(report, "0 failures")`.
 
-This result is what gets sent to KCS for [bisect steps](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L838-L860) and recorded for watchers, so a bisect step with exactly 10 failures would be marked good. Email routing is not affected, because it uses the separate `report.failed` marker. The fix belongs with #78: classify from the merged xunit counts or the `report.failed` marker, and treat a missing report as Error.
+- A report line with "10 failures", "20 failures" or "100 failures" contains that substring, so such a run was classified as Pass.
+- If the report file was missing, which is the #78 case, the run was also classified as Pass unless a shard reported an error.
+
+This result is what gets sent to KCS for bisect steps and recorded for watchers, so a bisect step with exactly 10 failures would have been marked good.
+
+**Fixed by `0bd18fac`, which is pushed.** [genResultsSummary()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L743-L879) now classifies from the parsed `results.xml` files and the shard results:
+
+- Fail: any test failure, any runtime error (crashed test, timeout, abort), or a shard that crashed or hung.
+- Error: otherwise, any shard with an Error result, missing configs, setup errors or an unparseable `results.xml`, or a failed `gen_results_summary`.
+- Pass: otherwise.
+
+Flaky failures count as Fail, by decision: bisections usually target a few tests, often one flaky test. Email routing still follows `report.failed`, which does not treat a flaky test as a failure. `3440cd04` also stops the LTM from sending the unset default result to KCS or a watcher when the sharder panics. Go tests cover a flaky-only run, a run with ten failures, and a timeout with no failures.
+
+### LTM parser drops configs it cannot resolve: fixed locally, not pushed
+
+Found on 2026-11-28 while checking the #78 fix. At `0bd18fac`, `singleConfig()` returned without an error when it could not find a config file or list, so the config was never assigned to a shard. The #78 check could not see it, because it compares results against the assigned configs.
+
+**Fixed by `c51a55d0`** ("gce-server: reject test configs which the LTM cannot resolve"), one local commit on top of `origin/master`. It is not pushed and has not been run on a live LTM.
+
+Running the parser against the config tree in the repo, before and after:
+
+| Request | Assigned at `0bd18fac` | Assigned at `c51a55d0` |
+|---|---|---|
+| `-c ext4/4k,ext4/typo` | `ext4/4k` only | rejected: `unknown configuration ext4/typo` |
+| `-c ext4`, `-c ext4/default` | none | `ext4/4k` |
+| `-c xfs` | none | `xfs/4k` |
+| `-c overlay`, `-c nfs` | none | `overlay/small`, `nfs/loopback` |
+| `-c ext4/4k,xfs` | `ext4/4k` only | `ext4/4k`, `xfs/4k` |
+| `-c zfs/4k` | none | rejected: `unknown file system type "zfs"` |
+
+What changed:
+
+- [singleConfig()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/parser/parser.go#L351-L409) returns an error for a file system or config that does not exist, and `Cmd()` fails when no config is selected at all.
+- [NewShardScheduler()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L251-L255) returns that error where it used to panic, so the request is rejected with the reason.
+- The bare file system form works: the directory test used `check.FileExists`, which is false for a directory.
+- [configAlias()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/parser/parser.go#L318-L332) resolves names the way the appliance and the client do, by sourcing the file system's `config` file and calling its `test_name_alias` function. The assigned name is therefore the `TESTCFG` the appliance records, and the #78 check does not report `xfs/default` as missing.
+
+What was run: `go vet` and `go test -race` pass in `util`, `ltm` and `kcs`. The parser tests, which expected the silent drop, were updated.
+
+Not covered:
+
+- Requests that need a kernel build first (`--commit`, `--watch`, bisection) are forwarded to KCS before the config is parsed, so for those a bad config is only rejected when the test run is created after the build. From reading the code; not tested.
+- The unit tests use a fake config tree. The table above is from the real tree, run on a development host and not on an LTM VM.
