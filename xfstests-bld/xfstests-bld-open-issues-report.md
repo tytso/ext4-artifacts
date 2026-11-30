@@ -6,7 +6,9 @@ All 14 open issues at https://github.com/tytso/xfstests-bld/issues (verified via
 
 **Update 2026-11-29:** the 29 commits are pushed (`origin/master` is `0bd18fac`), and tytso ran `selftests/ltm-kcs` and `selftests/ltm-auto-resume` live against that tree. The LTM config-drop finding is fixed by one more commit, `c51a55d0`.
 
-**Update 2026-11-29, later:** re-checked against `f75fb2d9`, which adds 11 commits (`c51a55d0..f75fb2d9`) and is what GitHub `master` now points to (`git ls-remote`), so `c51a55d0` is pushed too. The new commits fix #11 (`01c576fe`), fix the dormant cap bug noted under #16 (same commit), and add the `ltm-info` pretty printer that #39 asks for (`5805c425..f75fb2d9`). They also add an offline test runner and cache the machine-type list in the bucket (see [Other changes](#other-changes-since-2026-11-28)). Sections for #11, #16, #39, #17, #44, #41, #40, #42 and #10 were updated, and line links were adjusted for the files those commits touch. #62, #45, #9 and #43 were not re-triaged; none of the 11 commits touches the code they describe. The open issue list was re-read with `gh issue list`: the same 14 issues are open.
+**Update 2026-11-29, later:** re-checked against `f75fb2d9`, which adds 11 commits (`c51a55d0..f75fb2d9`) and is what GitHub `master` now points to (`git ls-remote`), so `c51a55d0` is pushed too. The new commits fix #11 (`01c576fe`), fix the dormant cap bug noted under #16 (same commit), and add the `ltm-info` pretty printer that #39 asks for (`5805c425..f75fb2d9`). They also add an offline test runner and cache the machine-type list in the bucket (see [Other changes](#other-changes-since-2026-11-28)). Sections for #11, #16, #39, #17, #44, #41, #40, #42 and #10 were updated, and line links were adjusted for the files those commits touch. #62, #45, #9 and #43 were not re-triaged; none of the 11 commits touches the code they describe.
+
+**GitHub issue cleanup (2026-11-29):** #11 was auto-closed as `completed` on push via the `Fixes: #11` trailer in `01c576fe`, and [update-github-issues.sh](file:///usr/local/google/home/tytso/.gemini/jetski/brain/717639ac-ae73-4306-9c97-31f41790ee13/scratch/update-github-issues.sh) was run to close #78 (`completed`) and post a progress update on #39 (skipping #11 since it was already closed). Re-verified via `gh issue list --state open`: **12 issues** remain open (0 High, 6 Medium, 6 Low).
 
 > [!IMPORTANT]
 > Most of this was verified by reading code and git history only. "Fix appears valid" means the code does what the issue asked for on inspection, not that it was exercised.
@@ -21,19 +23,17 @@ I read "verify whether the bug fix appears valid" as two questions per issue: is
 
 ## Summary
 
-14 issues remain open on GitHub: 1 High, 7 Medium, and 6 Low. Two are fixed, pushed, and have been run on live VMs, and can be closed: #78 and #11. Of the other 12, 6 are partly fixed and 6 are unfixed. Issues #12, #13, and #14 were closed on 2026-11-26 (see [Recently closed](#recently-closed-2026-11-26)).
+12 issues remain open on GitHub: 0 High, 6 Medium, and 6 Low. Of the 12, 6 are partly fixed and 6 are unfixed. Issues #78 and #11 were closed on 2026-11-29, and #12, #13, and #14 were closed on 2026-11-26 (see [Recently closed](#recently-closed)).
 
 | # | Title (short) | Status at HEAD | Fixing commit(s) | Priority | Rough effort |
 |---|---|---|---|---|---|
-| 78 | Failed shard missing from email report | Fixed, pushed, run live; issue not yet closed | `0a65c46d..0bd18fac` (29 commits) | **High** | done; close the issue |
-| 11 | Sharding with varying CPU/MEM/SSD | Fixed, pushed, run live; issue not yet closed | `01c576fe` | Medium | done; close the issue |
 | 62 | Out-of-space errors, many failures | Partly fixed | `01da22b`, `4082abc`, `b36af8e`, `f62433b`, `2ffb6bc` (mount failure only) | Medium | M |
 | 44 | Validate group name | Open | none (`01c576fe` validates `-n`, `-r`, `--machtype`, not groups) | Medium | S |
 | 45 | Tests skipped for lack of disk space | Open | none | Medium | S |
 | 41 | Retry LTM commands on failure | Open | none (`220b863` covers login cookie only) | Medium | S |
 | 40 | LTM parses serial console | Open | none (console is captured, not parsed) | Medium | M–L |
 | 9 | Custom FSTESTSETs | Open | none | Medium | M |
-| 39 | Pretty-print LTM commands | Mostly fixed | `5805c425`, `088b50d7`, `f24ca0b0`, `a293a7e8`, `d7686c8b`, `f75fb2d9` (`ltm-info` only) | Low | S |
+| 39 | Pretty-print LTM commands | Mostly fixed (update posted 2026-11-29) | `5805c425`, `088b50d7`, `f24ca0b0`, `a293a7e8`, `d7686c8b`, `f75fb2d9` (`ltm-info` only) | Low | S |
 | 16 | Maximum number of shards | Partly fixed: the cap now works, nothing can set it | `01c576fe` (cap logic) | Low | S |
 | 43 | ltm-auto-resume improvements | Half fixed | `438ff0e`, `293f89d` (serial console half) | Low | S |
 | 42 | Upload aggregate XML separately | Mostly fixed | `88b0870` (upload half) | Low | S |
@@ -46,70 +46,15 @@ Priority weighs three things: whether the problem makes results silently wrong, 
 
 ```mermaid
 flowchart LR
-    I78["#78 done: close"] --> I44["#44 validate group"]
-    I78 --> I62["#62 residual robustness"]
-    I45["#45 test device size"] --> I62
+    I45["#45 test device size"] --> I62["#62 residual robustness"]
     I40["#40 parse serial console"] --> I10["#10 per-test timeouts"]
     I40 --> I43["#43 crashed test time"]
-    I11["#11 done: close"] --> I16["#16 add --max-shards option"]
 ```
 
-1. Close #78 and #11, and post a progress update on #39 (script prepared at [update-github-issues.sh](file:///usr/local/google/home/tytso/.gemini/jetski/brain/717639ac-ae73-4306-9c97-31f41790ee13/scratch/update-github-issues.sh)).
-2. #16, which is now only option plumbing, then #44 and #45, which are small and reuse the #78 work.
-3. #62 residual items, then #41.
-4. #40, which unlocks #10 and #43.
-5. #9, then the rest of #39 (the submit commands), #42 and #17.
-
----
-
-## High
-
-### #78: if runtests.sh fails, nothing is reported for that shard
-
-**Status: fixed and pushed (`origin/master` is `0bd18fac`); the issue is still open on GitHub and can be closed.** The fix is the 29 commits `0a65c46d..0bd18fac`. It was checked with offline tests and with two live selftests (see "What was run" below).
-
-**What the issue reports, and what handles it now**
-
-| In the issue | Now | Commit |
-|---|---|---|
-| `cat: /results/report: No such file or directory` | [runtests.sh](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L635-L639) prints "ERROR: No summary report generated" instead | `b13c74a1` |
-| `get_error_count: No such file or directory`, then `[: -gt: unary operator expected`, and the run exits 0 | [The exit-code block](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L646-L656) sets exit code 1 when the summary failed, the merged XML is missing or empty, `report.failed` exists, or `get_error_count` fails or prints a non-number | `b13c74a1` |
-| Nothing in the email for that shard | The LTM compares each shard's assigned configs with what its tarball contains, reports the shard as Error, keeps its serial log, and sends the report to the failure address | `dbae6c8e`, `0bd18fac` |
-| Request for a "shard xy failed" line | The report gets `missing results: shard aa, config xfs/4k (<last status>)` or `incomplete results: ...`, one line per config, followed by the shard table | `0bd18fac` |
-
-**The three silent layers from the 2026-11-26 triage**
-
-- **Appliance: fixed.** Every path in [runtests.sh](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L174-L575) that abandons a config now calls [record_config_error](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests_utils#L328-L350), which writes a `setup` pseudo-test with an `<error>` into that config's `results.xml` (`ae2cd883`). That covers six of the seven paths listed in the triage plus six it missed: Filestore outside GCE, no free disk for `SCRATCH_RTDEV` or `TEST_RTDEV`, loop device setup for `SCRATCH_DEV_POOL`, a failed format of the primary test device, an unsupported primary file system (which used to `exit 1` before the loop), and `./check` exiting without a usable `result.xml` (the #62 mount failure). Two paths are deliberately not errors: a missing `REQUIRE_FEATURE`, the seventh path in the triage, records a `setup` `<skipped>` (`20216678`), and a config with no selected tests writes an empty `results.xml` (`63ea3005`).
-- **Summary: fixed where it matters.** [print_summary](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/lib/python3/dist-packages/gen_results_summary.py#L246) prints `<cfg>: config did not run: <reason>` or `<cfg>: skipped (<reason>)`, and a setup error creates `report.failed` (`53116625`). `gen_results_summary` itself still writes no report when it finds zero `results.xml` files. Both callers now handle that: `runtests.sh` exits 1 (`b13c74a1`), and the LTM writes a report with the usual header and "No test results were generated by any shard" (`fafa0c1c`).
-- **LTM: fixed.** [finish()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L624-L661) calls [evaluateUnpackedResults()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L532-L622) before deciding about the serial log (`dbae6c8e`). Missing configs, setup errors and an unparseable `results.xml` make the shard Error; an aborted or incomplete shard is Crash if tests had started and Error if not. This also works for old appliance images, which simply produce no `results.xml`.
-
-**The design sketch, item by item**
-
-1. `record_config_error` on every `continue` path: done (`ae2cd883`), with `RESULT_BASE` and the `--run-once` check moved up.
-2. "config did not run" in the summary, counted as an error: done (`53116625`).
-3. LTM compares assigned configs with `TESTCFG`: done (`dbae6c8e`, `0bd18fac`). It runs inside `finish()` and not after `aggResults()`, because the serial log is deleted in `finish()`.
-4. Exit-code hardening: done (`b13c74a1`). It also covers a missing merged XML file, for which `get_error_count` prints 0.
-5. Tests: done differently. The Go tests in [results_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/results_test.go) build shard directories by hand, because `mock.go` needs GCP credentials and skips result aggregation. The bogus-group check was added to [selftests/appliance](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/selftests/appliance#L91-L111) (`b9c84691`); I have no record of that check being run.
-
-**Also fixed in the same series, beyond the issue text**
-
-- A hung VM that is stopped or deleted by hand no longer uploads a clean-looking partial result: `gce-shutdown` records the interrupted test and an `aborted` pseudo-test (`63ad711c`), and `gce-xfstests abort-instances` now behaves like `abort` (`0a65c46d`).
-- A shard that fails to launch is Error instead of being ignored (`b312ae7a`), and a VM that stays hung after a reset is deleted and reported as Hang (`a2bfcae8`).
-- `kvm-xfstests.boot` no longer dies under `bash -e` when `runtests.sh` exits non-zero, which on GCE left the VM waiting on `gce-finalize-wait` (`b68169db`).
-- The LTM no longer panics when no shard produced a `results.xml` (`5b7c3475`, `fafa0c1c`).
-
-**What was run**
-
-- [selftests/xunit/test_xunit_reporting.py](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/selftests/xunit/test_xunit_reporting.py): 11 tests pass. They run the real `runtests.sh`, `runtests_utils`, `gce-shutdown`, `add_error_xunit` and `gen_results_summary` in a scratch directory with stubs for `mkfs`, `losetup` and `./check`. One of them removes `get_error_count`, which is the exact failure in the issue.
-- `go vet` and `go test -race` in `ltm`: 18 tests pass, including a shard with a tarball but no `results.xml`.
-- Live, by tytso after the push: `selftests/ltm-kcs` and `selftests/ltm-auto-resume`. From reading the scripts, `ltm-kcs` submits ordinary runs of `-c ext4/4k,btrfs/4k` on amd64 and arm64, with an uploaded kernel and with a kernel built by KCS, and checks the `Totals:` lines; `ltm-auto-resume` crashes a test VM and checks that the run resumes. So the normal path and the crash-and-resume path through the new appliance and LTM code have run on real VMs.
-- Not run live, as far as I know: the failure paths themselves (config setup errors, a skipped `REQUIRE_FEATURE`, a manually aborted or stopped VM, a shard with missing results) and the new `selftests/appliance` bogus-group check. These are covered by the offline tests only, and the Go tests use hand-written XML.
-
-**Known limits**
-
-- A `REQUIRE_FEATURE` skip on an appliance image built before this series produces no `results.xml`, so the new LTM flags it as a missing config until the image is rebuilt.
-- `runblktests.sh` writes no `results.xml`. From reading the code, an LTM run with `--blktests` would now report every assigned config as missing. Not tested.
-- Configs that the LTM parser dropped before creating any shard were a separate silent path. That is fixed by `c51a55d0`, which is pushed; see the second adjacent finding at the end.
+1. #16, which is now only option plumbing, then #44 and #45, which are small and reuse the #78 work.
+2. #62 residual items, then #41.
+3. #40, which unlocks #10 and #43.
+4. #9, then the rest of #39 (the submit commands), #42 and #17.
 
 ---
 
@@ -193,41 +138,6 @@ The issue has no proposed fix. The two examples need 4 GB and 3 GB free on a 5 G
 3. Status channel: have the appliance write one marker line per test start to the console. The LTM parses these for per-test progress, with no metadata rate limit. Keep the metadata update as a fallback, since `gce-xfstests ls` reads it.
 4. Go unit tests can feed canned console logs to the scanner.
 
-### #11: LTM sharding with varying CPU/MEM/SSD requirements
-
-**Status: fixed, pushed (`01c576fe`), and run live; the issue is still open on GitHub and can be closed.**
-
-**What the 2026-11-26 triage listed, and what handles it now**
-
-| Then | Now |
-|---|---|
-| `GetRegionQuota()` hard-coded two CPUs per shard | [GetAllRegionsQuota()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/gcp.go#L150-L187) returns raw remaining quota per region with all UP zones. [CPUMetricFor()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/quota.go#L108-L137) picks the per-family or Spot CPU metric (`T2A_CPUS`, `PREEMPTIBLE_CPUS` and so on), and `CPUS_ALL_REGIONS` comes from `GetProjectQuotas()`. |
-| The parser stripped `--machtype`, `-n` and `-r` without telling the user | They are forwarded to each shard and validated by [validateResourceArgs()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/parser/parser.go#L212-L263). The client validates them too. |
-| DAX shards (4 CPUs) under-counted | Each config's requirement comes from [running `gce-xfstests --no-action`](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/resources.go#L71-L126) for that config, so the machine-type logic stays in the shell script. vCPUs and memory are then read from the GCE machine-type list. |
-| arm64 disabled region sharding as a hack | Removed. [initSharding()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L287-L396) filters zones by machine-type availability for every architecture. |
-
-**The design sketch, item by item**
-
-1. Per-shard requirement from `gce-xfstests --no-action`: done. The requirement also covers standard and local SSD sizes, Spot, pmem and Filestore.
-2. Raw quota per region, including per-family CPU quotas: done.
-3. First-fit-decreasing across regions, merging only configs with the same requirement: done in [planShards()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/resources.go#L633-L811). It first tries one shard per config. If quota does not allow that, it places one shard per requirement class, adds shards while quota lasts, and spreads each class's configs over its own shards.
-4. Stop stripping the sizing options and filter zones by machine type: done.
-
-**Also changed in the same commit**
-
-- The client sends LTM and KCS requests before it fits a machine type to the local `GCE_ZONE`, so a request no longer depends on the zone configured on the user's machine.
-- A request that cannot be scheduled is rejected with the reason (no zone has the machine type, or which quota is short) where the old code panicked.
-- The shard's machine type is reported in the LTM status as `machine_type`.
-- The LTM does not add `--machtype` to a shard's command line unless the user gave one, so the client's own defaults (for example for DAX) still decide.
-
-**What was run:** the Go tests in [sharding_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharding_test.go) and [quota_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/quota_test.go), as part of the offline run noted at the top. They cover DAX accounting, tight quota with same-requirement merging, T2A and arm64 zone filtering, the project-wide CPU cap, zone avoid lists, disk quotas, and a probe test that runs the real `gce-xfstests --no-action` offline. Also run on a live VM by tytso (output not seen here).
-
-**Known limits**
-
-- The probe runs `gce-xfstests --no-action` once per config, one after another, before the request is accepted. For a large config list that adds time to every submission. Not measured.
-- If the project-level quota query fails, the LTM logs a warning and schedules against regional quota only. From reading the code.
-- Quota is read once when the run is scheduled. Two runs submitted close together can both plan against the same free quota. This was also true before the change.
-
 ### #9: gce-xfstests to use custom FSTESTSETs
 
 **Status: valid, not fixed.** The test set goes from GCE metadata into the [kexec command line](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-load-kernel#L141), and the appliance [reads it back from `/proc/cmdline`](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/kvm-xfstests.boot#L8-L34). The kernel command line is limited to 2048 bytes on x86 and arm64, and it also carries the base64 original command line, which contains the test list a second time.
@@ -289,7 +199,7 @@ The remaining half is converting the processing scripts: [get_stats.py](file:///
 
 ### #39: pretty prints for LTM commands
 
-**Status: mostly fixed.** `gce-xfstests ltm-info` now prints a summary by default (`5805c425`, `088b50d7`, `f24ca0b0`, `a293a7e8`, `d7686c8b`, `f75fb2d9`). The commands that submit a request still print the server's JSON reply.
+**Status: mostly fixed (progress update posted on GitHub 2026-11-29 via [update-github-issues.sh](file:///usr/local/google/home/tytso/.gemini/jetski/brain/717639ac-ae73-4306-9c97-31f41790ee13/scratch/update-github-issues.sh)).** `gce-xfstests ltm-info` now prints a summary by default (`5805c425`, `088b50d7`, `f24ca0b0`, `a293a7e8`, `d7686c8b`, `f75fb2d9`). The commands that submit a request still print the server's JSON reply.
 
 **What the issue asks for, and what exists now**
 
@@ -325,7 +235,21 @@ To supply the percentages the server grew new status fields: `percent` and `stat
 
 ---
 
-## Recently closed (2026-11-26)
+## Recently closed
+
+### 2026-11-29
+
+Verified absent from `gh issue list --state open`:
+
+- **#78** (*if runtests.sh fails, nothing gets reported that that shard in the email report*) — closed as `completed` via [update-github-issues.sh](file:///usr/local/google/home/tytso/.gemini/jetski/brain/717639ac-ae73-4306-9c97-31f41790ee13/scratch/update-github-issues.sh). Resolved by the 29 commits `0a65c46d..0bd18fac` (plus follow-up `c51a55d0`):
+  - **Appliance**: every `continue`/error path in [runtests.sh](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L174-L575) calls [record_config_error](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests_utils#L328-L350) (`ae2cd883`), missing `REQUIRE_FEATURE` records a `setup` `<skipped>` (`20216678`), empty selections write an empty `results.xml` (`63ea3005`), [the exit-code block](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/root/runtests.sh#L646-L656) fails cleanly when the report or `get_error_count` is missing (`b13c74a1`), `kvm-xfstests.boot` continues to `gce-finalize-wait` cleanup on runner errors (`b68169db`), and `gce-shutdown` / `abort-instances` record interrupted runs (`63ad711c`, `0a65c46d`).
+  - **Summary & LTM**: [print_summary](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/lib/python3/dist-packages/gen_results_summary.py#L246) formats `setup` and `aborted` pseudo-tests (`53116625`, `6b0b4df5`), [finish()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L624-L661) / [evaluateUnpackedResults()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/shard.go#L532-L622) check unpacked `results.xml` against assigned configs and keep serial and launch logs for problem shards (`dbae6c8e`, `214fb342`, `884a8a66`, `b312ae7a`, `a2bfcae8`, `5b7c3475`, `fafa0c1c`), and `genResultsSummary()` classifies runs from structured results (`0bd18fac`, `3440cd04`). Exercised by [selftests/xunit/test_xunit_reporting.py](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/selftests/xunit/test_xunit_reporting.py), [results_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/results_test.go), and live runs of `selftests/ltm-kcs` and `selftests/ltm-auto-resume`.
+  - **Known limits**: a `REQUIRE_FEATURE` skip on a pre-series appliance image is flagged as a missing config until the image is rebuilt; `runblktests.sh` writes no `results.xml` (untested under LTM); [selftests/appliance](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/selftests/appliance#L91-L111) bogus-group check (`b9c84691`) has no recorded live run.
+- **#11** (*LTM test sharding to handle varying CPU/MEM/SSD requirements for a child test VM*) — auto-closed as `completed` on push via the `Fixes: #11` trailer in `01c576fe` (skipped by `update-github-issues.sh` as already closed). Resolved by `01c576fe`:
+  - Probes each resolved config via [gce-xfstests --no-action](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/resources.go#L71-L126) for machine type, disk/SSD/local-SSD, Spot, pmem, and Filestore requirements; fetches raw per-region quotas and all UP zones in [GetAllRegionsQuota()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/gcp.go#L150-L187), per-family/Spot CPU metrics in [CPUMetricFor()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/quota.go#L108-L137), and `CPUS_ALL_REGIONS` in `GetProjectQuotas()`; packs shards with FFD and same-requirement-only merging in [planShards()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/resources.go#L633-L811); filters zones by machine-type availability in [initSharding()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharder.go#L287-L396) (removing the arm64 workaround); and retains/validates `-n`, `-r`, and `--machtype` in [validateResourceArgs()](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/parser/parser.go#L212-L263) and the client. Exercised by [sharding_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/ltm/sharding_test.go), [quota_test.go](file:///usr/local/google/home/tytso/xfstests-bld/xfstests-agy/test-appliance/files/usr/local/lib/gce-server/util/gcp/quota_test.go), and a live VM run by tytso.
+  - **Known limits**: sequential `--no-action` probing adds per-config submission latency (unmeasured); if `GetProjectQuotas()` fails, LTM warns and schedules against regional quotas only; two concurrent submissions still plan against the same quota snapshot.
+
+### 2026-11-26
 
 Closed via [close-resolved-issues.sh](file:///usr/local/google/home/tytso/.gemini/jetski/brain/1dea5898-6e8b-4c77-8833-da2e0768016f/scratch/close-resolved-issues.sh) and verified absent from `gh issue list --state open`:
 
